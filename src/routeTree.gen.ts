@@ -10,33 +10,69 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ChatBusinessIdRouteImport } from './routes/chat.$businessId'
+import { Route as ChatBusinessIdThreadIdRouteImport } from './routes/chat.$businessId_.$threadId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatBusinessIdRoute = ChatBusinessIdRouteImport.update({
+  id: '/chat/$businessId',
+  path: '/chat/$businessId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatBusinessIdThreadIdRoute = ChatBusinessIdThreadIdRouteImport.update({
+  id: '/chat/$businessId_/$threadId',
+  path: '/chat/$businessId/$threadId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/chat': typeof ApiChatRoute
+  '/chat/$businessId': typeof ChatBusinessIdRoute
+  '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/chat': typeof ApiChatRoute
+  '/chat/$businessId': typeof ChatBusinessIdRoute
+  '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/chat': typeof ApiChatRoute
+  '/chat/$businessId': typeof ChatBusinessIdRoute
+  '/chat/$businessId_/$threadId': typeof ChatBusinessIdThreadIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/api/chat' | '/chat/$businessId' | '/chat/$businessId/$threadId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/chat' | '/chat/$businessId' | '/chat/$businessId/$threadId'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/chat'
+    | '/chat/$businessId'
+    | '/chat/$businessId_/$threadId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiChatRoute: typeof ApiChatRoute
+  ChatBusinessIdRoute: typeof ChatBusinessIdRoute
+  ChatBusinessIdThreadIdRoute: typeof ChatBusinessIdThreadIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +84,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat/$businessId': {
+      id: '/chat/$businessId'
+      path: '/chat/$businessId'
+      fullPath: '/chat/$businessId'
+      preLoaderRoute: typeof ChatBusinessIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat/$businessId_/$threadId': {
+      id: '/chat/$businessId_/$threadId'
+      path: '/chat/$businessId/$threadId'
+      fullPath: '/chat/$businessId/$threadId'
+      preLoaderRoute: typeof ChatBusinessIdThreadIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiChatRoute: ApiChatRoute,
+  ChatBusinessIdRoute: ChatBusinessIdRoute,
+  ChatBusinessIdThreadIdRoute: ChatBusinessIdThreadIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

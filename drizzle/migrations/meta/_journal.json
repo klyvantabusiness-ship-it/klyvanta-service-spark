@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797443695738,
+      "tag": "0000_chatbuddy_businesses_and_inquiries",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797443817392,
+      "tag": "0001_chatbuddy_saved_threads",
+      "breakpoints": true
+    }
+  ]
+}

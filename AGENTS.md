@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ChatBuddy architecture
+- Keep Gateway inference in `src/lib/chat.server.ts`; the `/api/chat` route streams typed Gateway events as newline-delimited UI updates, keeping credentials server-only.
+- Business reference information is public; edits are owner-scoped, and inquiries and saved conversations are private under RLS.
+- Use authenticated user ownership for saved threads and dedicated thread URLs; the public playground is a labeled, unsaved sample preview.
+- Use AI Elements for the transcript, markdown, composer, and loading states, with semantic colors in `src/styles.css`.

@@ -1,23 +1,701 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  queryOptions,
+  useSuspenseQuery,
+  useQuery,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import {
+  MessageCircle,
+  LayoutDashboard,
+  BookOpen,
+  Users,
+  Code2,
+  Settings2,
+  ArrowUpRight,
+  ChevronDown,
+  Check,
+  CheckCircle2,
+  ShieldCheck,
+  Clock3,
+  Lightbulb,
+  ArrowRight,
+  Globe,
+  CalendarDays,
+  HeartHandshake,
+  Plus,
+  LogOut,
+  X,
+  Copy,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ChatWindow } from "@/components/chat-window";
+import { SignIn } from "@/components/sign-in";
+import { useSession } from "@/lib/session-context";
+import { getBusiness, getMyBusinesses, saveBusiness, getInquiries } from "@/lib/business.functions";
+import { DEMO_ID, businessSchema, pageMeta, type Business } from "@/lib/chatbuddy";
+import { supabase } from "@/integrations/supabase/client";
+const demoOptions = queryOptions({
+  queryKey: ["business", DEMO_ID],
+  queryFn: () => getBusiness({ data: { id: DEMO_ID } }),
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+export const Route = createFileRoute("/")({
+  validateSearch: z.object({ section: z.string().optional() }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(demoOptions),
+  head: () => pageMeta("Your workspace"),
+  component: Index,
+  errorComponent: () => (
+    <div className="p-10">The workspace could not load. Please refresh and try again.</div>
+  ),
+  notFoundComponent: () => <div className="p-10">Workspace not found.</div>,
+});
 function Index() {
+  const { data: demo } = useSuspenseQuery(demoOptions);
+  const { user, ready } = useSession();
+  const { section = "playground" } = Route.useSearch();
+  const [modal, setModal] = useState<"signin" | "embed" | "help" | null>(null);
+  const qc = useQueryClient();
+  const getMine = useServerFn(getMyBusinesses);
+  const own = useQuery({
+    queryKey: ["my-businesses", user?.id],
+    queryFn: () => getMine(),
+    enabled: !!user,
+  });
+  const business = own.data?.[0] ?? demo;
+  const getLeads = useServerFn(getInquiries);
+  const leads = useQuery({
+    queryKey: ["inquiries", business?.id, user?.id],
+    queryFn: () => getLeads({ data: { businessId: business!.id } }),
+    enabled: !!user && !!business && !business.is_demo,
+  });
+  const [copied, setCopied] = useState(false);
+  const [embedCode, setEmbedCode] = useState("");
+  if (!business) return <div className="p-10">Sample business not found.</div>;
+  const tabs = [
+    { id: "playground", label: "Playground", icon: LayoutDashboard },
+    { id: "knowledge", label: "Business knowledge", icon: BookOpen },
+    { id: "inquiries", label: "Customer inquiries", icon: Users },
+    { id: "embed", label: "Website widget", icon: Code2 },
+    { id: "settings", label: "Settings", icon: Settings2 },
+  ];
+  const active = tabs.find((t) => t.id === section) ?? tabs[0]!;
+  function openEmbed() {
+    setEmbedCode(
+      `<iframe src="${window.location.origin}/chat/${business!.id}" title="Chat with ${business!.name.replace(/[<>"&]/g, "")}" width="400" height="720" style="border:0;border-radius:16px;max-width:100%" allow="clipboard-write"></iframe>`,
+    );
+    setModal("embed");
+    setCopied(false);
+  }
+  async function signOut() {
+    await qc.cancelQueries();
+    qc.clear();
+    await supabase.auth.signOut();
+  }
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="workspace">
+      <aside className="sidebar">
+        <Link to="/" className="brand">
+          <img src="/favicon.svg" alt="" className="h-10 w-10" />
+          <div>
+            <div className="brand-name">
+              Klyvanta<span className="text-primary">.</span>
+            </div>
+            <div className="brand-sub">CHATBUDDY</div>
+          </div>
+        </Link>
+        <div className="workspace-label mt-10 mb-4 text-[10px] font-semibold uppercase tracking-[1.7px] text-muted-foreground">
+          Your workspace
+        </div>
+        <nav className="mt-1">
+          {tabs.map((t) => (
+            <Link
+              key={t.id}
+              to="/"
+              search={{ section: t.id }}
+              className={`nav-item ${active.id === t.id ? "active" : ""}`}
+            >
+              <t.icon />
+              {t.label}
+              {t.id === "playground" && (
+                <span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary" />
+              )}
+            </Link>
+          ))}
+        </nav>
+        <div className="sidebar-bottom mt-auto">
+          <div className="rounded-xl border border-border bg-background p-4">
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold">
+              <Lightbulb size={15} className="text-primary" />
+              Made for your business
+            </div>
+            <p className="text-[11px] leading-5 text-muted-foreground">
+              Less time answering. More time doing what you love.
+            </p>
+            <button
+              onClick={() => setModal("help")}
+              className="mt-3 flex items-center gap-1 text-[11px] font-semibold text-primary"
+            >
+              Explore ChatBuddy
+              <ArrowUpRight size={12} />
+            </button>
+          </div>
+          <button
+            onClick={() => setModal("help")}
+            className="mt-6 flex items-center gap-2 px-2 text-xs text-muted-foreground"
+          >
+            <HeartHandshake size={16} />
+            Help & getting started
+            <ArrowUpRight size={13} />
+          </button>
+          <div className="mt-6 flex items-center gap-3 border-t border-border pt-5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
+              {user ? "YB" : "KB"}
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-xs font-semibold">
+                {user ? "Your business" : "Klyvanta workspace"}
+              </div>
+              <div className="mt-1 text-[10px] text-muted-foreground">
+                {user ? "Business owner" : "Preview workspace"}
+              </div>
+            </div>
+            <ChevronDown size={13} className="text-muted-foreground" />
+          </div>
+        </div>
+      </aside>
+      <div className="min-w-0">
+        <header className="main-top">
+          <div className="flex items-center gap-2 text-xs">
+            <span className="text-muted-foreground hidden sm:inline">Workspace</span>
+            <span className="hidden sm:inline text-border">/</span>
+            <span className="font-medium">{active.label}</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:flex items-center gap-1.5 text-[11px] text-muted-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" />
+              All set to chat
+            </span>
+            {user ? (
+              <Button variant="ghost" size="sm" onClick={signOut}>
+                <LogOut size={13} />
+                Sign out
+              </Button>
+            ) : (
+              <Button variant="outline" size="sm" onClick={() => setModal("signin")}>
+                Sign in
+                <ArrowUpRight size={13} />
+              </Button>
+            )}
+          </div>
+        </header>
+        <main className="content">
+          <div className="mb-7 flex items-start justify-between gap-4">
+            <div>
+              <div className="mb-2 text-[11px] font-medium text-primary">
+                YOUR BUSINESS, A LITTLE MORE CONNECTED
+              </div>
+              <h1 className="section-heading">
+                {active.id === "playground"
+                  ? "Meet your new customer-service sidekick."
+                  : active.label}
+              </h1>
+              <p className="mt-2 text-[13px] text-muted-foreground">
+                {active.id === "playground"
+                  ? "Helpful conversations. Happy customers. A little more time for you."
+                  : "Give your customers a helpful, personal experience."}
+              </p>
+            </div>
+            <Button className="shrink-0 hidden md:flex" onClick={openEmbed}>
+              <Plus size={15} />
+              Add to website
+            </Button>
+          </div>
+          {active.id === "playground" ? (
+            <>
+              <section className="hero-panel">
+                <div className="hero-copy max-w-[70%]">
+                  <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-card/60 px-2.5 py-1 text-[10px] font-medium text-primary">
+                    <MessageCircle size={11} />
+                    Small chat. Big possibilities.
+                  </div>
+                  <h2 className="text-[25px] font-semibold leading-tight tracking-[-.8px]">
+                    Always helpful.
+                    <br />
+                    Always on your team.
+                  </h2>
+                  <p className="mt-3 max-w-[340px] text-xs leading-5 text-muted-foreground">
+                    From the first “hello” to the next appointment, ChatBuddy helps your business
+                    make every conversation count.
+                  </p>
+                  <Link
+                    to="/"
+                    search={{ section: "knowledge" }}
+                    className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-primary"
+                  >
+                    Make ChatBuddy yours
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
+                <div className="hero-art" aria-hidden="true">
+                  <div className="hero-orbit" />
+                  <div className="face">
+                    <img src="/favicon.svg" alt="" className="h-[68px] w-[68px] rounded-[20px]" />
+                  </div>
+                  <span className="badge">
+                    <Check size={23} />
+                  </span>
+                  <span className="absolute -left-2 top-6 rounded-lg bg-card px-3 py-2 text-[11px] font-medium text-primary shadow-sm">
+                    Hello there! 👋
+                  </span>
+                </div>
+              </section>
+              <div className="feature-grid mt-5 grid grid-cols-3 gap-4">
+                {[
+                  {
+                    icon: Clock3,
+                    title: "Ready around the clock",
+                    text: "A helping hand, even after hours.",
+                    color: "primary",
+                  },
+                  {
+                    icon: BookOpen,
+                    title: "Knows your business",
+                    text: "Answers grounded in your information.",
+                    color: "success",
+                  },
+                  {
+                    icon: Users,
+                    title: "Turns chats into connections",
+                    text: "Capture inquiries & appointment requests.",
+                    color: "warm",
+                  },
+                ].map((f, i) => (
+                  <div className="panel flex items-start gap-3 p-4" key={f.title}>
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${i === 0 ? "bg-secondary text-primary" : i === 1 ? "bg-success-soft text-success" : "bg-warm-soft text-warm"}`}
+                    >
+                      <f.icon size={17} />
+                    </div>
+                    <div>
+                      <h3 className="text-[11px] font-semibold leading-5">{f.title}</h3>
+                      <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{f.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="studio-grid">
+                <div>
+                  <div className="mb-4 flex items-center justify-between">
+                    <h2 className="text-base font-semibold tracking-[-.3px]">
+                      Your ChatBuddy, at a glance
+                    </h2>
+                    <span className="rounded-full bg-secondary px-2 py-1 text-[9px] font-medium text-primary">
+                      {business.is_demo ? "DEMO BUSINESS" : "YOUR BUSINESS"}
+                    </span>
+                  </div>
+                  <section className="panel p-5">
+                    <div className="flex items-center gap-3 border-b border-border pb-4">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-primary">
+                        <Globe size={19} />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold">{business.name}</h3>
+                        <p className="mt-1 text-[11px] text-muted-foreground">
+                          {business.is_demo
+                            ? "Sample wellness business · Preview only"
+                            : "Connected business knowledge"}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="feature-row">
+                      <BookOpen className="mt-1 shrink-0 text-primary" size={17} />
+                      <div>
+                        <h4 className="text-xs font-medium">Business knowledge</h4>
+                        <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                          Services, pricing, and hours — all in one place.
+                        </p>
+                        <Link
+                          to="/"
+                          search={{ section: "knowledge" }}
+                          className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-primary"
+                        >
+                          Manage information
+                          <ArrowUpRight size={12} />
+                        </Link>
+                      </div>
+                    </div>
+                    <div className="feature-row">
+                      <CalendarDays className="mt-1 shrink-0 text-primary" size={17} />
+                      <div>
+                        <h4 className="text-xs font-medium">Customer connections</h4>
+                        <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                          Collect contact details and capture appointment requests without missing a
+                          beat.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="feature-row">
+                      <ShieldCheck className="mt-1 shrink-0 text-success" size={17} />
+                      <div>
+                        <h4 className="text-xs font-medium">Thoughtful by design</h4>
+                        <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                          Private conversations. Answers from your information. A friendly, human
+                          touch.
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+                  <div className="mt-4 flex gap-3 rounded-xl border border-primary/10 bg-secondary/40 p-4">
+                    <Lightbulb className="mt-0.5 shrink-0 text-primary" size={17} />
+                    <div>
+                      <h3 className="text-[11px] font-semibold">Give it a little test drive</h3>
+                      <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                        Try asking about services or business hours in the chat.{" "}
+                        {business.is_demo
+                          ? "The preview uses sample information, so you can explore before adding your own."
+                          : "Your saved business information powers every answer."}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <section>
+                  <div className="mb-4 flex items-center justify-between">
+                    <h2 className="text-base font-semibold tracking-[-.3px]">
+                      Take ChatBuddy for a spin
+                    </h2>
+                    <span className="flex items-center gap-1.5 text-[10px] text-success">
+                      <span className="h-1.5 w-1.5 rounded-full bg-success" />
+                      Live preview
+                    </span>
+                  </div>
+                  {business.is_demo ? (
+                    <ChatWindow key={business.id} business={business} />
+                  ) : (
+                    <div className="panel p-8 text-center">
+                      <MessageCircle className="mx-auto text-primary" size={32} />
+                      <h3 className="mt-4 font-semibold">Your ChatBuddy is ready</h3>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        Open your customer chat to start and save a conversation.
+                      </p>
+                      <Button asChild className="mt-5">
+                        <Link to="/chat/$businessId" params={{ businessId: business.id }}>
+                          Open customer chat
+                          <ArrowUpRight size={14} />
+                        </Link>
+                      </Button>
+                    </div>
+                  )}
+                </section>
+              </div>
+            </>
+          ) : active.id === "knowledge" ? (
+            <BusinessEditor
+              key={business.id}
+              business={business}
+              signedIn={!!user}
+              onSignIn={() => setModal("signin")}
+            />
+          ) : active.id === "inquiries" ? (
+            <section className="panel p-7">
+              <h2 className="text-lg font-semibold">Every connection starts here</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                The latest 50 customer inquiries and appointment requests appear here.
+              </p>
+              {!user ? (
+                <div className="mt-8 max-w-sm">
+                  <p className="mb-5 text-sm">
+                    Sign in to view your business’s private customer inquiries.
+                  </p>
+                  <SignIn />
+                </div>
+              ) : leads.isError ? (
+                <p role="alert" className="mt-8 text-destructive">
+                  Could not load inquiries. Please try again.
+                </p>
+              ) : leads.data?.length ? (
+                <div className="mt-6 space-y-3">
+                  {leads.data.map((l) => (
+                    <article key={l.id} className="rounded-lg border border-border p-4">
+                      <div className="flex justify-between">
+                        <h3 className="font-medium">{l.name}</h3>
+                        <span className="text-xs text-muted-foreground">
+                          {new Date(l.created_at).toLocaleDateString()}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-sm">{l.message}</p>
+                      <p className="mt-3 text-xs text-muted-foreground">
+                        {l.email} · {l.phone}
+                        {l.appointment_date && ` · Preferred date: ${l.appointment_date}`}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="py-14 text-center">
+                  <Users className="mx-auto mb-4 text-primary" size={35} />
+                  <h3 className="font-medium">Room for your next customer</h3>
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    New inquiries will appear here when customers send their details.
+                  </p>
+                </div>
+              )}
+            </section>
+          ) : active.id === "embed" ? (
+            <section className="panel p-8">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
+                <Code2 />
+              </div>
+              <h2 className="mt-5 text-xl font-semibold">
+                A friendly hello, right on your website.
+              </h2>
+              <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
+                Publish ChatBuddy with public access, then add the chat to your website with a
+                simple embed. Customers can sign in to keep separate conversations and return to
+                their saved history.
+              </p>
+              {business.is_demo && (
+                <p className="mt-4 text-xs text-warm">
+                  You’re viewing a sample business. Add your business information before embedding.
+                </p>
+              )}
+              <Button onClick={openEmbed} className="mt-6">
+                <Code2 size={15} />
+                Get embed code
+              </Button>
+            </section>
+          ) : (
+            <section className="panel p-8">
+              <h2 className="text-lg font-semibold">Workspace settings</h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                ChatBuddy keeps business information separate from private customer conversations.
+              </p>
+              <div className="mt-6 max-w-lg space-y-5">
+                <div className="flex justify-between border-b border-border pb-4 text-sm">
+                  <span>Personality</span>
+                  <span className="text-primary">Friendly & professional</span>
+                </div>
+                <div className="flex justify-between border-b border-border pb-4 text-sm">
+                  <span>Conversation history</span>
+                  <span className="text-primary">Separate, saved threads</span>
+                </div>
+                <div className="text-sm">
+                  <p>Owner notifications</p>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                    Inquiries are stored securely and notification emails go to the project owner’s
+                    Lovable sign-in address, subject to hourly sending limits.
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
+          <footer className="mt-8 flex items-center justify-between border-t border-border pt-5 text-[10px] text-muted-foreground">
+            <span>Made for small businesses. Built for real connections.</span>
+            <span className="hidden sm:inline">
+              Klyvanta ChatBuddy <span className="ml-2 text-primary">✦</span>
+            </span>
+          </footer>
+        </main>
+      </div>
+      {modal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/30 p-5"
+          onClick={() => setModal(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={
+              modal === "signin"
+                ? "Sign in"
+                : modal === "embed"
+                  ? "Add ChatBuddy to your website"
+                  : "Getting started"
+            }
+            className="relative w-full max-w-lg rounded-2xl border border-border bg-card p-7 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              aria-label="Close dialog"
+              onClick={() => setModal(null)}
+              className="absolute right-4 top-4 text-muted-foreground"
+            >
+              <X size={18} />
+            </button>
+            {modal === "signin" ? (
+              <>
+                <img src="/favicon.svg" alt="" className="mb-5 h-12 w-12" />
+                <h2 className="text-xl font-semibold">Make room for better conversations.</h2>
+                <p className="mb-6 mt-3 text-sm leading-6 text-muted-foreground">
+                  Sign in to add your business information, save conversations, and manage customer
+                  inquiries.
+                </p>
+                <SignIn />
+              </>
+            ) : modal === "embed" ? (
+              <>
+                <h2 className="text-lg font-semibold">Add ChatBuddy to your website</h2>
+                <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                  After publishing with public access, replace the preview address below with your
+                  published address. Paste this code into your website’s HTML.
+                </p>
+                <textarea
+                  aria-label="Website embed code"
+                  readOnly
+                  value={embedCode}
+                  className="mt-5 h-32 w-full rounded-lg border border-border bg-muted p-3 font-mono text-xs"
+                />
+                <Button
+                  className="mt-4"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(embedCode);
+                      setCopied(true);
+                    } catch {
+                      setCopied(false);
+                    }
+                  }}
+                >
+                  {copied ? <Check size={14} /> : <Copy size={14} />}{" "}
+                  {copied ? "Copied" : "Copy embed code"}
+                </Button>
+              </>
+            ) : (
+              <>
+                <h2 className="text-xl font-semibold">Your first hello is three steps away.</h2>
+                <div className="my-6 space-y-5">
+                  {[
+                    "Sign in and add your business information.",
+                    "Test ChatBuddy with your customers’ common questions.",
+                    "Publish with public access and add the chat to your website.",
+                  ].map((s, i) => (
+                    <div key={s} className="flex items-start gap-3 text-sm">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs text-primary">
+                        {i + 1}
+                      </span>
+                      {s}
+                    </div>
+                  ))}
+                </div>
+                <Button onClick={() => setModal("signin")}>
+                  Get started
+                  <ArrowRight size={14} />
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+      <span data-testid="client-ready" className="hidden">
+        {ready ? "ready" : "loading"}
+      </span>
     </div>
+  );
+}
+function BusinessEditor({
+  business,
+  signedIn,
+  onSignIn,
+}: {
+  business: Business;
+  signedIn: boolean;
+  onSignIn: () => void;
+}) {
+  const [name, setName] = useState(business.is_demo ? "" : business.name);
+  const [information, setInformation] = useState(business.is_demo ? "" : business.information);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
+  const fn = useServerFn(saveBusiness);
+  const qc = useQueryClient();
+  const save = useMutation({
+    mutationFn: fn,
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: ["my-businesses"] });
+      void qc.invalidateQueries({ queryKey: ["business"] });
+      setSuccess(true);
+    },
+  });
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!signedIn) {
+      onSignIn();
+      return;
+    }
+    const result = businessSchema.safeParse({
+      name,
+      information,
+      ...(!business.is_demo ? { id: business.id } : {}),
+    });
+    if (!result.success) {
+      setError(result.error.issues[0]?.message ?? "Please check your information.");
+      return;
+    }
+    setError("");
+    try {
+      await save.mutateAsync({ data: result.data });
+    } catch {
+      setError("Your information could not be saved. Please try again.");
+    }
+  }
+  return (
+    <section className="panel max-w-3xl p-7">
+      <h2 className="text-lg font-semibold">A good conversation starts with good information.</h2>
+      <p className="mt-3 mb-7 text-sm leading-6 text-muted-foreground">
+        Tell ChatBuddy what makes your business yours. Only include information you want customers
+        to see.
+      </p>
+      <form onSubmit={submit}>
+        <label className="field">
+          Business name
+          <input
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setSuccess(false);
+            }}
+            required
+            maxLength={100}
+            placeholder="Your business name"
+          />
+        </label>
+        <label className="field">
+          Services, pricing, hours & frequently asked questions
+          <textarea
+            value={information}
+            onChange={(e) => {
+              setInformation(e.target.value);
+              setSuccess(false);
+            }}
+            required
+            rows={12}
+            maxLength={20000}
+            placeholder={
+              "Services: What do you offer?\nPricing: What should customers expect to pay?\nHours: When are you open?\nFAQs: What do customers ask most often?"
+            }
+          />
+        </label>
+        <p className="mb-5 text-xs leading-5 text-muted-foreground">
+          ChatBuddy uses this information for answers. If something isn’t covered, it will offer to
+          capture an inquiry instead of guessing.
+        </p>
+        {error && (
+          <p role="alert" className="mb-4 text-xs text-destructive">
+            {error}
+          </p>
+        )}
+        {success && (
+          <p role="status" className="mb-4 text-xs text-success">
+            Your business information has been saved.
+          </p>
+        )}
+        <Button disabled={save.isPending} type="submit">
+          <CheckCircle2 size={15} />
+          {save.isPending ? "Saving…" : signedIn ? "Save business information" : "Sign in to save"}
+        </Button>
+      </form>
+    </section>
   );
 }

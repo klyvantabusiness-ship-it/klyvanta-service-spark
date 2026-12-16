@@ -1,0 +1,44 @@
+import { z } from "zod";
+export const DEMO_ID = "00000000-0000-4000-8000-000000000001";
+export const businessSchema = z.object({
+  id: z.uuid().optional(),
+  name: z.string().trim().min(1).max(100),
+  information: z.string().trim().min(1).max(20000),
+});
+export const inquirySchema = z.object({
+  businessId: z.uuid(),
+  name: z.string().trim().min(1, "Please enter your name.").max(100),
+  email: z.email("Please enter a valid email.").max(255),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Please enter a valid phone number.")
+    .max(30)
+    .regex(/^[+\d\s().-]+$/, "Please enter a valid phone number."),
+  message: z.string().trim().min(1, "Please tell us how we can help.").max(3000),
+  appointmentDate: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
+  trap: z.string().max(200).default(""),
+});
+export type Business = {
+  id: string;
+  name: string;
+  information: string;
+  is_demo: boolean;
+  owner_id: string | null;
+};
+export const pageMeta = (title: string) => ({
+  meta: [
+    { title: `${title} · Klyvanta ChatBuddy` },
+    {
+      name: "description",
+      content: "A friendly AI customer-service assistant that knows your business.",
+    },
+    { property: "og:title", content: `${title} · Klyvanta ChatBuddy` },
+    { property: "og:description", content: "Better conversations. Happier customers." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ],
+});

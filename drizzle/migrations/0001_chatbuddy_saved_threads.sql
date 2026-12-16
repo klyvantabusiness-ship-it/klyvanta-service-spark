@@ -1,0 +1,8 @@
+CREATE TABLE public.chat_threads(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),business_id uuid NOT NULL REFERENCES public.businesses(id),user_id uuid NOT NULL,title text NOT NULL DEFAULT 'New conversation',created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT ON public.chat_threads TO authenticated; GRANT ALL ON public.chat_threads TO service_role; ALTER TABLE public.chat_threads ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own threads" ON public.chat_threads FOR SELECT TO authenticated USING(user_id=(select auth.uid())); CREATE POLICY "Create own threads" ON public.chat_threads FOR INSERT TO authenticated WITH CHECK(user_id=(select auth.uid()));
+CREATE INDEX chat_threads_user_idx ON public.chat_threads(user_id,created_at DESC); CREATE INDEX chat_threads_business_idx ON public.chat_threads(business_id);
+CREATE TABLE public.chat_messages(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),thread_id uuid NOT NULL REFERENCES public.chat_threads(id) ON DELETE CASCADE,role text NOT NULL CHECK(role IN ('user','assistant')),content text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.chat_messages TO authenticated; GRANT ALL ON public.chat_messages TO service_role; ALTER TABLE public.chat_messages ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Read own messages" ON public.chat_messages FOR SELECT TO authenticated USING(thread_id IN (SELECT id FROM public.chat_threads WHERE user_id=(select auth.uid())));
+CREATE INDEX chat_messages_thread_idx ON public.chat_messages(thread_id,created_at,id);

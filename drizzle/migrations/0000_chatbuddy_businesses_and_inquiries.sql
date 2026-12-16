@@ -1,0 +1,14 @@
+CREATE TABLE public.businesses (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), owner_id uuid, name text NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100), information text NOT NULL CHECK (char_length(information) BETWEEN 1 AND 20000), is_demo boolean NOT NULL DEFAULT false, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.businesses TO anon; GRANT SELECT,INSERT,UPDATE,DELETE ON public.businesses TO authenticated; GRANT ALL ON public.businesses TO service_role;
+ALTER TABLE public.businesses ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public business information" ON public.businesses FOR SELECT TO anon,authenticated USING (true);
+CREATE POLICY "Create own business" ON public.businesses FOR INSERT TO authenticated WITH CHECK (owner_id=(select auth.uid()) AND NOT is_demo);
+CREATE POLICY "Edit own business" ON public.businesses FOR UPDATE TO authenticated USING(owner_id=(select auth.uid())) WITH CHECK(owner_id=(select auth.uid()) AND NOT is_demo);
+CREATE POLICY "Delete own business" ON public.businesses FOR DELETE TO authenticated USING(owner_id=(select auth.uid()));
+CREATE INDEX businesses_owner_idx ON public.businesses(owner_id,created_at DESC);
+CREATE TABLE public.customer_inquiries (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), business_id uuid NOT NULL REFERENCES public.businesses(id), name text NOT NULL CHECK(char_length(name) BETWEEN 1 AND 100), email text NOT NULL CHECK(char_length(email) <=255), phone text NOT NULL CHECK(char_length(phone) BETWEEN 7 AND 30), message text NOT NULL CHECK(char_length(message) BETWEEN 1 AND 3000), appointment_date date, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.customer_inquiries TO authenticated; GRANT ALL ON public.customer_inquiries TO service_role;
+ALTER TABLE public.customer_inquiries ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Owners read customer inquiries" ON public.customer_inquiries FOR SELECT TO authenticated USING(business_id IN (SELECT id FROM public.businesses WHERE owner_id=(select auth.uid())));
+CREATE INDEX customer_inquiries_business_idx ON public.customer_inquiries(business_id,created_at DESC,id);
+INSERT INTO public.businesses(id,name,information,is_demo) VALUES ('00000000-0000-4000-8000-000000000001','Bloom & Balance Studio','SAMPLE BUSINESS — demonstration content, not a real business. Bloom & Balance Studio offers wellness services. Services: Signature massage, 60 minutes, $85; Restorative facial, 45 minutes, $65; Wellness consultation, 30 minutes, $35. Hours: Monday–Friday 9 AM–6 PM; Saturday 10 AM–4 PM; Sunday closed. Appointment requests are not confirmed bookings. Do not invent availability, policies, discounts, addresses, or phone numbers.',true);
