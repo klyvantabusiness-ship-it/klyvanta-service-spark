@@ -1,4 +1,5 @@
 # Current tasks
+- Subscriptions: payments enabled in test mode and the three monthly plans created (starter_monthly $49, growth_monthly $99, professional_monthly $199). Still to build: checkout from each pricing button, saving subscription status, purchase/cancel/plan-change rules. Waiting on the owner's answers (where to save status, what subscribing unlocks, cancellation timing, plan changes, business country).
 - Publishing the approved privacy fix was requested for the existing public website; deployment completion is not yet confirmed.
 - External copy to public."Klyvanta" is still rejected (403 permission denied for service_role, last seen December 17, 2026); inquiries now save in Lovable Cloud and show in the app regardless. Needs the owner to fix that table's permissions in their separate project.
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
