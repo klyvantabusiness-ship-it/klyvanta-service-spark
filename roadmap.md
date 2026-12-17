@@ -1,5 +1,5 @@
 # Current tasks
-- Await external Supabase INSERT permission on existing public."Klyvanta" for service_role; the real form test returned 403 permission denied. After permission is granted, repeat the form test, verify the row, confirm owner email, and remove only the test row.
+- Await verification of external Supabase INSERT permission on existing public."Klyvanta" for service_role: the user reported granting permission, but the real form retry on December 17, 2026 at 04:01 UTC still returned 403 permission denied for that table and role. Confirm the grant in the separate project, then repeat the form test, verify the row, confirm owner email, and remove only the test row. This retry was rejected; no test row was saved and no owner email was triggered.
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
 
 # Verified
