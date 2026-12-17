@@ -3,6 +3,7 @@
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
 
 # Verified
+- Separate admin sign-in design checked on desktop and phone; visitors and a signed-in customer have no inquiry/admin links, the customer sees Page unavailable at /admin, and the owner's dashboard remains accessible (December 17, 2026).
 - Admin dashboard at /admin: signed-out visitors see sign-in only; admin sees all inquiries, status changes persist, filters work, mobile fits. Inquiries are admin-only: a visitor is refused, and a non-admin account reads no rows, cannot change statuses and cannot grant itself admin (checked December 17, 2026).
 - Professional, mobile-friendly workspace, business information saving, and website embed code.
 - Real AI business-hour and pricing answers; inquiries and appointment requests stored privately.

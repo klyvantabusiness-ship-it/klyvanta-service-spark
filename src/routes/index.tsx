@@ -66,11 +66,20 @@ function Index() {
     enabled: !!user,
   });
   const business = own.data?.[0] ?? demo;
+  const adminAccess = useQuery({
+    queryKey: ["admin-access", user?.id],
+    queryFn: async () => {
+      const result = await supabase.rpc("has_role", { _user_id: user!.id, _role: "admin" });
+      return !result.error && result.data === true;
+    },
+    enabled: !!user,
+  });
+  const isAdmin = !!user && adminAccess.data === true;
   const getLeads = useServerFn(getInquiries);
   const leads = useQuery({
     queryKey: ["inquiries", user?.id],
     queryFn: () => getLeads(),
-    enabled: !!user,
+    enabled: isAdmin,
     refetchOnMount: "always",
   });
   const [copied, setCopied] = useState(false);
@@ -79,7 +88,7 @@ function Index() {
   const tabs = [
     { id: "playground", label: "Playground", icon: LayoutDashboard },
     { id: "knowledge", label: "Business knowledge", icon: BookOpen },
-    { id: "inquiries", label: "Customer inquiries", icon: Users },
+    ...(isAdmin ? [{ id: "inquiries", label: "Customer inquiries", icon: Users }] : []),
     { id: "embed", label: "Website widget", icon: Code2 },
     { id: "settings", label: "Settings", icon: Settings2 },
   ];

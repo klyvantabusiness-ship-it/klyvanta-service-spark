@@ -68,6 +68,21 @@ function Admin() {
     { id: undefined, label: "All", count: data?.counts.all ?? 0 },
     ...INQUIRY_STATUSES.map((s) => ({ ...s, count: data?.counts[s.id] ?? 0 })),
   ];
+  if (ready && user && !list.isPending && !list.isError && !data) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-background px-6">
+        <section className="panel max-w-sm p-8 text-center">
+          <h1 className="text-xl font-semibold">Page unavailable</h1>
+          <p className="mt-3 text-sm text-muted-foreground">
+            This page is not available for your account.
+          </p>
+          <Button asChild className="mt-6">
+            <Link to="/">Return to ChatBuddy</Link>
+          </Button>
+        </section>
+      </main>
+    );
+  }
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
@@ -99,13 +114,59 @@ function Admin() {
         {!ready ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
         ) : !user ? (
-          <section className="panel mx-auto mt-6 max-w-sm p-7 text-center">
-            <ShieldCheck className="mx-auto mb-3 text-primary" size={32} />
-            <h2 className="font-semibold">Admin sign-in</h2>
-            <p className="mt-2 mb-6 text-sm text-muted-foreground">
-              Sign in with your admin account to view customer inquiries.
-            </p>
-            <SignIn />
+          <section
+            aria-labelledby="admin-sign-in-title"
+            className="panel mx-auto mt-4 grid max-w-4xl overflow-hidden sm:mt-12 md:grid-cols-2"
+          >
+            <div className="flex flex-col justify-between bg-secondary p-7 sm:p-10">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 px-3 py-1.5 text-xs font-medium text-primary">
+                  <ShieldCheck size={14} aria-hidden="true" />
+                  Private admin workspace
+                </span>
+                <h2 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+                  Your business.
+                  <br />
+                  Your inbox.
+                </h2>
+                <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
+                  One place to review customer requests and keep every conversation moving.
+                </p>
+              </div>
+              <div className="mt-8 space-y-4 border-t border-primary/15 pt-6">
+                <div className="flex items-center gap-3 text-sm">
+                  <Inbox className="shrink-0 text-primary" size={18} aria-hidden="true" />
+                  Review customer inquiries
+                </div>
+                <div className="flex items-center gap-3 text-sm">
+                  <ShieldCheck className="shrink-0 text-primary" size={18} aria-hidden="true" />
+                  Restricted to your authorized admin account
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col justify-center bg-card p-7 sm:p-10">
+              <p className="text-xs font-semibold tracking-widest text-primary uppercase">
+                Klyvanta administration
+              </p>
+              <h2 id="admin-sign-in-title" className="mt-3 text-2xl font-semibold tracking-tight">
+                Admin sign-in
+              </h2>
+              <p className="mt-3 mb-7 text-sm leading-6 text-muted-foreground">
+                Welcome back. Sign in with your authorized admin account to access your dashboard.
+              </p>
+              <SignIn />
+              <p className="mt-6 border-t border-border pt-5 text-xs leading-5 text-muted-foreground">
+                This is not a customer login. Signing in with another account does not grant access
+                to customer inquiries.
+              </p>
+              <Link
+                to="/"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
+              >
+                <ArrowLeft size={15} aria-hidden="true" />
+                Return to ChatBuddy
+              </Link>
+            </div>
           </section>
         ) : list.isPending ? (
           <p className="text-sm text-muted-foreground">Loading inquiries…</p>
