@@ -402,7 +402,12 @@ function Index() {
             />
           ) : active.id === "inquiries" ? (
             <section className="panel p-7">
-              <h2 className="text-lg font-semibold">Every connection starts here</h2>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-lg font-semibold">Every connection starts here</h2>
+                <Link to="/admin" className="text-xs font-semibold text-primary">
+                  Open admin dashboard →
+                </Link>
+              </div>
               <p className="mt-2 text-sm text-muted-foreground">
                 Every inquiry and appointment request your customers send appears here, newest
                 first.

@@ -22,6 +22,14 @@ export const inquirySchema = z.object({
     .optional(),
   trap: z.string().max(200).default(""),
 });
+export const inquiryStatusSchema = z.enum(["new", "contacted", "completed"]);
+export type InquiryStatus = z.infer<typeof inquiryStatusSchema>;
+export const INQUIRY_STATUSES: { id: InquiryStatus; label: string }[] = [
+  { id: "new", label: "New" },
+  { id: "contacted", label: "Contacted" },
+  { id: "completed", label: "Completed" },
+];
+export const ADMIN_PAGE_SIZE = 25;
 export type Business = {
   id: string;
   name: string;

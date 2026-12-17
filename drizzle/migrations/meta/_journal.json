@@ -15,6 +15,13 @@
       "when": 1797443817392,
       "tag": "0001_chatbuddy_saved_threads",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797480842524,
+      "tag": "0002_admin_roles_and_inquiry_status",
+      "breakpoints": true
     }
   ]
 }

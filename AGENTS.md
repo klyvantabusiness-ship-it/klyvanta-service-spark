@@ -35,3 +35,4 @@ use the editor.
 - Use authenticated user ownership for saved threads and dedicated thread URLs; the public playground is a labeled, unsaved sample preview.
 - Use AI Elements for the transcript, markdown, composer, and loading states, with semantic colors in `src/styles.css`.
 - Keep external inquiry writes in `src/lib/inquiries.server.ts` using the authorized connector gateway; never expose its credentials or read external inquiries through app-owned business permissions, because the external table has no business ownership column.
+- Admin access comes from `user_roles` via `has_role`; admin server functions live in `src/lib/admin.functions.ts` and check the role with the caller's client, because the `/admin` page gate is client-side only.

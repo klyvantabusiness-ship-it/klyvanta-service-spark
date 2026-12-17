@@ -3,6 +3,7 @@
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
 
 # Verified
+- Admin dashboard at /admin: signed-out visitors see sign-in only; admin sees all inquiries, status changes persist, filters work, mobile fits. Not checked with a signed-in non-admin account.
 - Professional, mobile-friendly workspace, business information saving, and website embed code.
 - Real AI business-hour and pricing answers; inquiries and appointment requests stored privately.
 - Owner notification sent for the test inquiry.
