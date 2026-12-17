@@ -34,3 +34,4 @@ use the editor.
 - Business reference information is public; edits are owner-scoped, and inquiries and saved conversations are private under RLS.
 - Use authenticated user ownership for saved threads and dedicated thread URLs; the public playground is a labeled, unsaved sample preview.
 - Use AI Elements for the transcript, markdown, composer, and loading states, with semantic colors in `src/styles.css`.
+- Keep external inquiry writes in `src/lib/inquiries.server.ts` using the authorized connector gateway; never expose its credentials or read external inquiries through app-owned business permissions, because the external table has no business ownership column.

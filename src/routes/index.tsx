@@ -403,7 +403,8 @@ function Index() {
             <section className="panel p-7">
               <h2 className="text-lg font-semibold">Every connection starts here</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                The latest 50 customer inquiries and appointment requests appear here.
+                New submissions are saved in your separate Supabase project’s Klyvanta table.
+                This list shows only earlier inquiries saved in Lovable Cloud.
               </p>
               {!user ? (
                 <div className="mt-8 max-w-sm">
@@ -439,7 +440,7 @@ function Index() {
                   <Users className="mx-auto mb-4 text-primary" size={35} />
                   <h3 className="font-medium">Room for your next customer</h3>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    New inquiries will appear here when customers send their details.
+                    View new inquiries in the Klyvanta table in your separate Supabase project.
                   </p>
                 </div>
               )}

@@ -1,5 +1,5 @@
 # Current tasks
-- Await confirmation of the external inquiry table: Supabase authorization succeeded, but `customers_inquiries` is not exposed; the existing `Klyvanta` table has the requested contact fields. Do not change submissions or create a table while this choice is pending.
+- Await external Supabase INSERT permission on existing public."Klyvanta" for service_role; the real form test returned 403 permission denied. After permission is granted, repeat the form test, verify the row, confirm owner email, and remove only the test row.
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
 
 # Verified

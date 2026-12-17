@@ -60,18 +60,10 @@ export const captureInquiry = createServerFn({ method: "POST" })
     const { readBusiness } = await import("./business.server");
     const business = await readBusiness(data.businessId);
     if (!business) return { ok: false };
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { saveExternalInquiry } = await import("./inquiries.server");
+    const saved = await saveExternalInquiry(data);
+    if (!saved.ok) return { ok: false };
     const id = crypto.randomUUID();
-    const { error } = await supabaseAdmin.from("customer_inquiries").insert({
-      id,
-      business_id: data.businessId,
-      name: data.name,
-      email: data.email,
-      phone: data.phone,
-      message: data.message,
-      appointment_date: data.appointmentDate ?? null,
-    });
-    if (error) return { ok: false };
     if (!data.trap) {
       const { notifyOwner } = await import("@lovable.dev/email-js");
       await notifyOwner(

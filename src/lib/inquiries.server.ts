@@ -1,0 +1,35 @@
+import type { z } from "zod";
+import type { inquirySchema } from "./chatbuddy";
+
+export async function saveExternalInquiry(data: z.infer<typeof inquirySchema>) {
+  const apiKey = process.env["LOVABLE_API_KEY"];
+  const connectionKey = process.env["UDC_CHATBUDDY_EXTERNAL_SUPABASE_INQUIRIES_API_KEY"];
+  if (!apiKey || !connectionKey) return { ok: false };
+  const response = await fetch(
+    "https://connector-gateway.lovable.dev/udc_chatbuddy_external_supabase_inquiries/rest/v1/Klyvanta",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "X-Connection-Api-Key": connectionKey,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        customer_name: data.name,
+        customer_email: data.email,
+        customer_phone: data.phone,
+        customer_message: data.appointmentDate
+          ? `${data.message}\n\nPreferred appointment date: ${data.appointmentDate}`
+          : data.message,
+        created_at: new Date().toISOString(),
+      }),
+    },
+  );
+  if (!response.ok) {
+    const body = await response.text();
+    console.error(`Inquiry provider request failed [${response.status}]: ${body}`);
+    return { ok: false };
+  }
+  return { ok: true };
+}
