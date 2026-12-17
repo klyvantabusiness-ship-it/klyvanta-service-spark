@@ -42,12 +42,11 @@ export const getMyBusinesses = createServerFn({ method: "GET" })
   });
 export const getInquiries = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ businessId: z.uuid() }).parse(d))
-  .handler(async ({ data, context }) => {
+  .handler(async ({ context }) => {
+    // RLS limits this to inquiries for every business the caller owns.
     const result = await context.supabase
       .from("customer_inquiries")
       .select("*")
-      .eq("business_id", data.businessId)
       .order("created_at", { ascending: false })
       .order("id")
       .limit(50);

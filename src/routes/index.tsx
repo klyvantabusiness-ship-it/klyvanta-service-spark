@@ -68,9 +68,9 @@ function Index() {
   const business = own.data?.[0] ?? demo;
   const getLeads = useServerFn(getInquiries);
   const leads = useQuery({
-    queryKey: ["inquiries", business?.id, user?.id],
-    queryFn: () => getLeads({ data: { businessId: business!.id } }),
-    enabled: !!user && !!business && business.owner_id === user.id,
+    queryKey: ["inquiries", user?.id],
+    queryFn: () => getLeads(),
+    enabled: !!user,
     refetchOnMount: "always",
   });
   const [copied, setCopied] = useState(false);
