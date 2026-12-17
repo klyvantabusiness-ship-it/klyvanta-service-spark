@@ -31,7 +31,7 @@ use the editor.
 
 ## ChatBuddy architecture
 - Keep Gateway inference in `src/lib/chat.server.ts`; the `/api/chat` route streams typed Gateway events as newline-delimited UI updates, keeping credentials server-only.
-- Business reference information is public; edits are owner-scoped, and inquiries are readable and status-editable by admins only, and saved conversations are private under RLS.
+- Public business reads use the read-only `public_business_info` allowlist view and strip unknown fields; full `businesses` reads and edits are owner-scoped under RLS, so ownership identifiers never enter public responses. Inquiries are admin-only, and saved conversations are private under RLS.
 - Use authenticated user ownership for saved threads and dedicated thread URLs; the public playground is a labeled, unsaved sample preview.
 - Use AI Elements for the transcript, markdown, composer, and loading states, with semantic colors in `src/styles.css`.
 - Keep external inquiry writes in `src/lib/inquiries.server.ts` using the authorized connector gateway; never expose its credentials or read external inquiries through app-owned business permissions, because the external table has no business ownership column.

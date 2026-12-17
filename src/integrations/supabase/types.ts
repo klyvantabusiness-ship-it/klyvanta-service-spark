@@ -106,6 +106,13 @@ export type Database = {
             referencedRelation: "businesses"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "chat_threads_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "public_business_info"
+            referencedColumns: ["id"]
+          },
         ]
       }
       customer_inquiries: {
@@ -151,6 +158,13 @@ export type Database = {
             referencedRelation: "businesses"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "customer_inquiries_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "public_business_info"
+            referencedColumns: ["id"]
+          },
         ]
       }
       user_roles: {
@@ -174,7 +188,28 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      public_business_info: {
+        Row: {
+          id: string | null
+          information: string | null
+          is_demo: boolean | null
+          name: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string | null
+          information?: string | null
+          is_demo?: boolean | null
+          name?: string | null
+        }
+        Update: {
+          id?: string | null
+          information?: string | null
+          is_demo?: boolean | null
+          name?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {

@@ -29,6 +29,13 @@
       "when": 1797481224627,
       "tag": "0003_inquiries_admin_only",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797511772163,
+      "tag": "0004_protect_business_owner_identifiers",
+      "breakpoints": true
     }
   ]
 }

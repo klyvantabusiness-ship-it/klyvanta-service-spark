@@ -1,8 +1,10 @@
 # Current tasks
+- Publish the protected business lookup to the existing public website (approved); access rules are already tightened.
 - External copy to public."Klyvanta" is still rejected (403 permission denied for service_role, last seen December 17, 2026); inquiries now save in Lovable Cloud and show in the app regardless. Needs the owner to fix that table's permissions in their separate project.
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
 
 # Verified
+- Business information privacy: public lookup contains only reference fields; anonymous owner reads are refused, a signed-in customer sees no other owner records, and owner business reads remain available. Real ChatBuddy answer and inquiry-form opening passed; private dashboard accessible; 12 tests and basic security checks passed (December 17, 2026).
 - Pricing page: all monthly prices, recommended Growth, navigation, and inactive-payment dialogs checked on desktop and phone; proposed features approved for review, all 11 existing tests passed (December 17, 2026).
 - Separate admin sign-in design checked on desktop and phone; visitors and a signed-in customer have no inquiry/admin links, the customer sees Page unavailable at /admin, and the owner's dashboard remains accessible (December 17, 2026).
 - Admin dashboard at /admin: signed-out visitors see sign-in only; admin sees all inquiries, status changes persist, filters work, mobile fits. Inquiries are admin-only: a visitor is refused, and a non-admin account reads no rows, cannot change statuses and cannot grant itself admin (checked December 17, 2026).

@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { publicBusinessSchema } from "./chatbuddy";
 export async function readBusiness(id: string) {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
   const client = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
@@ -14,7 +15,11 @@ export async function readBusiness(id: string) {
       },
     },
   });
-  const { data, error } = await client.from("businesses").select("*").eq("id", id).maybeSingle();
+  const { data, error } = await client
+    .from("public_business_info")
+    .select("id,name,information,is_demo")
+    .eq("id", id)
+    .maybeSingle();
   if (error) throw new Error("Business information is unavailable.");
-  return data;
+  return data ? publicBusinessSchema.parse(data) : null;
 }

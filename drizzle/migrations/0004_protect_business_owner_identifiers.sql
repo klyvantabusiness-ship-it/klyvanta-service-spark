@@ -1,0 +1,10 @@
+CREATE VIEW public.public_business_info WITH (security_barrier = true) AS SELECT id, name, information, is_demo FROM public.businesses;
+COMMENT ON VIEW public.public_business_info IS 'Intentionally public, read-only customer reference projection. Uses view-owner access to expose only id, name, information, and is_demo; never add ownership or private fields here.';
+REVOKE ALL ON public.public_business_info FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON public.public_business_info TO anon, authenticated;
+GRANT SELECT ON public.public_business_info TO service_role;
+DROP POLICY "Public business information" ON public.businesses;
+CREATE POLICY "Owners read own business records" ON public.businesses FOR SELECT TO authenticated USING (owner_id = (SELECT auth.uid()));
+REVOKE ALL ON public.businesses FROM PUBLIC, anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.businesses TO authenticated;
+GRANT ALL ON public.businesses TO service_role;

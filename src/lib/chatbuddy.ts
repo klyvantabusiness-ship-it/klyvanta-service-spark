@@ -30,13 +30,14 @@ export const INQUIRY_STATUSES: { id: InquiryStatus; label: string }[] = [
   { id: "completed", label: "Completed" },
 ];
 export const ADMIN_PAGE_SIZE = 25;
-export type Business = {
-  id: string;
-  name: string;
-  information: string;
-  is_demo: boolean;
-  owner_id: string | null;
-};
+// Strip all fields outside the customer-facing projection, even if a read expands later.
+export const publicBusinessSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  information: z.string(),
+  is_demo: z.boolean(),
+});
+export type Business = z.infer<typeof publicBusinessSchema>;
 export const pageMeta = (title: string) => ({
   meta: [
     { title: `${title} · Klyvanta ChatBuddy` },
