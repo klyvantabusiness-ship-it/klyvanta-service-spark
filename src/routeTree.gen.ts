@@ -14,7 +14,9 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ChatBusinessIdRouteImport } from './routes/chat.$businessId'
+import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as ChatBusinessIdThreadIdRouteImport } from './routes/chat.$businessId_.$threadId'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,11 +43,22 @@ const ChatBusinessIdRoute = ChatBusinessIdRouteImport.update({
   path: '/chat/$businessId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
+  id: '/checkout/return',
+  path: '/checkout/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChatBusinessIdThreadIdRoute = ChatBusinessIdThreadIdRouteImport.update({
   id: '/chat/$businessId_/$threadId',
   path: '/chat/$businessId/$threadId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,7 +66,9 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,7 +76,9 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,7 +87,9 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/chat/$businessId_/$threadId': typeof ChatBusinessIdThreadIdRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -80,7 +99,9 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/api/chat'
     | '/chat/$businessId'
+    | '/checkout/return'
     | '/chat/$businessId/$threadId'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -88,7 +109,9 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/api/chat'
     | '/chat/$businessId'
+    | '/checkout/return'
     | '/chat/$businessId/$threadId'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -96,7 +119,9 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/api/chat'
     | '/chat/$businessId'
+    | '/checkout/return'
     | '/chat/$businessId_/$threadId'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -105,7 +130,9 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   ApiChatRoute: typeof ApiChatRoute
   ChatBusinessIdRoute: typeof ChatBusinessIdRoute
+  CheckoutReturnRoute: typeof CheckoutReturnRoute
   ChatBusinessIdThreadIdRoute: typeof ChatBusinessIdThreadIdRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -145,11 +172,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatBusinessIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/return': {
+      id: '/checkout/return'
+      path: '/checkout/return'
+      fullPath: '/checkout/return'
+      preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chat/$businessId_/$threadId': {
       id: '/chat/$businessId_/$threadId'
       path: '/chat/$businessId/$threadId'
       fullPath: '/chat/$businessId/$threadId'
       preLoaderRoute: typeof ChatBusinessIdThreadIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -161,7 +202,9 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   ApiChatRoute: ApiChatRoute,
   ChatBusinessIdRoute: ChatBusinessIdRoute,
+  CheckoutReturnRoute: CheckoutReturnRoute,
   ChatBusinessIdThreadIdRoute: ChatBusinessIdThreadIdRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

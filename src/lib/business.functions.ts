@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { businessSchema, inquirySchema } from "./chatbuddy";
+import { REQUIRED_TIER, canUse, planForTier } from "./plans";
 export const getBusiness = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ id: z.uuid() }).parse(d))
   .handler(async ({ data }) => {
@@ -12,6 +13,22 @@ export const saveBusiness = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => businessSchema.parse(d))
   .handler(async ({ data, context }) => {
+    // Plan locks: adding business information needs Starter, editing it needs Professional.
+    // The admin keeps full access, and locks stay off until customers can actually subscribe.
+    const { requestPaymentsEnv, paymentsOpen, callerTier } = await import("./payments-env.server");
+    const env = requestPaymentsEnv();
+    if (paymentsOpen(env)) {
+      const role = await context.supabase.rpc("has_role", {
+        _user_id: context.userId,
+        _role: "admin",
+      });
+      if (role.data !== true) {
+        const feature = data.id ? "editBusinessInfo" : "addBusinessInfo";
+        const tier = await callerTier(context.supabase, context.userId, env);
+        if (!canUse(feature, tier))
+          throw new Error(`The ${planForTier(REQUIRED_TIER[feature])?.name} plan is required.`);
+      }
+    }
     const result = data.id
       ? await context.supabase
           .from("businesses")

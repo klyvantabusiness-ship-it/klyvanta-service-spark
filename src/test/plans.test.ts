@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { PLANS, activeTier, canUse, hasAccess } from "@/lib/plans";
+import { isPreviewHost } from "@/lib/payments-env.server";
+
+const now = new Date("2026-12-17T12:00:00Z");
+const future = "2027-01-10T00:00:00Z";
+const past = "2026-12-01T00:00:00Z";
+const sub = (status: string, price_id: string, current_period_end: string | null) => ({
+  status,
+  price_id,
+  current_period_end,
+});
+
+describe("Subscription plans", () => {
+  it("charges $49, $99 and $199 a month", () => {
+    expect(PLANS.map((p) => [p.name, p.price])).toEqual([
+      ["Starter", 49],
+      ["Growth", 99],
+      ["Professional", 199],
+    ]);
+  });
+
+  it("keeps a cancelled plan until the paid month ends, then removes it", () => {
+    expect(hasAccess(sub("canceled", "growth_monthly", future), now)).toBe(true);
+    expect(hasAccess(sub("canceled", "growth_monthly", past), now)).toBe(false);
+    expect(hasAccess(sub("active", "growth_monthly", future), now)).toBe(true);
+    expect(hasAccess(sub("unpaid", "growth_monthly", future), now)).toBe(false);
+    expect(hasAccess(null, now)).toBe(false);
+  });
+
+  it("unlocks each feature only on its plan or a higher one", () => {
+    const tier = (price: string) => activeTier(sub("active", price, future), now);
+    expect(canUse("addBusinessInfo", 0)).toBe(false);
+    expect(canUse("addBusinessInfo", tier("starter_monthly"))).toBe(true);
+    expect(canUse("websiteWidget", tier("starter_monthly"))).toBe(false);
+    expect(canUse("websiteWidget", tier("growth_monthly"))).toBe(true);
+    expect(canUse("editBusinessInfo", tier("growth_monthly"))).toBe(false);
+    expect(canUse("editBusinessInfo", tier("professional_monthly"))).toBe(true);
+    expect(canUse("websiteWidget", tier("professional_monthly"))).toBe(true);
+    expect(activeTier(sub("canceled", "professional_monthly", past), now)).toBe(0);
+  });
+
+  it("allows test payments only on preview hosts, never on the public site", () => {
+    for (const h of [
+      "localhost",
+      "id-preview--00330557-3fb8-434b-b8e3-d00fb1e9a819.lovable.app",
+      "project--00330557-3fb8-434b-b8e3-d00fb1e9a819-dev.lovable.app",
+    ])
+      expect(isPreviewHost(h)).toBe(true);
+    for (const h of [
+      "klyvanta-service-spark.lovable.app",
+      "project--00330557-3fb8-434b-b8e3-d00fb1e9a819.lovable.app",
+      "www.klyvanta.com",
+    ])
+      expect(isPreviewHost(h)).toBe(false);
+  });
+});

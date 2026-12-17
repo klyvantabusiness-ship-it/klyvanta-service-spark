@@ -36,3 +36,9 @@ use the editor.
 - Use AI Elements for the transcript, markdown, composer, and loading states, with semantic colors in `src/styles.css`.
 - Keep external inquiry writes in `src/lib/inquiries.server.ts` using the authorized connector gateway; never expose its credentials or read external inquiries through app-owned business permissions, because the external table has no business ownership column.
 - Admin access comes from `user_roles` via `has_role`; admin server functions live in `src/lib/admin.functions.ts` and check the role with the caller's client, because the `/admin` page gate is client-side only.
+
+## Payments
+- All Stripe calls go through `createStripeClient` in `src/lib/stripe.server.ts` (connector gateway); the env keys are gateway identifiers, so a direct Stripe client fails.
+- The server derives the payment mode from the request host (`requestPaymentsEnv` in `src/lib/payments-env.server.ts`) and the subscriber from the session; never accept either from the browser, or a public visitor could subscribe with a test card.
+- Subscription rows are written only by the signature-verified webhook at `src/routes/api/public/payments/webhook.ts` and payment server functions (service role); customers read their own row under RLS.
+- Plan levels and feature locks live in `src/lib/plans.ts` and are enforced in the server function as well as the UI; the admin is exempt, and locks stay off where checkout is not available.

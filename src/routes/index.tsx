@@ -32,6 +32,7 @@ import {
   X,
   Copy,
   CreditCard,
+  Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ChatWindow } from "@/components/chat-window";
@@ -40,6 +41,8 @@ import { useSession } from "@/lib/session-context";
 import { getBusiness, getMyBusinesses, saveBusiness, getInquiries } from "@/lib/business.functions";
 import { DEMO_ID, businessSchema, pageMeta, type Business } from "@/lib/chatbuddy";
 import { supabase } from "@/integrations/supabase/client";
+import { useSubscription } from "@/hooks/use-subscription";
+import { REQUIRED_TIER, canUse, planForTier, type LockedFeature } from "@/lib/plans";
 const demoOptions = queryOptions({
   queryKey: ["business", DEMO_ID],
   queryFn: () => getBusiness({ data: { id: DEMO_ID } }),
@@ -76,6 +79,14 @@ function Index() {
     enabled: !!user,
   });
   const isAdmin = !!user && adminAccess.data === true;
+  const subscription = useSubscription();
+  // Plan locks apply once checkout is available here; the admin always keeps full access.
+  const lockedPlan = (feature: LockedFeature) =>
+    !subscription.paymentsOpen || isAdmin || canUse(feature, subscription.tier)
+      ? null
+      : (planForTier(REQUIRED_TIER[feature])?.name ?? null);
+  const widgetPlan = lockedPlan("websiteWidget");
+  const navigate = Route.useNavigate();
   const getLeads = useServerFn(getInquiries);
   const leads = useQuery({
     queryKey: ["inquiries", user?.id],
@@ -95,6 +106,10 @@ function Index() {
   ];
   const active = tabs.find((t) => t.id === section) ?? tabs[0]!;
   function openEmbed() {
+    if (widgetPlan) {
+      void navigate({ to: "/", search: { section: "embed" } });
+      return;
+    }
     setEmbedCode(
       `<iframe src="${window.location.origin}/chat/${business!.id}" title="Chat with ${business!.name.replace(/[<>"&]/g, "")}" width="400" height="720" style="border:0;border-radius:16px;max-width:100%" allow="clipboard-write"></iframe>`,
     );
@@ -412,6 +427,9 @@ function Index() {
               key={business.id}
               business={business}
               signedIn={!!user}
+              lockedPlan={
+                user ? lockedPlan(business.is_demo ? "addBusinessInfo" : "editBusinessInfo") : null
+              }
               onSignIn={() => setModal("signin")}
             />
           ) : active.id === "inquiries" ? (
@@ -465,6 +483,8 @@ function Index() {
                 </div>
               )}
             </section>
+          ) : active.id === "embed" && widgetPlan ? (
+            <PlanLock plan={widgetPlan} feature="The website chat widget" />
           ) : active.id === "embed" ? (
             <section className="panel p-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
@@ -616,13 +636,31 @@ function Index() {
     </div>
   );
 }
+function PlanLock({ plan, feature }: { plan: string; feature: string }) {
+  return (
+    <section className="panel p-8" data-testid="plan-lock">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
+        <Lock aria-hidden="true" />
+      </div>
+      <h2 className="mt-5 text-xl font-semibold">Available on the {plan} plan</h2>
+      <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
+        {feature} is included with the {plan} plan and higher.
+      </p>
+      <Button asChild className="mt-6">
+        <Link to="/pricing">View plans</Link>
+      </Button>
+    </section>
+  );
+}
 function BusinessEditor({
   business,
   signedIn,
+  lockedPlan,
   onSignIn,
 }: {
   business: Business;
   signedIn: boolean;
+  lockedPlan: string | null;
   onSignIn: () => void;
 }) {
   const [name, setName] = useState(business.is_demo ? "" : business.name);
@@ -712,7 +750,16 @@ function BusinessEditor({
             Your business information has been saved.
           </p>
         )}
-        <Button disabled={save.isPending} type="submit">
+        {lockedPlan && (
+          <p role="note" className="mb-4 text-xs leading-5 text-muted-foreground">
+            {business.is_demo ? "Adding" : "Editing"} your business information is included with the{" "}
+            {lockedPlan} plan and higher.{" "}
+            <Link to="/pricing" className="font-medium text-primary underline">
+              View plans
+            </Link>
+          </p>
+        )}
+        <Button disabled={save.isPending || !!lockedPlan} type="submit">
           <CheckCircle2 size={15} />
           {save.isPending ? "Saving…" : signedIn ? "Save business information" : "Sign in to save"}
         </Button>

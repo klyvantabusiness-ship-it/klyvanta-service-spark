@@ -8,7 +8,7 @@ export const Route = createFileRoute("/pricing")({
       {
         name: "description",
         content:
-          "Explore Klyvanta's monthly Starter, Growth, and Professional plans. Subscription checkout is not yet available.",
+          "Klyvanta ChatBuddy's monthly Starter, Growth, and Professional plans for small-business customer service.",
       },
       { property: "og:title", content: "Simple monthly pricing | Klyvanta ChatBuddy" },
       {

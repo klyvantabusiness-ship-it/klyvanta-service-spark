@@ -36,6 +36,20 @@
       "when": 1797511772163,
       "tag": "0004_protect_business_owner_identifiers",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797513432739,
+      "tag": "0005_create_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797513553013,
+      "tag": "0006_subscription_scheduled_plan",
+      "breakpoints": true
     }
   ]
 }
