@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
@@ -109,7 +110,7 @@ export function Pricing() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <Link to="/" className="flex items-center gap-3" aria-label="Klyvanta home">
-            <img src="/favicon.svg" alt="" className="size-10 shrink-0" />
+            <img src={LOGO_URL} alt="" className="size-10 shrink-0" />
             <div className="text-lg font-semibold tracking-tight">
               Klyvanta<span className="text-primary">.</span>
               <span className="block text-[10px] tracking-[0.2em] text-muted-foreground">

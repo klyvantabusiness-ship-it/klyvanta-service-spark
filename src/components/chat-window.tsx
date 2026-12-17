@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { useState, useRef, useEffect } from "react";
 import type { UIMessage } from "ai";
 import {
@@ -127,7 +128,7 @@ export function ChatWindow({
     <div className="chat-frame">
       <header className="flex items-center gap-3 border-b border-border px-5 py-4">
         <div className="chat-mark">
-          <img src="/favicon.svg" alt="" />
+          <img src={LOGO_URL} alt="" />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold">{business.name}</h3>

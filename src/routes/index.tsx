@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -125,7 +126,7 @@ function Index() {
     <div className="workspace">
       <aside className="sidebar">
         <Link to="/" className="brand">
-          <img src="/favicon.svg" alt="" className="h-10 w-10" />
+          <img src={LOGO_URL} alt="" className="h-10 w-10" />
           <div>
             <div className="brand-name">
               Klyvanta<span className="text-primary">.</span>
@@ -273,7 +274,7 @@ function Index() {
                 <div className="hero-art" aria-hidden="true">
                   <div className="hero-orbit" />
                   <div className="face">
-                    <img src="/favicon.svg" alt="" className="h-[68px] w-[68px] rounded-[20px]" />
+                    <img src={LOGO_URL} alt="" className="h-[68px] w-[68px]" />
                   </div>
                   <span className="badge">
                     <Check size={23} />
@@ -568,7 +569,7 @@ function Index() {
             </button>
             {modal === "signin" ? (
               <>
-                <img src="/favicon.svg" alt="" className="mb-5 h-12 w-12" />
+                <img src={LOGO_URL} alt="" className="mb-5 h-12 w-12" />
                 <h2 className="text-xl font-semibold">Make room for better conversations.</h2>
                 <p className="mb-6 mt-3 text-sm leading-6 text-muted-foreground">
                   Sign in to add your business information, save conversations, and manage customer
