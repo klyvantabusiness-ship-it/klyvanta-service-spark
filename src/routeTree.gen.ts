@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ChatBusinessIdRouteImport } from './routes/chat.$businessId'
 import { Route as ChatBusinessIdThreadIdRouteImport } from './routes/chat.$businessId_.$threadId'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -44,6 +50,7 @@ const ChatBusinessIdThreadIdRoute = ChatBusinessIdThreadIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/pricing': typeof PricingRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/pricing': typeof PricingRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
@@ -59,6 +67,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/pricing': typeof PricingRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/chat/$businessId_/$threadId': typeof ChatBusinessIdThreadIdRoute
@@ -68,6 +77,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/pricing'
     | '/api/chat'
     | '/chat/$businessId'
     | '/chat/$businessId/$threadId'
@@ -75,6 +85,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/pricing'
     | '/api/chat'
     | '/chat/$businessId'
     | '/chat/$businessId/$threadId'
@@ -82,6 +93,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/pricing'
     | '/api/chat'
     | '/chat/$businessId'
     | '/chat/$businessId_/$threadId'
@@ -90,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  PricingRoute: typeof PricingRoute
   ApiChatRoute: typeof ApiChatRoute
   ChatBusinessIdRoute: typeof ChatBusinessIdRoute
   ChatBusinessIdThreadIdRoute: typeof ChatBusinessIdThreadIdRoute
@@ -109,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -138,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  PricingRoute: PricingRoute,
   ApiChatRoute: ApiChatRoute,
   ChatBusinessIdRoute: ChatBusinessIdRoute,
   ChatBusinessIdThreadIdRoute: ChatBusinessIdThreadIdRoute,

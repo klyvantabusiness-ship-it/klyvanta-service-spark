@@ -31,6 +31,7 @@ import {
   LogOut,
   X,
   Copy,
+  CreditCard,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ChatWindow } from "@/components/chat-window";
@@ -135,6 +136,10 @@ function Index() {
               )}
             </Link>
           ))}
+          <Link to="/pricing" className="nav-item">
+            <CreditCard />
+            Pricing
+          </Link>
         </nav>
         <div className="sidebar-bottom mt-auto">
           <div className="rounded-xl border border-border bg-background p-4">
