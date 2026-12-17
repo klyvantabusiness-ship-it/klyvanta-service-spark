@@ -1,4 +1,5 @@
 # Current tasks
+- Await confirmation of the external inquiry table: Supabase authorization succeeded, but `customers_inquiries` is not exposed; the existing `Klyvanta` table has the requested contact fields. Do not change submissions or create a table while this choice is pending.
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
 
 # Verified
