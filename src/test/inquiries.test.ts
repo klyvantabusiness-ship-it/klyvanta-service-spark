@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveExternalInquiry } from "@/lib/inquiries.server";
+import { saveExternalInquiry, saveInquiry } from "@/lib/inquiries.server";
+
+const insert = vi.fn();
+vi.mock("@/integrations/supabase/client.server", () => ({
+  supabaseAdmin: { from: () => ({ insert }) },
+}));
 import { DEMO_ID } from "@/lib/chatbuddy";
 
 const inquiry = {
@@ -51,5 +56,28 @@ describe("External inquiry submissions", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Denied", { status: 403 })));
     expect(await saveExternalInquiry(inquiry)).toEqual({ ok: false });
+  });
+});
+describe("Inquiries the owner sees in the app", () => {
+  it("still registers the inquiry when the external table rejects it", async () => {
+    mockConnection();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    insert.mockResolvedValue({ error: null });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Denied", { status: 403 })));
+    expect(await saveInquiry("id-1", inquiry)).toEqual({ ok: true });
+    expect(insert).toHaveBeenCalledWith({
+      id: "id-1",
+      business_id: DEMO_ID,
+      name: "Alex",
+      email: "alex@example.com",
+      phone: "5551234567",
+      message: "Please contact me.",
+      appointment_date: null,
+    });
+  });
+  it("reports failure when the inquiry cannot be stored", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    insert.mockResolvedValue({ error: { message: "down" } });
+    expect(await saveInquiry("id-2", inquiry)).toEqual({ ok: false });
   });
 });

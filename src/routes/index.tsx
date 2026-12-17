@@ -70,7 +70,8 @@ function Index() {
   const leads = useQuery({
     queryKey: ["inquiries", business?.id, user?.id],
     queryFn: () => getLeads({ data: { businessId: business!.id } }),
-    enabled: !!user && !!business && !business.is_demo,
+    enabled: !!user && !!business && business.owner_id === user.id,
+    refetchOnMount: "always",
   });
   const [copied, setCopied] = useState(false);
   const [embedCode, setEmbedCode] = useState("");
@@ -403,8 +404,8 @@ function Index() {
             <section className="panel p-7">
               <h2 className="text-lg font-semibold">Every connection starts here</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                New submissions are saved in your separate Supabase project’s Klyvanta table.
-                This list shows only earlier inquiries saved in Lovable Cloud.
+                Every inquiry and appointment request your customers send appears here, newest
+                first.
               </p>
               {!user ? (
                 <div className="mt-8 max-w-sm">
@@ -440,7 +441,7 @@ function Index() {
                   <Users className="mx-auto mb-4 text-primary" size={35} />
                   <h3 className="font-medium">Room for your next customer</h3>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    View new inquiries in the Klyvanta table in your separate Supabase project.
+                    New inquiries will appear here as soon as a customer sends one.
                   </p>
                 </div>
               )}

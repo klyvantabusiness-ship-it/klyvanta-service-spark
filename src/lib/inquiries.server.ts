@@ -33,3 +33,27 @@ export async function saveExternalInquiry(data: z.infer<typeof inquirySchema>) {
   }
   return { ok: true };
 }
+
+/** Saves every inquiry where the owner reads it in the app; the external copy is best effort. */
+export async function saveInquiry(id: string, data: z.infer<typeof inquirySchema>) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { error } = await supabaseAdmin.from("customer_inquiries").insert({
+    id,
+    business_id: data.businessId,
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+    message: data.message,
+    appointment_date: data.appointmentDate ?? null,
+  });
+  if (error) {
+    console.error(`Inquiry could not be saved: ${error.message}`);
+    return { ok: false };
+  }
+  try {
+    await saveExternalInquiry(data);
+  } catch (e) {
+    console.error("External inquiry copy failed:", e);
+  }
+  return { ok: true };
+}

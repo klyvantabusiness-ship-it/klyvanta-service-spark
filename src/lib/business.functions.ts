@@ -60,10 +60,10 @@ export const captureInquiry = createServerFn({ method: "POST" })
     const { readBusiness } = await import("./business.server");
     const business = await readBusiness(data.businessId);
     if (!business) return { ok: false };
-    const { saveExternalInquiry } = await import("./inquiries.server");
-    const saved = await saveExternalInquiry(data);
-    if (!saved.ok) return { ok: false };
+    const { saveInquiry } = await import("./inquiries.server");
     const id = crypto.randomUUID();
+    const saved = await saveInquiry(id, data);
+    if (!saved.ok) return { ok: false };
     if (!data.trap) {
       const { notifyOwner } = await import("@lovable.dev/email-js");
       await notifyOwner(

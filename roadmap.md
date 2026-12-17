@@ -1,5 +1,5 @@
 # Current tasks
-- Await read-only permission diagnostics for external Supabase public."Klyvanta": the user reported has_table_privilege INSERT=true, but the real form retry on December 17, 2026 at 04:04 UTC still returned 403 permission denied for service_role. A zero-row GET also returned 403 with a SELECT grant hint. The writer already requests return=minimal. Inspect schema/table/column privileges and triggers in the exact external project before further submissions or permission changes; then verify the row and owner email and remove only the test row. The latest retry saved no test row and triggered no owner email.
+- External copy to public."Klyvanta" is still rejected (403 permission denied for service_role, last seen December 17, 2026); inquiries now save in Lovable Cloud and show in the app regardless. Needs the owner to fix that table's permissions in their separate project.
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
 
 # Verified

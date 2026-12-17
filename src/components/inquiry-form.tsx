@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { captureInquiry } from "@/lib/business.functions";
 import { inquirySchema } from "@/lib/chatbuddy";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,11 @@ export function InquiryForm({
 }) {
   const [error, setError] = useState("");
   const fn = useServerFn(captureInquiry);
-  const mutation = useMutation({ mutationFn: fn });
+  const qc = useQueryClient();
+  const mutation = useMutation({
+    mutationFn: fn,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["inquiries"] }),
+  });
   const [done, setDone] = useState(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
