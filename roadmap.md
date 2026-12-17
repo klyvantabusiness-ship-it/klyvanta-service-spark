@@ -1,5 +1,5 @@
 # Current tasks
-- Publish the protected business lookup to the existing public website (approved); access rules are already tightened.
+- Publishing the approved privacy fix was requested for the existing public website; deployment completion is not yet confirmed.
 - External copy to public."Klyvanta" is still rejected (403 permission denied for service_role, last seen December 17, 2026); inquiries now save in Lovable Cloud and show in the app regardless. Needs the owner to fix that table's permissions in their separate project.
 - Await real business information: the playground uses clearly labeled Bloom & Balance Studio sample content.
 
