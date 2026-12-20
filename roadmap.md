@@ -13,3 +13,4 @@
 - Owner notification sent for the test inquiry.
 - Separate customer conversation URLs, Cloud persistence across reloads, and private-history access.
 - Compilation and five tests passed; lint passed with only existing component-export warnings.
+- Whop connection (requested December 20, 2026): the $99/month Whop membership "Klyvanta ChatBuddy" unlocks Growth features (owner confirmed). Verify memberships server-side, save status in this website's database, revoke on expiry/cancel, verified webhooks, keep Stripe unchanged. Buyers are matched by the email they sign in with (owner confirmed). Only business tools need a plan; visitor chats and the sample stay open (owner confirmed).
