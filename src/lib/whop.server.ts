@@ -1,12 +1,11 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { whopGrantsAccess, type WhopMembershipState } from "./plans";
 
-// Set once the Whop account is connected; while either is empty nothing is granted.
 /** The connected Whop account in the connector gateway. */
-export const WHOP_CONNECTOR_ID = "";
-const WHOP_CONNECTION_KEY_ENV = "";
+export const WHOP_CONNECTOR_ID = "udc_whop";
+const WHOP_CONNECTION_KEY_ENV = "UDC_WHOP_API_KEY";
 /** The Whop product ("Klyvanta ChatBuddy", $99/month) whose members get Growth features. */
-export const WHOP_PRODUCT_ID = "";
+export const WHOP_PRODUCT_ID = "prod_gmyXhNwZPRq0Z";
 
 const STALE_AFTER_MS = 6 * 60 * 60 * 1000;
 
