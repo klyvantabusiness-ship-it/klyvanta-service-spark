@@ -238,6 +238,55 @@ export type Database = {
         }
         Relationships: []
       }
+      whop_memberships: {
+        Row: {
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          email: string | null
+          id: string
+          product_id: string
+          status: string
+          updated_at: string
+          user_id: string | null
+          variant_id: string | null
+          whop_member_id: string | null
+          whop_membership_id: string
+          whop_user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          email?: string | null
+          id?: string
+          product_id: string
+          status: string
+          updated_at?: string
+          user_id?: string | null
+          variant_id?: string | null
+          whop_member_id?: string | null
+          whop_membership_id: string
+          whop_user_id?: string | null
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          email?: string | null
+          id?: string
+          product_id?: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+          variant_id?: string | null
+          whop_member_id?: string | null
+          whop_membership_id?: string
+          whop_user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       public_business_info: {

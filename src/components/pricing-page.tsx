@@ -172,6 +172,14 @@ export function Pricing() {
                 ? `It switches to ${next.name} on ${periodEnd}.`
                 : `It renews on ${periodEnd}.`}
           </div>
+        ) : sub.whop ? (
+          <div
+            role="status"
+            className="mx-auto mt-8 max-w-2xl rounded-xl border border-border bg-card px-5 py-4 text-center text-sm leading-6 text-muted-foreground"
+          >
+            <strong className="font-medium text-foreground">Your Whop membership is active.</strong>{" "}
+            It includes everything in Growth, so you don't need a plan here. It is managed on Whop.
+          </div>
         ) : null}
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {plans.map((plan) => {

@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/session-context";
-import { activeTier, hasAccess, planForPrice } from "@/lib/plans";
+import { useServerFn } from "@tanstack/react-start";
+import { activeTier, combinedTier, hasAccess, planForPrice } from "@/lib/plans";
+import { getWhopAccess } from "@/lib/whop.functions";
 import { paymentsEnvironment } from "@/lib/stripe";
 
 /** The signed-in customer's latest subscription for this build's payment mode (test or live). */
@@ -24,16 +26,28 @@ export function useSubscription() {
       return data;
     },
   });
+  // The server links and re-checks the Whop membership; the browser only learns the outcome.
+  const checkWhop = useServerFn(getWhopAccess);
+  const whopQuery = useQuery({
+    queryKey: ["whop-access", user?.id],
+    enabled: ready && !!user,
+    staleTime: 5 * 60 * 1000,
+    queryFn: () => checkWhop(),
+  });
+  const whop = whopQuery.data ?? null;
   const sub = query.data ?? null;
   const active = hasAccess(sub);
   return {
     subscription: sub,
     active,
-    tier: activeTier(sub),
+    /** Plan level from the website subscription or the Whop membership, whichever is higher. */
+    tier: combinedTier(activeTier(sub), whop !== null),
+    /** The customer's active Whop membership, or null. */
+    whop,
     plan: active ? planForPrice(sub?.price_id) : null,
     /** False when this version of the site has no checkout yet; plan locks are off then. */
     paymentsOpen: env !== null,
-    loading: query.isLoading,
+    loading: query.isLoading || whopQuery.isLoading,
     refetch: query.refetch,
   };
 }

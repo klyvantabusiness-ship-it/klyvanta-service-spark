@@ -50,6 +50,13 @@
       "when": 1797513553013,
       "tag": "0006_subscription_scheduled_plan",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797808582772,
+      "tag": "0007_create_whop_memberships",
+      "breakpoints": true
     }
   ]
 }

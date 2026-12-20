@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLANS, activeTier, canUse, hasAccess } from "@/lib/plans";
+import { PLANS, activeTier, canUse, combinedTier, hasAccess, whopGrantsAccess } from "@/lib/plans";
 import { isPreviewHost } from "@/lib/payments-env.server";
 
 const now = new Date("2026-12-17T12:00:00Z");
@@ -53,5 +53,22 @@ describe("Subscription plans", () => {
       "www.klyvanta.com",
     ])
       expect(isPreviewHost(h)).toBe(false);
+  });
+
+  it("gives an active Whop membership Growth features and removes them when it ends", () => {
+    const whop = (status: string, end: string | null) =>
+      whopGrantsAccess({ status, current_period_end: end }, now);
+    expect(whop("active", future)).toBe(true);
+    expect(whop("trialing", future)).toBe(true);
+    expect(whop("canceled", future)).toBe(false);
+    expect(whop("expired", future)).toBe(false);
+    expect(whop("active", past)).toBe(false);
+    expect(whopGrantsAccess(null, now)).toBe(false);
+    const tier = combinedTier(0, true);
+    expect(canUse("addBusinessInfo", tier)).toBe(true);
+    expect(canUse("websiteWidget", tier)).toBe(true);
+    expect(canUse("editBusinessInfo", tier)).toBe(false);
+    expect(canUse("websiteWidget", combinedTier(0, false))).toBe(false);
+    expect(combinedTier(3, true)).toBe(3);
   });
 });

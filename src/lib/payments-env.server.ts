@@ -1,7 +1,7 @@
 import { getRequest } from "@tanstack/react-start/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { activeTier } from "./plans";
+import { activeTier, combinedTier, whopGrantsAccess } from "./plans";
 import type { StripeEnv } from "./stripe.server";
 
 const PREVIEW_LABEL = /^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/;
@@ -34,7 +34,7 @@ export function paymentsOpen(env: StripeEnv): boolean {
   return !!process.env[env === "sandbox" ? "STRIPE_SANDBOX_API_KEY" : "STRIPE_LIVE_API_KEY"];
 }
 
-/** The caller's plan level (0-3), read under RLS so it is always their own subscription. */
+/** The caller's plan level (0-3) from their subscription or Whop membership, read under RLS so it is always their own. */
 export async function callerTier(
   supabase: SupabaseClient<Database>,
   userId: string,
@@ -49,5 +49,15 @@ export async function callerTier(
     .limit(1)
     .maybeSingle();
   if (error) throw new Error("Your plan could not be checked.");
-  return activeTier(data);
+  // A Whop membership linked to this account counts as well (read under RLS: own rows only).
+  const whop = await supabase
+    .from("whop_memberships")
+    .select("status, current_period_end")
+    .eq("user_id", userId)
+    .limit(20);
+  if (whop.error) throw new Error("Your plan could not be checked.");
+  return combinedTier(
+    activeTier(data),
+    whop.data.some((m) => whopGrantsAccess(m)),
+  );
 }

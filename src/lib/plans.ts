@@ -46,3 +46,26 @@ export function canUse(feature: LockedFeature, tier: number): boolean {
 export function planForTier(tier: number) {
   return PLANS.find((p) => p.tier === tier) ?? null;
 }
+
+/** Owner's rule: an active Whop membership ($99/month "Klyvanta ChatBuddy") unlocks the Growth plan's features. */
+export const WHOP_TIER = 2;
+
+export type WhopMembershipState = { status: string; current_period_end: string | null };
+
+// Whop keeps retrying a failed renewal for about 3 days; after that a period that was never renewed has lapsed.
+const WHOP_RENEWAL_GRACE_MS = 3 * 24 * 60 * 60 * 1000;
+
+/** Whop access ends as soon as the membership is canceled or expired, or its paid period runs out unrenewed. */
+export function whopGrantsAccess(
+  m: WhopMembershipState | null | undefined,
+  now = new Date(),
+): boolean {
+  if (!m || !["active", "trialing", "past_due", "completed"].includes(m.status)) return false;
+  if (!m.current_period_end) return true;
+  return new Date(m.current_period_end).getTime() + WHOP_RENEWAL_GRACE_MS > now.getTime();
+}
+
+/** The customer's plan level from either way of paying: the website subscription or Whop. */
+export function combinedTier(subscriptionTier: number, whopActive: boolean): number {
+  return Math.max(subscriptionTier, whopActive ? WHOP_TIER : 0);
+}

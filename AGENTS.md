@@ -42,3 +42,8 @@ use the editor.
 - The server derives the payment mode from the request host (`requestPaymentsEnv` in `src/lib/payments-env.server.ts`) and the subscriber from the session; never accept either from the browser, or a public visitor could subscribe with a test card.
 - Subscription rows are written only by the signature-verified webhook at `src/routes/api/public/payments/webhook.ts` and payment server functions (service role); customers read their own row under RLS.
 - Plan levels and feature locks live in `src/lib/plans.ts` and are enforced in the server function as well as the UI; the admin is exempt, and locks stay off where checkout is not available.
+
+## Whop
+- Whop reads go through the connector gateway in `src/lib/whop.server.ts`; the connector id, connection key name and product id are constants there, and nothing is granted while they are empty.
+- The webhook at `src/routes/api/public/whop/webhook.ts` verifies the signature, then reads the membership back from Whop instead of trusting the payload, because deliveries can arrive out of order.
+- Whop rows are linked to an account only on the server by confirmed email (`syncWhopAccess`); the plan level is the higher of the Stripe subscription and Whop (`combinedTier` in `src/lib/plans.ts`), enforced in `callerTier`.
