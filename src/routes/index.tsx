@@ -232,12 +232,12 @@ function Index() {
               </div>
               <h1 className="section-heading">
                 {active.id === "playground"
-                  ? "Meet your new customer-service sidekick."
+                  ? "Customer questions. Meet your 24/7 assistant."
                   : active.label}
               </h1>
               <p className="mt-2 text-[13px] text-muted-foreground">
                 {active.id === "playground"
-                  ? "Helpful conversations. Happy customers. A little more time for you."
+                  ? "Answer questions, capture inquiries, and keep the conversation going—even after closing time."
                   : "Give your customers a helpful, personal experience."}
               </p>
             </div>
@@ -252,25 +252,21 @@ function Index() {
                 <div className="hero-copy max-w-[70%]">
                   <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-card/60 px-2.5 py-1 text-[10px] font-medium text-primary">
                     <MessageCircle size={11} />
-                    Small chat. Big possibilities.
+                    AI customer service for small businesses
                   </div>
-                  <h2 className="text-[25px] font-semibold leading-tight tracking-[-.8px]">
-                    Always helpful.
+                  <h2 className="text-[27px] font-bold leading-tight tracking-[-.8px] sm:text-[34px]">
+                    More answers.
                     <br />
-                    Always on your team.
+                    Fewer interruptions.
                   </h2>
                   <p className="mt-3 max-w-[340px] text-xs leading-5 text-muted-foreground">
-                    From the first “hello” to the next appointment, ChatBuddy helps your business
-                    make every conversation count.
+                    Give customers answers from your business information and a simple way to get in touch. You stay focused on running your business.
                   </p>
-                  <Link
-                    to="/"
-                    search={{ section: "knowledge" }}
-                    className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-primary"
-                  >
-                    Make ChatBuddy yours
-                    <ArrowRight size={14} />
-                  </Link>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <Button asChild><Link to="/pricing">See monthly plans<ArrowRight size={14} /></Link></Button>
+                    <Button variant="outline" onClick={() => document.getElementById("chat-preview")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Try ChatBuddy</Button>
+                  </div>
+                  <p className="mt-3 text-[11px] text-muted-foreground">Plans from $49/month · Try the public preview without subscribing</p>
                 </div>
                 <div className="hero-art" aria-hidden="true">
                   <div className="hero-orbit" />
@@ -394,7 +390,7 @@ function Index() {
                     </div>
                   </div>
                 </div>
-                <section>
+                <section id="chat-preview" className="scroll-mt-6">
                   <div className="mb-4 flex items-center justify-between">
                     <h2 className="text-base font-semibold tracking-[-.3px]">
                       Take ChatBuddy for a spin
@@ -532,6 +528,38 @@ function Index() {
                     Lovable sign-in address, subject to hourly sending limits.
                   </p>
                 </div>
+              </div>
+            </section>
+          )}
+          {active.id === "playground" && (
+            <section className="mt-8" aria-labelledby="getting-started-heading">
+              <h2 id="getting-started-heading" className="text-xl font-bold">Your business. Your answers. Three simple steps.</h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                {[
+                  ["01", "Add your information", "Tell ChatBuddy about your services, prices, hours, and common customer questions."],
+                  ["02", "Try a conversation", "Ask the questions your customers ask and see how ChatBuddy responds."],
+                  ["03", "Bring it to your website", "Choose a qualifying plan and add your business’s chat widget to your site."],
+                ].map(([number, title, text]) => (
+                  <div key={number} className="panel p-5">
+                    <span className="text-sm font-bold text-primary">{number}</span>
+                    <h3 className="mt-3 text-sm font-semibold">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="panel mt-5 p-6">
+                <h2 className="text-lg font-bold">A few things worth knowing</h2>
+                {[
+                  ["Does ChatBuddy work after business hours?", "Yes. Klyvanta ChatBuddy is available 24/7, even outside regular business hours."],
+                  ["Where do its answers come from?", "Your saved business information. When information is missing, ChatBuddy can offer to capture an inquiry instead of inventing an answer."],
+                  ["Can I try it before subscribing?", "Yes. Use the public preview above. Business setup and the website widget require a qualifying plan."],
+                ].map(([question, answer]) => (
+                  <details key={question} className="border-b border-border py-4 last:border-0">
+                    <summary className="cursor-pointer text-sm font-semibold text-primary">{question}</summary>
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">{answer}</p>
+                  </details>
+                ))}
+                <Button asChild className="mt-5"><Link to="/pricing">Find your plan<ArrowRight size={14} /></Link></Button>
               </div>
             </section>
           )}

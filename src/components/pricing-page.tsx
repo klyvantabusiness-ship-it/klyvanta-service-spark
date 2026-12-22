@@ -224,7 +224,7 @@ export function Pricing() {
                 </p>
                 <Button
                   className="mt-7 w-full"
-                  variant={recommended ? "default" : "outline"}
+                  variant="default"
                   aria-label={`${label} — ${plan.name}`}
                   disabled={!hydrated || !ready || (!!user && sub.loading) || blocked}
                   onClick={() => choose(plan)}
