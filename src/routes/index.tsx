@@ -1,4 +1,5 @@
 import { LOGO_URL } from "@/lib/logo";
+import { BusinessHours } from "@/components/business-hours";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
@@ -534,8 +535,18 @@ function Index() {
               </div>
             </section>
           )}
-          <footer className="mt-8 flex items-center justify-between border-t border-border pt-5 text-[10px] text-muted-foreground">
-            <span>Made for small businesses. Built for real connections.</span>
+          <section aria-labelledby="contact-heading" className="panel mt-8 p-7">
+            <h2 id="contact-heading" className="text-lg font-semibold">Contact Klyvanta</h2>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Have a question? Use Leave an inquiry in ChatBuddy to send us a message.
+            </p>
+            <div className="mt-5 text-sm text-muted-foreground"><BusinessHours /></div>
+          </section>
+          <footer role="contentinfo" className="mt-8 flex flex-col gap-5 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+            <div className="space-y-4">
+              <span>Made for small businesses. Built for real connections.</span>
+              <BusinessHours />
+            </div>
             <span className="hidden sm:inline">
               Klyvanta ChatBuddy <span className="ml-2 text-primary">✦</span>
             </span>

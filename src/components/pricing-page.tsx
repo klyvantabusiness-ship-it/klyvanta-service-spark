@@ -1,4 +1,5 @@
 import { LOGO_URL } from "@/lib/logo";
+import { BusinessHours } from "@/components/business-hours";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
@@ -275,8 +276,11 @@ export function Pricing() {
             </Link>
           </Button>
         </section>
-        <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
-          <span>Klyvanta ChatBuddy · Helpful conversations. Happy customers.</span>
+        <footer role="contentinfo" className="mt-10 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+          <div className="space-y-4">
+            <span>Klyvanta ChatBuddy · Helpful conversations. Happy customers.</span>
+            <BusinessHours />
+          </div>
           <Link to="/" className="inline-flex items-center gap-2 hover:text-foreground">
             <ArrowLeft size={14} />
             Back to workspace
