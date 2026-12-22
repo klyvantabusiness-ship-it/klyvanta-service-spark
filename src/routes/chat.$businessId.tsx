@@ -4,6 +4,7 @@ import { getBusiness } from "@/lib/business.functions";
 import { pageMeta } from "@/lib/chatbuddy";
 import { ChatPortal } from "@/components/chat-portal";
 export const Route = createFileRoute("/chat/$businessId")({
+  staticData: { sitemap: false },
   loader: ({ context, params }) =>
     context.queryClient.ensureQueryData(
       queryOptions({

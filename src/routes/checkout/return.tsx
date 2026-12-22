@@ -6,6 +6,7 @@ import { PaymentTestModeBanner } from "@/components/payment-test-mode-banner";
 import { useSubscription } from "@/hooks/use-subscription";
 
 export const Route = createFileRoute("/checkout/return")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => {
     const id = search["session_id"];
     return typeof id === "string" ? { session_id: id } : {};

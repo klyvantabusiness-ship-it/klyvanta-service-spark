@@ -5,6 +5,7 @@ import { handleStripeEvent } from "@/lib/subscriptions.server";
 // Public by design: the payment provider cannot sign in, so every request is
 // authenticated by its signature instead.
 export const Route = createFileRoute("/api/public/payments/webhook")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

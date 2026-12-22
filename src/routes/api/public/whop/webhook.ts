@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 // Public by design: Whop cannot sign in, so every request is authenticated by its signature.
 export const Route = createFileRoute("/api/public/whop/webhook")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

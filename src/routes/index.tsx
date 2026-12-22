@@ -41,7 +41,7 @@ import { ChatWindow } from "@/components/chat-window";
 import { SignIn } from "@/components/sign-in";
 import { useSession } from "@/lib/session-context";
 import { getBusiness, getMyBusinesses, saveBusiness, getInquiries } from "@/lib/business.functions";
-import { DEMO_ID, businessSchema, pageMeta, type Business } from "@/lib/chatbuddy";
+import { DEMO_ID, businessSchema, type Business } from "@/lib/chatbuddy";
 import { supabase } from "@/integrations/supabase/client";
 import { useSubscription } from "@/hooks/use-subscription";
 import { REQUIRED_TIER, canUse, planForTier, type LockedFeature } from "@/lib/plans";
@@ -50,9 +50,30 @@ const demoOptions = queryOptions({
   queryFn: () => getBusiness({ data: { id: DEMO_ID } }),
 });
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   validateSearch: z.object({ section: z.string().optional() }),
   loader: ({ context }) => context.queryClient.ensureQueryData(demoOptions),
-  head: () => pageMeta("Your workspace"),
+  head: () => ({
+    meta: [
+      { title: "Klyvanta ChatBuddy — AI Customer Service for Small Businesses" },
+      {
+        name: "description",
+        content:
+          "Klyvanta ChatBuddy answers customer questions 24/7 from your business information and captures inquiries. Plans from $49/month. Try the free preview.",
+      },
+      {
+        property: "og:title",
+        content: "Klyvanta ChatBuddy — AI Customer Service for Small Businesses",
+      },
+      {
+        property: "og:description",
+        content:
+          "A 24/7 AI assistant that answers customer questions from your business information and captures inquiries. Plans from $49/month.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
   errorComponent: () => (
     <div className="p-10">The workspace could not load. Please refresh and try again.</div>
@@ -148,7 +169,7 @@ function Index() {
             >
               <t.icon />
               {t.label}
-              {t.id === "playground" && (
+              {active.id === t.id && (
                 <span className="ml-auto h-1.5 w-1.5 rounded-full bg-primary" />
               )}
             </Link>
@@ -259,14 +280,14 @@ function Index() {
                     <br />
                     Fewer interruptions.
                   </h2>
-                  <p className="mt-3 max-w-[340px] text-xs leading-5 text-muted-foreground">
+                  <p className="mt-3 max-w-[400px] text-sm leading-6 text-muted-foreground">
                     Give customers answers from your business information and a simple way to get in touch. You stay focused on running your business.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Button asChild><Link to="/pricing">See monthly plans<ArrowRight size={14} /></Link></Button>
                     <Button variant="outline" onClick={() => document.getElementById("chat-preview")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Try ChatBuddy</Button>
                   </div>
-                  <p className="mt-3 text-[11px] text-muted-foreground">Plans from $49/month · Try the public preview without subscribing</p>
+                  <p className="mt-3 text-xs text-muted-foreground">Plans from $49/month · Try the public preview without subscribing</p>
                 </div>
                 <div className="hero-art" aria-hidden="true">
                   <div className="hero-orbit" />
@@ -276,7 +297,7 @@ function Index() {
                   <span className="badge">
                     <Check size={23} />
                   </span>
-                  <span className="absolute -left-2 top-6 rounded-lg bg-card px-3 py-2 text-[11px] font-medium text-primary shadow-sm">
+                  <span className="hero-hello absolute -left-2 top-6 rounded-lg bg-card px-3 py-2 text-[11px] font-medium text-primary shadow-sm">
                     Hello there! 👋
                   </span>
                 </div>
@@ -309,8 +330,8 @@ function Index() {
                       <f.icon size={17} />
                     </div>
                     <div>
-                      <h3 className="text-[11px] font-semibold leading-5">{f.title}</h3>
-                      <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{f.text}</p>
+                      <h3 className="text-[13px] font-semibold leading-5">{f.title}</h3>
+                      <p className="mt-1 text-xs leading-5 text-muted-foreground">{f.text}</p>
                     </div>
                   </div>
                 ))}
@@ -342,8 +363,8 @@ function Index() {
                     <div className="feature-row">
                       <BookOpen className="mt-1 shrink-0 text-primary" size={17} />
                       <div>
-                        <h4 className="text-xs font-medium">Business knowledge</h4>
-                        <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                        <h4 className="text-sm font-medium">Business knowledge</h4>
+                        <p className="mt-1 text-xs leading-5 text-muted-foreground">
                           Services, pricing, and hours — all in one place.
                         </p>
                         <Link
@@ -359,8 +380,8 @@ function Index() {
                     <div className="feature-row">
                       <CalendarDays className="mt-1 shrink-0 text-primary" size={17} />
                       <div>
-                        <h4 className="text-xs font-medium">Customer connections</h4>
-                        <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                        <h4 className="text-sm font-medium">Customer connections</h4>
+                        <p className="mt-1 text-xs leading-5 text-muted-foreground">
                           Collect contact details and capture appointment requests without missing a
                           beat.
                         </p>
@@ -369,8 +390,8 @@ function Index() {
                     <div className="feature-row">
                       <ShieldCheck className="mt-1 shrink-0 text-success" size={17} />
                       <div>
-                        <h4 className="text-xs font-medium">Thoughtful by design</h4>
-                        <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                        <h4 className="text-sm font-medium">Thoughtful by design</h4>
+                        <p className="mt-1 text-xs leading-5 text-muted-foreground">
                           Private conversations. Answers from your information. A friendly, human
                           touch.
                         </p>
@@ -380,8 +401,8 @@ function Index() {
                   <div className="mt-4 flex gap-3 rounded-xl border border-primary/10 bg-secondary/40 p-4">
                     <Lightbulb className="mt-0.5 shrink-0 text-primary" size={17} />
                     <div>
-                      <h3 className="text-[11px] font-semibold">Give it a little test drive</h3>
-                      <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
+                      <h3 className="text-[13px] font-semibold">Give it a little test drive</h3>
+                      <p className="mt-1 text-xs leading-5 text-muted-foreground">
                         Try asking about services or business hours in the chat.{" "}
                         {business.is_demo
                           ? "Ask about Klyvanta ChatBuddy and our monthly plans. This preview conversation is not saved."
@@ -492,8 +513,7 @@ function Index() {
                 A friendly hello, right on your website.
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
-                Publish ChatBuddy with public access, then add the chat to your website with a
-                simple embed. Customers can sign in to keep separate conversations and return to
+                Add the chat to your website with a simple embed code. Customers can sign in to keep separate conversations and return to
                 their saved history.
               </p>
               {business.is_demo && (
@@ -524,8 +544,8 @@ function Index() {
                 <div className="text-sm">
                   <p>Owner notifications</p>
                   <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                    Inquiries are stored securely and notification emails go to the project owner’s
-                    Lovable sign-in address, subject to hourly sending limits.
+                    Inquiries are stored securely, and Klyvanta is alerted by email when a new one
+                    arrives.
                   </p>
                 </div>
               </div>
@@ -620,8 +640,7 @@ function Index() {
               <>
                 <h2 className="text-lg font-semibold">Add ChatBuddy to your website</h2>
                 <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                  After publishing with public access, replace the preview address below with your
-                  published address. Paste this code into your website’s HTML.
+                  Paste this code into your website’s HTML where you want the chat to appear.
                 </p>
                 <textarea
                   aria-label="Website embed code"
@@ -651,7 +670,7 @@ function Index() {
                   {[
                     "Sign in and add your business information.",
                     "Test ChatBuddy with your customers’ common questions.",
-                    "Publish with public access and add the chat to your website.",
+                    "Choose a plan and add the chat to your website.",
                   ].map((s, i) => (
                     <div key={s} className="flex items-start gap-3 text-sm">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs text-primary">

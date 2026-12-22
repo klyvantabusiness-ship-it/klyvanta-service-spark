@@ -433,7 +433,7 @@ button:not(:disabled) {
   }
   .sidebar nav {
     display: flex;
-    overflow: auto;
+    flex-wrap: wrap;
     margin-top: 18px !important;
     gap: 5px;
   }
@@ -456,14 +456,24 @@ button:not(:disabled) {
     font-size: 25px;
   }
   .hero-art {
-    right: 8px;
-    top: 35px;
-    width: 112px;
-    height: 112px;
+    right: 10px;
+    top: 10px;
+    width: 88px;
+    height: 88px;
   }
   .hero-art .face {
-    inset: 23px;
-    border-radius: 20px;
+    inset: 14px;
+    border-radius: 16px;
+  }
+  .hero-art .face img {
+    width: 40px;
+    height: 40px;
+  }
+  .hero-art .badge {
+    display: none;
+  }
+  .hero-hello {
+    display: none;
   }
   .hero-copy {
     max-width: 72%;

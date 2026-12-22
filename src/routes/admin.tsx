@@ -18,6 +18,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/admin")({
+  staticData: { sitemap: false },
   validateSearch: z.object({
     status: z.string().optional(),
     page: z.number().optional().catch(undefined),

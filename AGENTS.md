@@ -50,3 +50,6 @@ use the editor.
 
 ## Inquiry alerts
 - Inquiry alerts are sent by `src/lib/inquiry-alert.server.ts` through the connected Gmail account to a fixed recipient constant, with `notifyOwner` as the fallback; the recipient never comes from the browser, so the form cannot be used to mail anyone else.
+
+## Sitemap
+- `/sitemap.xml` is built from each route's required `staticData.sitemap` decision (`src/lib/sitemap.ts`); set it on every new route instead of keeping a manual URL list, so private and API routes never get listed by accident.

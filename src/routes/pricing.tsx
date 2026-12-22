@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Pricing } from "@/components/pricing-page";
 
 export const Route = createFileRoute("/pricing")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Pricing | Klyvanta ChatBuddy" },

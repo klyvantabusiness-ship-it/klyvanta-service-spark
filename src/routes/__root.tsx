@@ -15,6 +15,7 @@ import { SessionContext } from "@/lib/session-context";
 import type { User } from "@supabase/supabase-js";
 
 import appCss from "../styles.css?url";
+import "@/lib/sitemap";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -78,6 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -87,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Klyvanta ChatBuddy" },
       { name: "description", content: "Friendly AI customer service, built around your business." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Klyvanta" },
       { property: "og:title", content: "Klyvanta ChatBuddy" },
       {
         property: "og:description",
@@ -95,7 +97,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
