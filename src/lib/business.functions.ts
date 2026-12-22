@@ -81,15 +81,31 @@ export const captureInquiry = createServerFn({ method: "POST" })
     const saved = await saveInquiry(id, data);
     if (!saved.ok) return { ok: false };
     if (!data.trap) {
-      const { notifyOwner } = await import("@lovable.dev/email-js");
-      await notifyOwner(
-        {
-          subject: "New ChatBuddy customer inquiry",
-          text: `Business: ${business.name}\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}\nRequested date: ${data.appointmentDate ?? "Not specified"}\n\n${data.message}`,
-          replyTo: data.email,
-        },
-        { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `inquiry-${id}` },
-      );
+      const alert = {
+        business: business.name,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        message: data.message,
+        appointmentDate: data.appointmentDate,
+      };
+      // Alerts go to the owner's business inbox; the Lovable owner notification is the backup.
+      const { sendInquiryAlert } = await import("./inquiry-alert.server");
+      const sent = await sendInquiryAlert(alert).catch((e) => {
+        console.error("Inquiry alert failed:", e);
+        return { ok: false };
+      });
+      if (!sent.ok) {
+        const { notifyOwner } = await import("@lovable.dev/email-js");
+        await notifyOwner(
+          {
+            subject: "New ChatBuddy customer inquiry",
+            text: `Business: ${alert.business}\nName: ${alert.name}\nEmail: ${alert.email}\nPhone: ${alert.phone}\nRequested date: ${alert.appointmentDate ?? "Not specified"}\n\n${alert.message}`,
+            replyTo: data.email,
+          },
+          { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `inquiry-${id}` },
+        );
+      }
     }
     return { ok: true };
   });

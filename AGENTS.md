@@ -47,3 +47,6 @@ use the editor.
 - Whop reads go through the connector gateway in `src/lib/whop.server.ts`; the connector id, connection key name and product id are constants there, and nothing is granted while they are empty.
 - The webhook at `src/routes/api/public/whop/webhook.ts` verifies the signature, then reads the membership back from Whop instead of trusting the payload, because deliveries can arrive out of order.
 - Whop rows are linked to an account only on the server by confirmed email (`syncWhopAccess`); the plan level is the higher of the Stripe subscription and Whop (`combinedTier` in `src/lib/plans.ts`), enforced in `callerTier`.
+
+## Inquiry alerts
+- Inquiry alerts are sent by `src/lib/inquiry-alert.server.ts` through the connected Gmail account to a fixed recipient constant, with `notifyOwner` as the fallback; the recipient never comes from the browser, so the form cannot be used to mail anyone else.
