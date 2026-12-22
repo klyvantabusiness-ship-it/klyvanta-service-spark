@@ -1,4 +1,5 @@
 # Current tasks
+- Google Search Console: publish the ownership tag and domain-correct sitemap, then verify ownership and submit the sitemap.
 - Going live with payments: the owner must claim the payment account and finish the steps in the Payments tab, then publish; until then the public site shows "Subscriptions are not open yet" and plan locks stay off there.
 - Not yet checked: real payment notifications reaching the app (they go to the preview build, which only gets the handler after this change is saved; a signed notification was delivered by hand instead), the owner/admin account's unchanged access, and sign-in from the pricing page returning to Pricing (it returns to the workspace).
 - Plan locks cover adding business information (Starter), the website widget (Growth) and editing business information (Professional). Saved conversations, inquiry capture and the admin dashboard are not plan-locked: they belong to the site owner or to end customers, not to subscribers. The widget lock hides the embed code only; the chat page itself stays public.

@@ -4,7 +4,7 @@ import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
 // The public site address; update it when the site moves to its own domain.
-const BASE_URL = "https://klyvanta-service-spark.lovable.app";
+const BASE_URL = "https://klyvanta.work";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },

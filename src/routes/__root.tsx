@@ -90,6 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Klyvanta ChatBuddy" },
       { name: "description", content: "Friendly AI customer service, built around your business." },
       { name: "author", content: "Klyvanta" },
+      { name: "google-site-verification", content: "zPq-L1R-76tsRSDGgVulfUbsqvJurPAbo027LWc7KJA" },
       { property: "og:title", content: "Klyvanta ChatBuddy" },
       {
         property: "og:description",
