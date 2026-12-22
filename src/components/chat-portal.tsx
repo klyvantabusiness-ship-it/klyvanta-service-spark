@@ -112,7 +112,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
               {business.is_demo && !threadId && (
                 <div className="mt-7">
                   <p className="mb-3 text-xs text-muted-foreground">
-                    Or explore an unsaved sample conversation:
+                    Or ask about Klyvanta in an unsaved preview conversation:
                   </p>
                   <ChatWindow business={business} />
                 </div>

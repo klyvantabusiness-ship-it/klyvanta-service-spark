@@ -325,7 +325,7 @@ function Index() {
                       Your ChatBuddy, at a glance
                     </h2>
                     <span className="rounded-full bg-secondary px-2 py-1 text-[9px] font-medium text-primary">
-                      {business.is_demo ? "DEMO BUSINESS" : "YOUR BUSINESS"}
+                      {business.is_demo ? "KLYVANTA PREVIEW" : "YOUR BUSINESS"}
                     </span>
                   </div>
                   <section className="panel p-5">
@@ -337,7 +337,7 @@ function Index() {
                         <h3 className="text-sm font-semibold">{business.name}</h3>
                         <p className="mt-1 text-[11px] text-muted-foreground">
                           {business.is_demo
-                            ? "Sample wellness business · Preview only"
+                            ? "Klyvanta services & subscription support"
                             : "Connected business knowledge"}
                         </p>
                       </div>
@@ -387,7 +387,7 @@ function Index() {
                       <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
                         Try asking about services or business hours in the chat.{" "}
                         {business.is_demo
-                          ? "The preview uses sample information, so you can explore before adding your own."
+                          ? "Ask about Klyvanta ChatBuddy and our monthly plans. This preview conversation is not saved."
                           : "Your saved business information powers every answer."}
                       </p>
                     </div>
@@ -501,7 +501,7 @@ function Index() {
               </p>
               {business.is_demo && (
                 <p className="mt-4 text-xs text-warm">
-                  You’re viewing a sample business. Add your business information before embedding.
+                  You’re previewing Klyvanta. Add your own business information to create your business’s widget.
                 </p>
               )}
               <Button onClick={openEmbed} className="mt-6">
