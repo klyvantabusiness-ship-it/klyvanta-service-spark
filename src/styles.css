@@ -183,6 +183,30 @@ body {
 h1, h2, .brand-name {
   font-family: var(--font-display);
 }
+h1[class], h2[class] {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h3[class] {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+h1.section-heading {
+  line-height: 1.2;
+}
+.hero-copy h2 {
+  line-height: 1.15;
+}
+@media (max-width: 700px) {
+  p[class*="text-xs"],
+  p[class*="text-[11px]"],
+  p[class*="text-[13px]"] {
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+}
 button,
 a {
   -webkit-tap-highlight-color: transparent;
