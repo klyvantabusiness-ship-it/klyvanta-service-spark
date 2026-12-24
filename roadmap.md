@@ -1,5 +1,5 @@
 # Current tasks
-- Domain: klyvanta.work points at a Whop page (A record 162.159.143.118 instead of 185.41.148.185; no www record), so this website and every install code are unreachable publicly. Owner chose to bring the site back to klyvanta.work; waits on the owner's DNS change, then Check again under Domains.
+- Domain: klyvanta.work and www.klyvanta.work now carry the correct A and AAAA records (verified live at three public resolvers, December 24, 2026). Lovable's stored observation is still stale, so the Domains page may show Setting up until the owner clicks Check again.
 - Multi-business chatbots are built and checked in preview only; publish after the domain is fixed, then re-check the widget on the live address (framing by outside sites and live-mode subscriptions are unverified).
 - Not built: email alerts to each business owner for their own inquiries (needs a sending domain); other businesses see inquiries in their workspace only. Whop cancellations still rely on the unset WHOP_WEBHOOK_SECRET or the paid period ending.
 - Not checked: installs on real WordPress, Wix, Squarespace or Shopify sites; a real paying subscriber end to end.
