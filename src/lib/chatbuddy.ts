@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DEFAULT_WIDGET_COLOR, widgetColorSchema } from "./widget-colors";
 export const DEMO_ID = "00000000-0000-4000-8000-000000000001";
 export const businessSchema = z.object({
   id: z.uuid().optional(),
@@ -36,6 +37,7 @@ export const publicBusinessSchema = z.object({
   name: z.string(),
   information: z.string(),
   is_demo: z.boolean(),
+  widget_accent_color: widgetColorSchema.default(DEFAULT_WIDGET_COLOR),
 });
 export type Business = z.infer<typeof publicBusinessSchema>;
 export const pageMeta = (title: string) => ({

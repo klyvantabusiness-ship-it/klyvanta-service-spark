@@ -17,7 +17,7 @@ export async function readBusiness(id: string) {
   });
   const { data, error } = await client
     .from("public_business_info")
-    .select("id,name,information,is_demo")
+    .select("id,name,information,is_demo,widget_accent_color")
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error("Business information is unavailable.");

@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getWidgetBusiness } from "@/lib/widget.functions";
 import { ChatWindow } from "@/components/chat-window";
+import type { CSSProperties } from "react";
+import { widgetForeground } from "@/lib/widget-colors";
 
 const widgetOptions = (id: string) =>
   queryOptions({
@@ -40,7 +42,7 @@ function EmbeddedChat() {
   const { data } = useSuspenseQuery(widgetOptions(businessId));
   if (!data?.active) return <Unavailable />;
   return (
-    <div className="widget-page">
+    <div className="widget-page" style={{ "--primary": data.business.widget_accent_color, "--primary-foreground": widgetForeground(data.business.widget_accent_color) } as CSSProperties}>
       <ChatWindow business={data.business} widget />
     </div>
   );

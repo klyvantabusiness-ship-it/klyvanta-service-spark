@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { widgetForeground } from "@/lib/widget-colors";
 
 // Any website may ask whether a business's chatbot is on; the answer holds no private data.
 const cors = {
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/api/public/widget/status")({
           if (!business) return Response.json({ active: false }, { status: 404, headers: cors });
           const { businessChatAllowed } = await import("@/lib/widget.server");
           const active = await businessChatAllowed(business.id);
-          return Response.json(active ? { active, name: business.name } : { active }, { headers: cors });
+          return Response.json(active ? { active, name: business.name, color: business.widget_accent_color, foreground: widgetForeground(business.widget_accent_color) } : { active }, { headers: cors });
         } catch (e) {
           console.error("Widget status failed:", e);
           return Response.json({ active: false }, { status: 500, headers: cors });

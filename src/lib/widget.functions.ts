@@ -1,6 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { widgetColorSchema } from "./widget-colors";
+
+export const saveWidgetColor = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ businessId: z.uuid(), color: widgetColorSchema }).parse(d))
+  .handler(async ({ data, context }) => {
+    const result = await context.supabase.from("businesses")
+      .update({ widget_accent_color: data.color })
+      .eq("id", data.businessId).eq("owner_id", context.userId)
+      .select("id,widget_accent_color").single();
+    if (result.error) throw new Error("Could not save the chatbot color. Please try again.");
+    return result.data;
+  });
 
 /** A business and whether its chatbot is switched on, for the public chat window. */
 export const getWidgetBusiness = createServerFn({ method: "GET" })

@@ -22,6 +22,7 @@ export type Database = {
           is_demo: boolean
           name: string
           owner_id: string | null
+          widget_accent_color: string
         }
         ComputedFields: never
         Insert: {
@@ -31,6 +32,7 @@ export type Database = {
           is_demo?: boolean
           name: string
           owner_id?: string | null
+          widget_accent_color?: string
         }
         Update: {
           created_at?: string
@@ -39,6 +41,7 @@ export type Database = {
           is_demo?: boolean
           name?: string
           owner_id?: string | null
+          widget_accent_color?: string
         }
         Relationships: []
       }
@@ -368,6 +371,7 @@ export type Database = {
           information: string | null
           is_demo: boolean | null
           name: string | null
+          widget_accent_color: string | null
         }
         ComputedFields: never
         Insert: {
@@ -375,12 +379,14 @@ export type Database = {
           information?: string | null
           is_demo?: boolean | null
           name?: string | null
+          widget_accent_color?: string | null
         }
         Update: {
           id?: string | null
           information?: string | null
           is_demo?: boolean | null
           name?: string | null
+          widget_accent_color?: string | null
         }
         Relationships: []
       }

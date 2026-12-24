@@ -13,15 +13,15 @@
   // The chatbot only appears when the server confirms this business's subscription is active.
   fetch(origin + "/api/public/widget/status?id=" + id)
     .then(function (r) { return r.json(); })
-    .then(function (status) { if (status && status.active) start(String(status.name || "us")); })
+    .then(function (status) { if (status && status.active) start(String(status.name || "us"), /^#[0-9a-f]{6}$/i.test(status.color) ? status.color : "#7c3aed", status.foreground === "#000000" ? "#000000" : "#ffffff"); })
     .catch(function () {});
 
-  function start(name) {
-    if (document.body) mount(name);
-    else document.addEventListener("DOMContentLoaded", function () { mount(name); });
+  function start(name, color, foreground) {
+    if (document.body) mount(name, color, foreground);
+    else document.addEventListener("DOMContentLoaded", function () { mount(name, color, foreground); });
   }
 
-  function mount(name) {
+  function mount(name, color, foreground) {
     var open = false;
     var frame = null;
     var panel = document.createElement("div");
@@ -45,6 +45,9 @@
     var closeIcon =
       '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     button.innerHTML = chatIcon;
+    button.style.background = color;
+    button.style.color = foreground;
+    button.style.boxShadow = "0 8px 24px rgba(0,0,0,.35)";
 
     function layout() {
       var small = window.innerWidth < 480;

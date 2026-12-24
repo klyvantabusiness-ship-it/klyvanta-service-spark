@@ -45,6 +45,7 @@ import { DEMO_ID, INQUIRY_STATUSES, businessSchema, type Business } from "@/lib/
 import { setInquiryStatus } from "@/lib/admin.functions";
 import { embedSnippet } from "@/lib/site";
 import { WidgetConversations } from "@/components/widget-conversations";
+import { WidgetColorSettings } from "@/components/widget-color-settings";
 import { supabase } from "@/integrations/supabase/client";
 import { useSubscription } from "@/hooks/use-subscription";
 import { REQUIRED_TIER, canUse, planForTier, type LockedFeature } from "@/lib/plans";
@@ -563,6 +564,9 @@ function Index() {
                 <Code2 size={15} />
                 Get embed code
               </Button>
+              {ownsBusiness && !business.is_demo && (
+                <WidgetColorSettings key={business.id} businessId={business.id} initialColor={business.widget_accent_color} />
+              )}
               <p className="mt-5 text-sm">
                 <Link to="/install" className="font-medium text-primary underline">
                   Installation guide for WordPress, Wix, Squarespace and Shopify
