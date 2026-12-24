@@ -32,11 +32,14 @@ export function ChatWindow({
   threadId,
   initialMessages = [],
   onComplete,
+  widget = false,
 }: {
   business: Business;
   threadId?: string;
   initialMessages?: UIMessage[];
   onComplete?: () => void;
+  /** Shown inside a business's website widget: no account, and the chat is saved for the business. */
+  widget?: boolean;
 }) {
   const [messages, setMessages] = useState<UIMessage[]>(initialMessages);
   const [input, setInput] = useState("");
@@ -45,6 +48,37 @@ export function ChatWindow({
   const [form, setForm] = useState<"inquiry" | "appointment" | null>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const busy = status === "submitted" || status === "streaming";
+  const conversation = useRef<string | null>(null);
+  const storageKey = `chatbuddy-widget-${business.id}`;
+  // Keeps the visitor's chat while they move between pages of the business's website.
+  useEffect(() => {
+    if (!widget) return;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? "null") as {
+        conversation?: string;
+        messages?: UIMessage[];
+      } | null;
+      if (saved?.conversation && Array.isArray(saved.messages)) {
+        conversation.current = saved.conversation;
+        setMessages(saved.messages);
+      }
+    } catch {
+      // Some browsers block storage inside embedded pages; the chat still works without it.
+    }
+  }, [widget, storageKey]);
+  function remember(list: UIMessage[]) {
+    if (!widget) return;
+    try {
+      if (conversation.current)
+        sessionStorage.setItem(
+          storageKey,
+          JSON.stringify({ conversation: conversation.current, messages: list }),
+        );
+      else sessionStorage.removeItem(storageKey);
+    } catch {
+      // Storage unavailable: nothing to keep.
+    }
+  }
   useEffect(() => {
     textarea.current?.focus();
   }, []);
@@ -68,8 +102,9 @@ export function ChatWindow({
     const assistantId = crypto.randomUUID();
     let responseText = "";
     try {
-      const session = await supabase.auth.getSession();
-      const token = session.data.session?.access_token;
+      const token = widget
+        ? undefined
+        : (await supabase.auth.getSession()).data.session?.access_token;
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: {
@@ -79,7 +114,11 @@ export function ChatWindow({
         body: JSON.stringify({
           businessId: business.id,
           ...(threadId ? { threadId } : {}),
-          messages: history
+          ...(widget
+            ? { widget: true, ...(conversation.current ? { conversationId: conversation.current } : {}) }
+            : {}),
+          // Widget chats are rebuilt from the saved conversation, so only the new message is sent.
+          messages: (widget ? [user] : history)
             .filter((m) => textOf(m))
             .map((m) => ({ role: m.role, content: textOf(m) })),
         }),
@@ -103,6 +142,7 @@ export function ChatWindow({
           if (!line.trim()) continue;
           const event = JSON.parse(line);
           if (event.error) throw new Error(event.error);
+          if (typeof event.conversation === "string") conversation.current = event.conversation;
           if (event.delta) {
             responseText += event.delta;
             setStatus("streaming");
@@ -116,6 +156,10 @@ export function ChatWindow({
       }
       if (!doneReceived) throw new Error("The answer was interrupted. Your message is preserved.");
       setStatus("ready");
+      remember([
+        ...history,
+        { id: assistantId, role: "assistant", parts: [{ type: "text", text: responseText }] },
+      ]);
       onComplete?.();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Chat could not be completed.");
@@ -139,10 +183,12 @@ export function ChatWindow({
         </div>
         {!threadId && (
           <button
-            aria-label="Reset preview chat"
+            aria-label={widget ? "Start a new chat" : "Reset preview chat"}
             disabled={busy}
             onClick={() => {
               setMessages([]);
+              conversation.current = null;
+              remember([]);
               setError("");
               setStatus("ready");
             }}
@@ -165,7 +211,7 @@ export function ChatWindow({
           <Conversation className="chat-body">
             <ConversationContent className="gap-5 p-5">
               <div className="text-center text-[10px] uppercase tracking-widest text-muted-foreground">
-                {business.is_demo
+                {business.is_demo && !widget
                   ? "Klyvanta · Unsaved AI preview"
                   : "Let’s start a conversation"}
               </div>

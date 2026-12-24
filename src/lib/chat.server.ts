@@ -5,6 +5,9 @@ import { DEMO_ID } from "./chatbuddy";
 const schema = z.object({
   businessId: z.uuid(),
   threadId: z.uuid().optional(),
+  // Website widget chats: saved for the business, with no customer account.
+  widget: z.boolean().optional(),
+  conversationId: z.uuid().optional(),
   messages: z
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(6000) }))
     .min(1)
@@ -17,7 +20,14 @@ export async function handleChat(request: Request) {
   const data = parsed.data;
   const business = await readBusiness(data.businessId);
   if (!business) return Response.json({ error: "Business not found." }, { status: 404 });
+  // Only Klyvanta's own sample and businesses with an active qualifying plan get answers.
+  if (!business.is_demo) {
+    const { businessChatAllowed } = await import("./widget.server");
+    if (!(await businessChatAllowed(business.id)))
+      return Response.json({ error: "This chat isn’t available right now." }, { status: 403 });
+  }
   let history = data.messages;
+  let conversationId: string | undefined;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   if (data.threadId) {
     const token = request.headers.get("Authorization")?.replace(/^Bearer /, "");
@@ -67,6 +77,60 @@ export async function handleChat(request: Request) {
         .from("chat_threads")
         .update({ title: latest.content.slice(0, 65) })
         .eq("id", data.threadId);
+  } else if (data.widget) {
+    const latest = data.messages.at(-1);
+    if (!latest || latest.role !== "user")
+      return Response.json({ error: "Please send a customer message." }, { status: 400 });
+    // A conversation id only continues a conversation that belongs to this same business.
+    const existing = data.conversationId
+      ? await supabaseAdmin
+          .from("widget_conversations")
+          .select("id")
+          .eq("id", data.conversationId)
+          .eq("business_id", business.id)
+          .maybeSingle()
+      : null;
+    if (existing?.data) conversationId = existing.data.id;
+    else {
+      const created = await supabaseAdmin
+        .from("widget_conversations")
+        .insert({ business_id: business.id, preview: latest.content.slice(0, 80) })
+        .select("id")
+        .single();
+      if (created.error)
+        return Response.json({ error: "Chat could not be started." }, { status: 500 });
+      conversationId = created.data.id;
+    }
+    const saved = await supabaseAdmin
+      .from("widget_messages")
+      .select("role,content")
+      .eq("conversation_id", conversationId)
+      .order("created_at")
+      .order("id")
+      .limit(200);
+    if (saved.error)
+      return Response.json({ error: "Could not load chat history." }, { status: 500 });
+    if (saved.data.length >= 198)
+      return Response.json(
+        { error: "This conversation is full. Please start a new one." },
+        { status: 400 },
+      );
+    const inserted = await supabaseAdmin
+      .from("widget_messages")
+      .insert({ conversation_id: conversationId, role: "user", content: latest.content });
+    if (inserted.error)
+      return Response.json({ error: "Your message could not be saved." }, { status: 500 });
+    await supabaseAdmin
+      .from("widget_conversations")
+      .update({ last_message_at: new Date().toISOString() })
+      .eq("id", conversationId);
+    history = [
+      ...saved.data.map((m) => ({
+        role: m.role === "user" ? ("user" as const) : ("assistant" as const),
+        content: m.content,
+      })),
+      latest,
+    ];
   } else if (data.businessId !== DEMO_ID) {
     return Response.json(
       { error: "Sign in and start a conversation to chat with this business." },
@@ -80,6 +144,7 @@ export async function handleChat(request: Request) {
         const send = (event: object) =>
           controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
         try {
+          if (conversationId) send({ conversation: conversationId });
           const stream = await streamResponse({
             model: "openai/gpt-6-astra",
             reasoning: { effort: "low" },
@@ -105,6 +170,12 @@ export async function handleChat(request: Request) {
             const saved = await supabaseAdmin
               .from("chat_messages")
               .insert({ thread_id: data.threadId, role: "assistant", content: text });
+            if (saved.error) throw new Error("Answer could not be saved.");
+          }
+          if (conversationId) {
+            const saved = await supabaseAdmin
+              .from("widget_messages")
+              .insert({ conversation_id: conversationId, role: "assistant", content: text });
             if (saved.error) throw new Error("Answer could not be saved.");
           }
           send({ done: true });

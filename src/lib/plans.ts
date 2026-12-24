@@ -69,3 +69,18 @@ export function whopGrantsAccess(
 export function combinedTier(subscriptionTier: number, whopActive: boolean): number {
   return Math.max(subscriptionTier, whopActive ? WHOP_TIER : 0);
 }
+
+/**
+ * Whether a business's chatbot answers customers. Klyvanta's own sample always does; every other
+ * business needs an owner whose plan includes the website widget (the admin is exempt), once
+ * checkout is available.
+ */
+export function chatbotActive(input: {
+  isDemo: boolean;
+  paymentsOpen: boolean;
+  ownerIsAdmin: boolean;
+  tier: number;
+}): boolean {
+  if (input.isDemo || !input.paymentsOpen || input.ownerIsAdmin) return true;
+  return canUse("websiteWidget", input.tier);
+}

@@ -287,6 +287,79 @@ export type Database = {
         }
         Relationships: []
       }
+      widget_conversations: {
+        Row: {
+          business_id: string
+          created_at: string
+          id: string
+          last_message_at: string
+          preview: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          preview?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          id?: string
+          last_message_at?: string
+          preview?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "widget_conversations_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "widget_conversations_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "public_business_info"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      widget_messages: {
+        Row: {
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          role: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          role: string
+        }
+        Update: {
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "widget_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "widget_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       public_business_info: {

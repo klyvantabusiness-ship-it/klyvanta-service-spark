@@ -56,11 +56,7 @@ export const setInquiryStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ id: z.uuid(), status: inquiryStatusSchema }).parse(d))
   .handler(async ({ data, context }) => {
-    const role = await context.supabase.rpc("has_role", {
-      _user_id: context.userId,
-      _role: "admin",
-    });
-    if (role.error || !role.data) throw new Error("Admin access is required.");
+    // RLS decides: the admin may update any inquiry, a business owner only their own business's.
     const result = await context.supabase
       .from("customer_inquiries")
       .update({ status: data.status })

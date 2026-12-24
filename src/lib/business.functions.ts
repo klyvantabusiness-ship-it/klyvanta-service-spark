@@ -78,9 +78,15 @@ export const captureInquiry = createServerFn({ method: "POST" })
     if (!business) return { ok: false };
     const { saveInquiry } = await import("./inquiries.server");
     const id = crypto.randomUUID();
-    const saved = await saveInquiry(id, data);
+    // Another business's chatbot only takes inquiries while its plan is active, and its customers'
+    // details stay with that business: no copy or alert goes to Klyvanta.
+    if (!business.is_demo) {
+      const { businessChatAllowed } = await import("./widget.server");
+      if (!(await businessChatAllowed(business.id))) return { ok: false };
+    }
+    const saved = await saveInquiry(id, data, business.is_demo);
     if (!saved.ok) return { ok: false };
-    if (!data.trap) {
+    if (!data.trap && business.is_demo) {
       const alert = {
         business: business.name,
         name: data.name,

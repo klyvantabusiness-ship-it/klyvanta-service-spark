@@ -57,6 +57,13 @@
       "when": 1797808582772,
       "tag": "0007_create_whop_memberships",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798154511773,
+      "tag": "0008_business_widget_conversations_and_owner_inquiries",
+      "breakpoints": true
     }
   ]
 }

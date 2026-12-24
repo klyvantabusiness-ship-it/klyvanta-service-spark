@@ -11,14 +11,17 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as InstallRouteImport } from './routes/install'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ChatBusinessIdRouteImport } from './routes/chat.$businessId'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
+import { Route as EmbedBusinessIdRouteImport } from './routes/embed.$businessId'
 import { Route as ChatBusinessIdThreadIdRouteImport } from './routes/chat.$businessId_.$threadId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicWhopWebhookRouteImport } from './routes/api/public/whop/webhook'
+import { Route as ApiPublicWidgetStatusRouteImport } from './routes/api/public/widget/status'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstallRoute = InstallRouteImport.update({
+  id: '/install',
+  path: '/install',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -55,6 +63,11 @@ const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   path: '/checkout/return',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmbedBusinessIdRoute = EmbedBusinessIdRouteImport.update({
+  id: '/embed/$businessId',
+  path: '/embed/$businessId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChatBusinessIdThreadIdRoute = ChatBusinessIdThreadIdRouteImport.update({
   id: '/chat/$businessId_/$threadId',
   path: '/chat/$businessId/$threadId',
@@ -71,94 +84,120 @@ const ApiPublicWhopWebhookRoute = ApiPublicWhopWebhookRouteImport.update({
   path: '/api/public/whop/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicWidgetStatusRoute = ApiPublicWidgetStatusRouteImport.update({
+  id: '/api/public/widget/status',
+  path: '/api/public/widget/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/install': typeof InstallRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/embed/$businessId': typeof EmbedBusinessIdRoute
   '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/whop/webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/public/widget/status': typeof ApiPublicWidgetStatusRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/install': typeof InstallRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/embed/$businessId': typeof EmbedBusinessIdRoute
   '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/whop/webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/public/widget/status': typeof ApiPublicWidgetStatusRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/install': typeof InstallRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/embed/$businessId': typeof EmbedBusinessIdRoute
   '/chat/$businessId_/$threadId': typeof ChatBusinessIdThreadIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/whop/webhook': typeof ApiPublicWhopWebhookRoute
+  '/api/public/widget/status': typeof ApiPublicWidgetStatusRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/admin'
+    | '/install'
     | '/pricing'
     | '/sitemap.xml'
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
+    | '/embed/$businessId'
     | '/chat/$businessId/$threadId'
     | '/api/public/payments/webhook'
     | '/api/public/whop/webhook'
+    | '/api/public/widget/status'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin'
+    | '/install'
     | '/pricing'
     | '/sitemap.xml'
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
+    | '/embed/$businessId'
     | '/chat/$businessId/$threadId'
     | '/api/public/payments/webhook'
     | '/api/public/whop/webhook'
+    | '/api/public/widget/status'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/install'
     | '/pricing'
     | '/sitemap.xml'
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
+    | '/embed/$businessId'
     | '/chat/$businessId_/$threadId'
     | '/api/public/payments/webhook'
     | '/api/public/whop/webhook'
+    | '/api/public/widget/status'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  InstallRoute: typeof InstallRoute
   PricingRoute: typeof PricingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiChatRoute: typeof ApiChatRoute
   ChatBusinessIdRoute: typeof ChatBusinessIdRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
+  EmbedBusinessIdRoute: typeof EmbedBusinessIdRoute
   ChatBusinessIdThreadIdRoute: typeof ChatBusinessIdThreadIdRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicWhopWebhookRoute: typeof ApiPublicWhopWebhookRoute
+  ApiPublicWidgetStatusRoute: typeof ApiPublicWidgetStatusRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -175,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/install': {
+      id: '/install'
+      path: '/install'
+      fullPath: '/install'
+      preLoaderRoute: typeof InstallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -212,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutReturnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/embed/$businessId': {
+      id: '/embed/$businessId'
+      path: '/embed/$businessId'
+      fullPath: '/embed/$businessId'
+      preLoaderRoute: typeof EmbedBusinessIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/chat/$businessId_/$threadId': {
       id: '/chat/$businessId_/$threadId'
       path: '/chat/$businessId/$threadId'
@@ -233,20 +286,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhopWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/widget/status': {
+      id: '/api/public/widget/status'
+      path: '/api/public/widget/status'
+      fullPath: '/api/public/widget/status'
+      preLoaderRoute: typeof ApiPublicWidgetStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  InstallRoute: InstallRoute,
   PricingRoute: PricingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiChatRoute: ApiChatRoute,
   ChatBusinessIdRoute: ChatBusinessIdRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
+  EmbedBusinessIdRoute: EmbedBusinessIdRoute,
   ChatBusinessIdThreadIdRoute: ChatBusinessIdThreadIdRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicWhopWebhookRoute: ApiPublicWhopWebhookRoute,
+  ApiPublicWidgetStatusRoute: ApiPublicWidgetStatusRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

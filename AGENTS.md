@@ -31,7 +31,7 @@ use the editor.
 
 ## ChatBuddy architecture
 - Keep Gateway inference in `src/lib/chat.server.ts`; the `/api/chat` route streams typed Gateway events as newline-delimited UI updates, keeping credentials server-only.
-- Public business reads use the read-only `public_business_info` allowlist view and strip unknown fields; full `businesses` reads and edits are owner-scoped under RLS, so ownership identifiers never enter public responses. Inquiries are admin-only, and saved conversations are private under RLS.
+- Public business reads use the read-only `public_business_info` allowlist view and strip unknown fields; full `businesses` reads and edits are owner-scoped under RLS, so ownership identifiers never enter public responses. Inquiries are readable by the admin and the owning business only, and saved conversations are private under RLS.
 - Use authenticated user ownership for saved threads and dedicated thread URLs; the public playground is a labeled, unsaved sample preview.
 - Use AI Elements for the transcript, markdown, composer, and loading states, with semantic colors in `src/styles.css`.
 - Keep external inquiry writes in `src/lib/inquiries.server.ts` using the authorized connector gateway; never expose its credentials or read external inquiries through app-owned business permissions, because the external table has no business ownership column.
@@ -53,3 +53,9 @@ use the editor.
 
 ## Sitemap
 - `/sitemap.xml` is built from each route's required `staticData.sitemap` decision (`src/lib/sitemap.ts`); set it on every new route instead of keeping a manual URL list, so private and API routes never get listed by accident.
+
+## Multi-business chatbots
+- A business's chatbot is identified only by its business id; `businessChatAllowed` in `src/lib/widget.server.ts` decides on the server from the owner's subscription or Whop rows whether it answers, and `/api/chat`, `captureInquiry`, `/embed/$businessId` and `/api/public/widget/status` all call it, so an unpaid business cannot be used by calling one path directly.
+- Outside websites load `public/widget.js`, which shows a launcher and an iframe of `/embed/$businessId`; chat and inquiries stay same-origin inside the iframe, so only the status route needs CORS.
+- Widget chats are stored in `widget_conversations`/`widget_messages` by the service role and read by the owning business under RLS; inquiries are readable by the admin and the owning business. Alerts and the external Klyvanta table copy run only for Klyvanta's own (demo) business, because that table has no business column.
+- The public address used in install codes is `SITE_ORIGIN` in `src/lib/site.ts`.

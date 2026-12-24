@@ -72,3 +72,18 @@ describe("Subscription plans", () => {
     expect(combinedTier(3, true)).toBe(3);
   });
 });
+
+import { WHOP_TIER, chatbotActive } from "@/lib/plans";
+describe("Website chatbot subscription check", () => {
+  const paying = { isDemo: false, paymentsOpen: true, ownerIsAdmin: false };
+  it("answers only for businesses on Growth ($99) or higher, including the Whop membership level", () => {
+    expect(chatbotActive({ ...paying, tier: 0 })).toBe(false);
+    expect(chatbotActive({ ...paying, tier: 1 })).toBe(false);
+    expect(chatbotActive({ ...paying, tier: WHOP_TIER })).toBe(true);
+    expect(chatbotActive({ ...paying, tier: 3 })).toBe(true);
+  });
+  it("keeps Klyvanta's own sample and the admin's business on without a plan", () => {
+    expect(chatbotActive({ ...paying, isDemo: true, tier: 0 })).toBe(true);
+    expect(chatbotActive({ ...paying, ownerIsAdmin: true, tier: 0 })).toBe(true);
+  });
+});

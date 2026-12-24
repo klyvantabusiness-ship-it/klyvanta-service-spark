@@ -35,7 +35,12 @@ export async function saveExternalInquiry(data: z.infer<typeof inquirySchema>) {
 }
 
 /** Saves every inquiry where the owner reads it in the app; the external copy is best effort. */
-export async function saveInquiry(id: string, data: z.infer<typeof inquirySchema>) {
+export async function saveInquiry(
+  id: string,
+  data: z.infer<typeof inquirySchema>,
+  // The external Klyvanta table has no business column, so only Klyvanta's own inquiries are copied there.
+  copyToKlyvantaTable = true,
+) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { error } = await supabaseAdmin.from("customer_inquiries").insert({
     id,
@@ -50,6 +55,7 @@ export async function saveInquiry(id: string, data: z.infer<typeof inquirySchema
     console.error(`Inquiry could not be saved: ${error.message}`);
     return { ok: false };
   }
+  if (!copyToKlyvantaTable) return { ok: true };
   try {
     await saveExternalInquiry(data);
   } catch (e) {

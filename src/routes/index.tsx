@@ -41,7 +41,10 @@ import { ChatWindow } from "@/components/chat-window";
 import { SignIn } from "@/components/sign-in";
 import { useSession } from "@/lib/session-context";
 import { getBusiness, getMyBusinesses, saveBusiness, getInquiries } from "@/lib/business.functions";
-import { DEMO_ID, businessSchema, type Business } from "@/lib/chatbuddy";
+import { DEMO_ID, INQUIRY_STATUSES, businessSchema, type Business } from "@/lib/chatbuddy";
+import { setInquiryStatus } from "@/lib/admin.functions";
+import { embedSnippet } from "@/lib/site";
+import { WidgetConversations } from "@/components/widget-conversations";
 import { supabase } from "@/integrations/supabase/client";
 import { useSubscription } from "@/hooks/use-subscription";
 import { REQUIRED_TIER, canUse, planForTier, type LockedFeature } from "@/lib/plans";
@@ -110,12 +113,20 @@ function Index() {
       : (planForTier(REQUIRED_TIER[feature])?.name ?? null);
   const widgetPlan = lockedPlan("websiteWidget");
   const navigate = Route.useNavigate();
+  // A business owner's dashboard: their own inquiries and website chats (the database returns no one else's).
+  const ownsBusiness = !!user && !!own.data?.length;
+  const hasDashboard = isAdmin || ownsBusiness;
   const getLeads = useServerFn(getInquiries);
   const leads = useQuery({
     queryKey: ["inquiries", user?.id],
     queryFn: () => getLeads(),
-    enabled: isAdmin,
+    enabled: hasDashboard,
     refetchOnMount: "always",
+  });
+  const changeStatus = useServerFn(setInquiryStatus);
+  const status = useMutation({
+    mutationFn: changeStatus,
+    onSettled: () => qc.invalidateQueries({ queryKey: ["inquiries"] }),
   });
   const [copied, setCopied] = useState(false);
   const [embedCode, setEmbedCode] = useState("");
@@ -123,7 +134,12 @@ function Index() {
   const tabs = [
     { id: "playground", label: "Playground", icon: LayoutDashboard },
     { id: "knowledge", label: "Business knowledge", icon: BookOpen },
-    ...(isAdmin ? [{ id: "inquiries", label: "Customer inquiries", icon: Users }] : []),
+    ...(hasDashboard
+      ? [
+          { id: "inquiries", label: "Customer inquiries", icon: Users },
+          { id: "conversations", label: "Conversations", icon: MessageCircle },
+        ]
+      : []),
     { id: "embed", label: "Website widget", icon: Code2 },
     { id: "settings", label: "Settings", icon: Settings2 },
   ];
@@ -133,9 +149,12 @@ function Index() {
       void navigate({ to: "/", search: { section: "embed" } });
       return;
     }
-    setEmbedCode(
-      `<iframe src="${window.location.origin}/chat/${business!.id}" title="Chat with ${business!.name.replace(/[<>"&]/g, "")}" width="400" height="720" style="border:0;border-radius:16px;max-width:100%" allow="clipboard-write"></iframe>`,
-    );
+    // The install code belongs to the caller's own business; the sample is only Klyvanta's.
+    if (business!.is_demo && !isAdmin) {
+      void navigate({ to: "/", search: { section: "knowledge" } });
+      return;
+    }
+    setEmbedCode(embedSnippet(business!.id));
     setModal("embed");
     setCopied(false);
   }
@@ -455,9 +474,11 @@ function Index() {
             <section className="panel p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold">Every connection starts here</h2>
-                <Link to="/admin" className="text-xs font-semibold text-primary">
-                  Open admin dashboard →
-                </Link>
+                {isAdmin && (
+                  <Link to="/admin" className="text-xs font-semibold text-primary">
+                    Open admin dashboard →
+                  </Link>
+                )}
               </div>
               <p className="mt-2 text-sm text-muted-foreground">
                 Every inquiry and appointment request your customers send appears here, newest
@@ -489,6 +510,20 @@ function Index() {
                         {l.email} · {l.phone}
                         {l.appointment_date && ` · Preferred date: ${l.appointment_date}`}
                       </p>
+                      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={`Status for ${l.name}`}>
+                        {INQUIRY_STATUSES.map((s) => (
+                          <Button
+                            key={s.id}
+                            size="sm"
+                            variant={l.status === s.id ? "default" : "outline"}
+                            aria-pressed={l.status === s.id}
+                            disabled={status.isPending}
+                            onClick={() => status.mutate({ data: { id: l.id, status: s.id } })}
+                          >
+                            {s.label}
+                          </Button>
+                        ))}
+                      </div>
                     </article>
                   ))}
                 </div>
@@ -502,6 +537,8 @@ function Index() {
                 </div>
               )}
             </section>
+          ) : active.id === "conversations" && user ? (
+            <WidgetConversations businessId={business.id} userId={user.id} />
           ) : active.id === "embed" && widgetPlan ? (
             <PlanLock plan={widgetPlan} feature="The website chat widget" />
           ) : active.id === "embed" ? (
@@ -513,8 +550,9 @@ function Index() {
                 A friendly hello, right on your website.
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
-                Add the chat to your website with a simple embed code. Customers can sign in to keep separate conversations and return to
-                their saved history.
+                Add your business’s own chatbot to your website with one line of code. A chat
+                button appears on every page, and each conversation, inquiry and appointment
+                request is saved to your workspace.
               </p>
               {business.is_demo && (
                 <p className="mt-4 text-xs text-warm">
@@ -525,6 +563,11 @@ function Index() {
                 <Code2 size={15} />
                 Get embed code
               </Button>
+              <p className="mt-5 text-sm">
+                <Link to="/install" className="font-medium text-primary underline">
+                  Installation guide for WordPress, Wix, Squarespace and Shopify
+                </Link>
+              </p>
             </section>
           ) : (
             <section className="panel p-8">
@@ -544,8 +587,8 @@ function Index() {
                 <div className="text-sm">
                   <p>Owner notifications</p>
                   <p className="mt-2 text-xs leading-5 text-muted-foreground">
-                    Inquiries are stored securely, and Klyvanta is alerted by email when a new one
-                    arrives.
+                    Inquiries are stored securely and appear under Customer inquiries in your
+                    workspace.
                   </p>
                 </div>
               </div>
@@ -640,7 +683,11 @@ function Index() {
               <>
                 <h2 className="text-lg font-semibold">Add ChatBuddy to your website</h2>
                 <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                  Paste this code into your website’s HTML where you want the chat to appear.
+                  This code is unique to your business. Paste it just before the closing
+                  &lt;/body&gt; tag of your website.{" "}
+                  <Link to="/install" className="font-medium text-primary underline">
+                    See the installation guide
+                  </Link>
                 </p>
                 <textarea
                   aria-label="Website embed code"
