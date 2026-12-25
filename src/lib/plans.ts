@@ -35,7 +35,7 @@ export function activeTier(sub: SubscriptionState | null | undefined, now = new 
 export const REQUIRED_TIER = {
   addBusinessInfo: 1, // Starter: "AI answers from your business information"
   websiteWidget: 2, // Growth: "Chat widget for your website"
-  editBusinessInfo: 3, // Professional: "Editable business knowledge"
+  editBusinessInfo: 2, // Growth: "Editable business knowledge" (owner decision: Growth and Whop customers can update answers)
 } as const;
 export type LockedFeature = keyof typeof REQUIRED_TIER;
 

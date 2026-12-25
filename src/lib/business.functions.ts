@@ -13,7 +13,7 @@ export const saveBusiness = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => businessSchema.parse(d))
   .handler(async ({ data, context }) => {
-    // Plan locks: adding business information needs Starter, editing it needs Professional.
+    // Plan locks: adding business information needs Starter, editing it needs Growth.
     // The admin keeps full access, and locks stay off until customers can actually subscribe.
     const { requestPaymentsEnv, paymentsOpen, callerTier } = await import("./payments-env.server");
     const env = requestPaymentsEnv();

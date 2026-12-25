@@ -34,7 +34,8 @@ describe("Subscription plans", () => {
     expect(canUse("addBusinessInfo", tier("starter_monthly"))).toBe(true);
     expect(canUse("websiteWidget", tier("starter_monthly"))).toBe(false);
     expect(canUse("websiteWidget", tier("growth_monthly"))).toBe(true);
-    expect(canUse("editBusinessInfo", tier("growth_monthly"))).toBe(false);
+    expect(canUse("editBusinessInfo", tier("starter_monthly"))).toBe(false);
+    expect(canUse("editBusinessInfo", tier("growth_monthly"))).toBe(true);
     expect(canUse("editBusinessInfo", tier("professional_monthly"))).toBe(true);
     expect(canUse("websiteWidget", tier("professional_monthly"))).toBe(true);
     expect(activeTier(sub("canceled", "professional_monthly", past), now)).toBe(0);
@@ -67,7 +68,7 @@ describe("Subscription plans", () => {
     const tier = combinedTier(0, true);
     expect(canUse("addBusinessInfo", tier)).toBe(true);
     expect(canUse("websiteWidget", tier)).toBe(true);
-    expect(canUse("editBusinessInfo", tier)).toBe(false);
+    expect(canUse("editBusinessInfo", tier)).toBe(true);
     expect(canUse("websiteWidget", combinedTier(0, false))).toBe(false);
     expect(combinedTier(3, true)).toBe(3);
   });

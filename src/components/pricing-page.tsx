@@ -46,6 +46,7 @@ const planCopy = [
       "Customer inquiry capture",
       "Appointment request capture",
       "Chat widget for your website",
+      "Editable business knowledge",
     ],
   },
   {
@@ -56,7 +57,6 @@ const planCopy = [
       "Private admin inquiry dashboard",
       "New, contacted, and completed statuses",
       "Inquiry status filters",
-      "Editable business knowledge",
     ],
   },
 ];
