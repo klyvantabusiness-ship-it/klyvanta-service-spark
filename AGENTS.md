@@ -62,4 +62,4 @@ use the editor.
 - A business's guided setup sections are composed into and parsed from the single `information` text by `src/lib/business-knowledge.ts`, which also builds the chat instructions (`chatInstructions`); keep the format there so the editor and the chatbot never disagree and no schema change is needed.
 
 ## Homepage
-- `/` renders `src/components/landing-page.tsx` for signed-out visitors and the workspace only for signed-in owners, so search engines and visitors never see app navigation; plan cards on Home and Pricing both read `src/lib/plan-copy.ts`.
+- Keep the original homepage/workspace layout for visitors and owners; enhance it additively rather than replacing it. Home and Pricing plan cards both read `src/lib/plan-copy.ts` to keep their copy aligned.

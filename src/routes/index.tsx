@@ -23,6 +23,7 @@ import {
   Check,
   CheckCircle2,
   ShieldCheck,
+  Clock3,
   Lightbulb,
   ArrowRight,
   Globe,
@@ -38,7 +39,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChatWindow } from "@/components/chat-window";
 import { SignIn } from "@/components/sign-in";
-import { LandingPage } from "@/components/landing-page";
+import { PLANS_WITH_COPY } from "@/lib/plan-copy";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { useSession } from "@/lib/session-context";
 import { getBusiness, getMyBusinesses, saveBusiness, getInquiries } from "@/lib/business.functions";
@@ -269,19 +270,6 @@ function Index() {
       <span data-testid="client-ready" data-ready={ready ? "true" : "false"} hidden />
     </>
   );
-  // Visitors who are not signed in get the public homepage; the workspace is for signed-in owners.
-  if (!user) {
-    return (
-      <>
-        {ready || section === "playground" ? (
-          <LandingPage demo={business} onSignIn={() => setModal("signin")} />
-        ) : (
-          <div className="p-10 text-sm text-muted-foreground">Loading…</div>
-        )}
-        {overlays}
-      </>
-    );
-  }
   return (
     <div className="workspace">
       <aside className="sidebar">
@@ -344,14 +332,14 @@ function Index() {
           </button>
           <div className="mt-6 flex items-center gap-3 border-t border-border pt-5">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
-              YB
+              {user ? "YB" : "K"}
             </div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-xs font-semibold">
-                Your business
+                {user ? "Your business" : "Klyvanta demo"}
               </div>
               <div className="mt-1 text-[10px] text-muted-foreground">
-                Business owner
+                {user ? "Business owner" : "Explore ChatBuddy"}
               </div>
             </div>
             <ChevronDown size={13} className="text-muted-foreground" />
@@ -383,11 +371,13 @@ function Index() {
           <div className="mb-7 flex items-start justify-between gap-4">
             <div>
               <h1 className="section-heading">
-                {active.label}
+                {active.id === "playground"
+                  ? "Customer questions. Meet your 24/7 assistant."
+                  : active.label}
               </h1>
               <p className="mt-2 text-[13px] text-muted-foreground">
                 {active.id === "playground"
-                  ? "See how your ChatBuddy is set up and try it out."
+                  ? "Answer questions, capture inquiries, and keep the conversation going—even after closing time."
                   : "Give your customers a helpful, personal experience."}
               </p>
             </div>
@@ -398,6 +388,73 @@ function Index() {
           </div>
           {active.id === "playground" ? (
             <>
+              <section className="hero-panel">
+                <div className="hero-copy max-w-[70%]">
+                  <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-card/60 px-2.5 py-1 text-[10px] font-medium text-primary">
+                    <MessageCircle size={11} />
+                    AI customer service for small businesses
+                  </div>
+                  <h2 className="text-[27px] font-bold leading-tight tracking-[-.8px] sm:text-[34px]">
+                    More answers.
+                    <br />
+                    Fewer interruptions.
+                  </h2>
+                  <p className="mt-3 max-w-[400px] text-sm leading-6 text-muted-foreground">
+                    Give customers answers from your business information and a simple way to get in touch. You stay focused on running your business.
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <Button asChild><Link to="/pricing">See monthly plans<ArrowRight size={14} /></Link></Button>
+                    <Button variant="outline" onClick={() => document.getElementById("chat-preview")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Try ChatBuddy</Button>
+                  </div>
+                  <p className="mt-3 text-xs text-muted-foreground">Plans from $49/month · Try the live demo without subscribing</p>
+                </div>
+                <div className="hero-art" aria-hidden="true">
+                  <div className="hero-orbit" />
+                  <div className="face">
+                    <img src={LOGO_URL} alt="" className="h-[68px] w-[68px]" />
+                  </div>
+                  <span className="badge">
+                    <Check size={23} />
+                  </span>
+                  <span className="hero-hello absolute -left-2 top-6 rounded-lg bg-card px-3 py-2 text-[11px] font-medium text-primary shadow-sm">
+                    Hello there! 👋
+                  </span>
+                </div>
+              </section>
+              <div className="feature-grid mt-5 grid grid-cols-3 gap-4">
+                {[
+                  {
+                    icon: Clock3,
+                    title: "Ready around the clock",
+                    text: "A helping hand, even after hours.",
+                    color: "primary",
+                  },
+                  {
+                    icon: BookOpen,
+                    title: "Knows your business",
+                    text: "Answers grounded in your information.",
+                    color: "success",
+                  },
+                  {
+                    icon: Users,
+                    title: "Turns chats into connections",
+                    text: "Capture inquiries & appointment requests.",
+                    color: "warm",
+                  },
+                ].map((f, i) => (
+                  <div className="panel flex items-start gap-3 p-4" key={f.title}>
+                    <div
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${i === 0 ? "bg-secondary text-primary" : i === 1 ? "bg-success-soft text-success" : "bg-warm-soft text-warm"}`}
+                    >
+                      <f.icon size={17} />
+                    </div>
+                    <div>
+                      <h3 className="text-[13px] font-semibold leading-5">{f.title}</h3>
+                      <p className="mt-1 text-xs leading-5 text-muted-foreground">{f.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
               <div className="studio-grid">
                 <div>
                   <div className="mb-4 flex items-center justify-between">
@@ -493,6 +550,43 @@ function Index() {
                   )}
                 </section>
               </div>
+        <section id="plans" aria-labelledby="plans-heading" className="mt-8 scroll-mt-6">
+          <h2 id="plans-heading" className="text-2xl font-bold sm:text-3xl">
+            Three monthly plans.
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+            Starter lets you set up ChatBuddy with your business information. Growth adds the chat
+            widget for your own website and lets you edit your information any time. Professional
+            adds inquiry statuses and filters.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {PLANS_WITH_COPY.map((plan) => (
+              <article key={plan.priceId} className="panel flex flex-col p-6" data-testid="home-plan">
+                <h3 className="text-base font-semibold">{plan.name}</h3>
+                <p className="mt-2 text-3xl font-bold">
+                  ${plan.price}
+                  <span className="text-sm font-medium text-muted-foreground"> / month</span>
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">{plan.description}</p>
+                <ul className="mt-4 space-y-2 text-sm">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2">
+                      <Check size={15} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{feature.replace("Everything proposed in", "Everything in")}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <Button asChild className="mt-6">
+            <Link to="/pricing">
+              Choose a plan
+              <ArrowRight size={14} />
+            </Link>
+          </Button>
+        </section>
+
             </>
           ) : active.id === "knowledge" ? (
             <BusinessEditor
