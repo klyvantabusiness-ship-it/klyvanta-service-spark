@@ -761,7 +761,6 @@ function Index() {
                     <p className="mt-3 text-sm leading-6 text-muted-foreground">{answer}</p>
                   </details>
                 ))}
-                <Button asChild className="mt-5"><Link to="/pricing">Find your plan<ArrowRight size={14} /></Link></Button>
               </div>
             </section>
           )}
