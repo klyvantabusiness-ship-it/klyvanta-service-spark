@@ -23,7 +23,6 @@ import {
   Check,
   CheckCircle2,
   ShieldCheck,
-  Clock3,
   Lightbulb,
   ArrowRight,
   Globe,
@@ -39,6 +38,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChatWindow } from "@/components/chat-window";
 import { SignIn } from "@/components/sign-in";
+import { LandingPage } from "@/components/landing-page";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { useSession } from "@/lib/session-context";
 import { getBusiness, getMyBusinesses, saveBusiness, getInquiries } from "@/lib/business.functions";
 import { DEMO_ID, INQUIRY_STATUSES, businessSchema, type Business } from "@/lib/chatbuddy";
@@ -171,6 +172,116 @@ function Index() {
     qc.clear();
     await supabase.auth.signOut();
   }
+  const overlays = (
+    <>
+      {modal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/30 p-5"
+          onClick={() => setModal(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={
+              modal === "signin"
+                ? "Sign in"
+                : modal === "embed"
+                  ? "Add ChatBuddy to your website"
+                  : "Getting started"
+            }
+            className="relative w-full max-w-lg rounded-2xl border border-border bg-card p-7 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              aria-label="Close dialog"
+              onClick={() => setModal(null)}
+              className="absolute right-4 top-4 text-muted-foreground"
+            >
+              <X size={18} />
+            </button>
+            {modal === "signin" ? (
+              <>
+                <img src={LOGO_URL} alt="" className="mb-5 h-12 w-12" />
+                <h2 className="text-xl font-semibold">Make room for better conversations.</h2>
+                <p className="mb-6 mt-3 text-sm leading-6 text-muted-foreground">
+                  Sign in to add your business information, save conversations, and manage customer
+                  inquiries.
+                </p>
+                <SignIn />
+              </>
+            ) : modal === "embed" ? (
+              <>
+                <h2 className="text-lg font-semibold">Add ChatBuddy to your website</h2>
+                <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                  This code is unique to your business. Paste it just before the closing
+                  &lt;/body&gt; tag of your website.{" "}
+                  <Link to="/install" className="font-medium text-primary underline">
+                    See the installation guide
+                  </Link>
+                </p>
+                <textarea
+                  aria-label="Website embed code"
+                  readOnly
+                  value={embedCode}
+                  className="mt-5 h-32 w-full rounded-lg border border-border bg-muted p-3 font-mono text-xs"
+                />
+                <Button
+                  className="mt-4"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(embedCode);
+                      setCopied(true);
+                    } catch {
+                      setCopied(false);
+                    }
+                  }}
+                >
+                  {copied ? <Check size={14} /> : <Copy size={14} />}{" "}
+                  {copied ? "Copied" : "Copy embed code"}
+                </Button>
+              </>
+            ) : (
+              <>
+                <h2 className="text-xl font-semibold">Your first hello is three steps away.</h2>
+                <div className="my-6 space-y-5">
+                  {[
+                    "Sign in and add your business information.",
+                    "Test ChatBuddy with your customers’ common questions.",
+                    "Choose a plan and add the chat to your website.",
+                  ].map((s, i) => (
+                    <div key={s} className="flex items-start gap-3 text-sm">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs text-primary">
+                        {i + 1}
+                      </span>
+                      {s}
+                    </div>
+                  ))}
+                </div>
+                <Button onClick={() => setModal("signin")}>
+                  Get started
+                  <ArrowRight size={14} />
+                </Button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+      <span data-testid="client-ready" data-ready={ready ? "true" : "false"} hidden />
+    </>
+  );
+  // Visitors who are not signed in get the public homepage; the workspace is for signed-in owners.
+  if (!user) {
+    return (
+      <>
+        {ready || section === "playground" ? (
+          <LandingPage demo={business} onSignIn={() => setModal("signin")} />
+        ) : (
+          <div className="p-10 text-sm text-muted-foreground">Loading…</div>
+        )}
+        {overlays}
+      </>
+    );
+  }
   return (
     <div className="workspace">
       <aside className="sidebar">
@@ -233,14 +344,14 @@ function Index() {
           </button>
           <div className="mt-6 flex items-center gap-3 border-t border-border pt-5">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
-              {user ? "YB" : "KB"}
+              YB
             </div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-xs font-semibold">
-                {user ? "Your business" : "Klyvanta workspace"}
+                Your business
               </div>
               <div className="mt-1 text-[10px] text-muted-foreground">
-                {user ? "Business owner" : "Preview workspace"}
+                Business owner
               </div>
             </div>
             <ChevronDown size={13} className="text-muted-foreground" />
@@ -255,10 +366,6 @@ function Index() {
             <span className="font-medium">{active.label}</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="hidden sm:flex items-center gap-1.5 text-[11px] text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" />
-              All set to chat
-            </span>
             {user ? (
               <Button variant="ghost" size="sm" onClick={signOut}>
                 <LogOut size={13} />
@@ -275,17 +382,12 @@ function Index() {
         <main className="content">
           <div className="mb-7 flex items-start justify-between gap-4">
             <div>
-              <div className="mb-2 text-[11px] font-medium text-primary">
-                YOUR BUSINESS, A LITTLE MORE CONNECTED
-              </div>
               <h1 className="section-heading">
-                {active.id === "playground"
-                  ? "Customer questions. Meet your 24/7 assistant."
-                  : active.label}
+                {active.label}
               </h1>
               <p className="mt-2 text-[13px] text-muted-foreground">
                 {active.id === "playground"
-                  ? "Answer questions, capture inquiries, and keep the conversation going—even after closing time."
+                  ? "See how your ChatBuddy is set up and try it out."
                   : "Give your customers a helpful, personal experience."}
               </p>
             </div>
@@ -296,73 +398,6 @@ function Index() {
           </div>
           {active.id === "playground" ? (
             <>
-              <section className="hero-panel">
-                <div className="hero-copy max-w-[70%]">
-                  <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-primary/15 bg-card/60 px-2.5 py-1 text-[10px] font-medium text-primary">
-                    <MessageCircle size={11} />
-                    AI customer service for small businesses
-                  </div>
-                  <h2 className="text-[27px] font-bold leading-tight tracking-[-.8px] sm:text-[34px]">
-                    More answers.
-                    <br />
-                    Fewer interruptions.
-                  </h2>
-                  <p className="mt-3 max-w-[400px] text-sm leading-6 text-muted-foreground">
-                    Give customers answers from your business information and a simple way to get in touch. You stay focused on running your business.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <Button asChild><Link to="/pricing">See monthly plans<ArrowRight size={14} /></Link></Button>
-                    <Button variant="outline" onClick={() => document.getElementById("chat-preview")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Try ChatBuddy</Button>
-                  </div>
-                  <p className="mt-3 text-xs text-muted-foreground">Plans from $49/month · Try the live demo without subscribing</p>
-                </div>
-                <div className="hero-art" aria-hidden="true">
-                  <div className="hero-orbit" />
-                  <div className="face">
-                    <img src={LOGO_URL} alt="" className="h-[68px] w-[68px]" />
-                  </div>
-                  <span className="badge">
-                    <Check size={23} />
-                  </span>
-                  <span className="hero-hello absolute -left-2 top-6 rounded-lg bg-card px-3 py-2 text-[11px] font-medium text-primary shadow-sm">
-                    Hello there! 👋
-                  </span>
-                </div>
-              </section>
-              <div className="feature-grid mt-5 grid grid-cols-3 gap-4">
-                {[
-                  {
-                    icon: Clock3,
-                    title: "Ready around the clock",
-                    text: "A helping hand, even after hours.",
-                    color: "primary",
-                  },
-                  {
-                    icon: BookOpen,
-                    title: "Knows your business",
-                    text: "Answers grounded in your information.",
-                    color: "success",
-                  },
-                  {
-                    icon: Users,
-                    title: "Turns chats into connections",
-                    text: "Capture inquiries & appointment requests.",
-                    color: "warm",
-                  },
-                ].map((f, i) => (
-                  <div className="panel flex items-start gap-3 p-4" key={f.title}>
-                    <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${i === 0 ? "bg-secondary text-primary" : i === 1 ? "bg-success-soft text-success" : "bg-warm-soft text-warm"}`}
-                    >
-                      <f.icon size={17} />
-                    </div>
-                    <div>
-                      <h3 className="text-[13px] font-semibold leading-5">{f.title}</h3>
-                      <p className="mt-1 text-xs leading-5 text-muted-foreground">{f.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
               <div className="studio-grid">
                 <div>
                   <div className="mb-4 flex items-center justify-between">
@@ -370,7 +405,7 @@ function Index() {
                       Your ChatBuddy, at a glance
                     </h2>
                     <span className="rounded-full bg-secondary px-2 py-1 text-[9px] font-medium text-primary">
-                      {business.is_demo ? "KLYVANTA PREVIEW" : "YOUR BUSINESS"}
+                      {business.is_demo ? "KLYVANTA EXAMPLE" : "YOUR BUSINESS"}
                     </span>
                   </div>
                   <section className="panel p-5">
@@ -425,34 +460,18 @@ function Index() {
                       </div>
                     </div>
                   </section>
-                  <div className="mt-4 flex gap-3 rounded-xl border border-primary/10 bg-secondary/40 p-4">
-                    <Lightbulb className="mt-0.5 shrink-0 text-primary" size={17} />
-                    <div>
-                      <h3 className="text-[13px] font-semibold">Give it a little test drive</h3>
-                      <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                        Try asking about services or business hours in the chat.{" "}
-                        {business.is_demo
-                          ? "This demo answers about Klyvanta as an example. Demo conversations are not saved."
-                          : "Your saved business information powers every answer."}
-                      </p>
-                    </div>
-                  </div>
                 </div>
                 <section id="chat-preview" className="scroll-mt-6">
                   <div className="mb-4 flex items-center justify-between">
                     <h2 className="text-base font-semibold tracking-[-.3px]">
-                      Take ChatBuddy for a spin
+                      {business.is_demo ? "Try the demo" : "Your customer chat"}
                     </h2>
-                    <span className="flex items-center gap-1.5 text-[10px] text-success">
-                      <span className="h-1.5 w-1.5 rounded-full bg-success" />
-                      Live demo
-                    </span>
                   </div>
                   {business.is_demo && (
                     <p className="mb-4 text-xs leading-5 text-muted-foreground" data-testid="demo-note">
                       This is an example of how ChatBuddy works. Here it answers as Klyvanta. When
                       you subscribe, you set up your own ChatBuddy that answers from your
-                      business’s information.
+                      business’s information. Demo conversations are not saved.
                     </p>
                   )}
                   {business.is_demo ? (
@@ -655,7 +674,11 @@ function Index() {
           <section aria-labelledby="contact-heading" className="panel mt-8 p-7">
             <h2 id="contact-heading" className="text-lg font-semibold">Contact Klyvanta</h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              Have a question? Use Leave an inquiry in ChatBuddy to send us a message.
+              Email{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="break-all font-medium text-primary underline">
+                {CONTACT_EMAIL}
+              </a>
+              , or use Leave an inquiry in ChatBuddy to send us a message.
             </p>
             <div className="mt-5 text-sm text-muted-foreground"><BusinessHours /></div>
           </section>
@@ -664,109 +687,18 @@ function Index() {
               <span>Made for small businesses. Built for real connections.</span>
               <BusinessHours />
             </div>
-            <div className="flex flex-wrap items-start gap-4">
-              <Link to="/privacy-policy" className="text-sm hover:text-primary hover:underline">Privacy Policy</Link>
-              <Link to="/terms-of-service" className="text-sm hover:text-primary hover:underline">Terms of Service</Link>
-              <span className="hidden sm:inline">Klyvanta ChatBuddy <span className="ml-2 text-primary">✦</span></span>
-            </div>
+            <ul className="flex flex-wrap items-start gap-x-6 gap-y-2 text-sm">
+              <li>
+                <Link to="/privacy-policy" className="hover:text-primary hover:underline">Privacy Policy</Link>
+              </li>
+              <li>
+                <Link to="/terms-of-service" className="hover:text-primary hover:underline">Terms of Service</Link>
+              </li>
+            </ul>
           </footer>
         </main>
       </div>
-      {modal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/30 p-5"
-          onClick={() => setModal(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={
-              modal === "signin"
-                ? "Sign in"
-                : modal === "embed"
-                  ? "Add ChatBuddy to your website"
-                  : "Getting started"
-            }
-            className="relative w-full max-w-lg rounded-2xl border border-border bg-card p-7 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              aria-label="Close dialog"
-              onClick={() => setModal(null)}
-              className="absolute right-4 top-4 text-muted-foreground"
-            >
-              <X size={18} />
-            </button>
-            {modal === "signin" ? (
-              <>
-                <img src={LOGO_URL} alt="" className="mb-5 h-12 w-12" />
-                <h2 className="text-xl font-semibold">Make room for better conversations.</h2>
-                <p className="mb-6 mt-3 text-sm leading-6 text-muted-foreground">
-                  Sign in to add your business information, save conversations, and manage customer
-                  inquiries.
-                </p>
-                <SignIn />
-              </>
-            ) : modal === "embed" ? (
-              <>
-                <h2 className="text-lg font-semibold">Add ChatBuddy to your website</h2>
-                <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                  This code is unique to your business. Paste it just before the closing
-                  &lt;/body&gt; tag of your website.{" "}
-                  <Link to="/install" className="font-medium text-primary underline">
-                    See the installation guide
-                  </Link>
-                </p>
-                <textarea
-                  aria-label="Website embed code"
-                  readOnly
-                  value={embedCode}
-                  className="mt-5 h-32 w-full rounded-lg border border-border bg-muted p-3 font-mono text-xs"
-                />
-                <Button
-                  className="mt-4"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(embedCode);
-                      setCopied(true);
-                    } catch {
-                      setCopied(false);
-                    }
-                  }}
-                >
-                  {copied ? <Check size={14} /> : <Copy size={14} />}{" "}
-                  {copied ? "Copied" : "Copy embed code"}
-                </Button>
-              </>
-            ) : (
-              <>
-                <h2 className="text-xl font-semibold">Your first hello is three steps away.</h2>
-                <div className="my-6 space-y-5">
-                  {[
-                    "Sign in and add your business information.",
-                    "Test ChatBuddy with your customers’ common questions.",
-                    "Choose a plan and add the chat to your website.",
-                  ].map((s, i) => (
-                    <div key={s} className="flex items-start gap-3 text-sm">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs text-primary">
-                        {i + 1}
-                      </span>
-                      {s}
-                    </div>
-                  ))}
-                </div>
-                <Button onClick={() => setModal("signin")}>
-                  Get started
-                  <ArrowRight size={14} />
-                </Button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
-      <span data-testid="client-ready" className="hidden">
-        {ready ? "ready" : "loading"}
-      </span>
+      {overlays}
     </div>
   );
 }

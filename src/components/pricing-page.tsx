@@ -18,7 +18,8 @@ import { SignIn } from "@/components/sign-in";
 import { StripeEmbeddedCheckout } from "@/components/stripe-embedded-checkout";
 import { useSubscription } from "@/hooks/use-subscription";
 import { cancelSubscription, changePlanAtRenewal } from "@/lib/payments.functions";
-import { PLANS, planForPrice } from "@/lib/plans";
+import { planForPrice } from "@/lib/plans";
+import { PLANS_WITH_COPY } from "@/lib/plan-copy";
 import { useSession } from "@/lib/session-context";
 
 const formatDate = (iso: string | null | undefined) =>
@@ -26,44 +27,7 @@ const formatDate = (iso: string | null | undefined) =>
     ? new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
     : "the end of the paid month";
 
-const planCopy = [
-  {
-    name: "Starter",
-    description: "A friendly first step for your business.",
-    features: [
-      "AI answers from your business information",
-      "Services, pricing, and business hours",
-      "Customer name, email, and phone capture",
-      "Mobile-friendly customer chat",
-    ],
-  },
-  {
-    name: "Growth",
-    description: "More ways to connect. More room to grow.",
-    features: [
-      "Everything proposed in Starter",
-      "Separate saved customer conversations",
-      "Customer inquiry capture",
-      "Appointment request capture",
-      "Chat widget for your website",
-      "Editable business knowledge",
-    ],
-  },
-  {
-    name: "Professional",
-    description: "A complete view of your customer connections.",
-    features: [
-      "Everything proposed in Growth",
-      "Private admin inquiry dashboard",
-      "New, contacted, and completed statuses",
-      "Inquiry status filters",
-    ],
-  },
-];
-const plans = PLANS.map((plan) => ({
-  ...plan,
-  ...planCopy.find((copy) => copy.name === plan.name)!,
-}));
+const plans = PLANS_WITH_COPY;
 type Plan = (typeof plans)[number];
 type Action = { kind: "preview" | "signin" | "checkout" | "switch" | "cancel"; plan: Plan };
 
@@ -124,7 +88,7 @@ export function Pricing() {
             className="flex items-center gap-5 text-sm font-medium"
           >
             <Link to="/" className="text-muted-foreground hover:text-foreground">
-              Workspace
+              Home
             </Link>
             <Link to="/pricing" aria-current="page" className="text-primary">
               Pricing

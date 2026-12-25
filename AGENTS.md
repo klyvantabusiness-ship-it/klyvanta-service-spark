@@ -60,3 +60,6 @@ use the editor.
 - Widget chats are stored in `widget_conversations`/`widget_messages` by the service role and read by the owning business under RLS; inquiries are readable by the admin and the owning business. Alerts and the external Klyvanta table copy run only for Klyvanta's own (demo) business, because that table has no business column.
 - The public address used in install codes is `SITE_ORIGIN` in `src/lib/site.ts`.
 - A business's guided setup sections are composed into and parsed from the single `information` text by `src/lib/business-knowledge.ts`, which also builds the chat instructions (`chatInstructions`); keep the format there so the editor and the chatbot never disagree and no schema change is needed.
+
+## Homepage
+- `/` renders `src/components/landing-page.tsx` for signed-out visitors and the workspace only for signed-in owners, so search engines and visitors never see app navigation; plan cards on Home and Pricing both read `src/lib/plan-copy.ts`.
