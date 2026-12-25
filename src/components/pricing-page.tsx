@@ -283,6 +283,7 @@ export function Pricing() {
           </div>
           <div className="flex flex-wrap gap-4">
             <Link to="/privacy-policy" className="text-sm hover:text-primary hover:underline">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="text-sm hover:text-primary hover:underline">Terms of Service</Link>
             <Link to="/" className="inline-flex items-center gap-2 hover:text-foreground">
               <ArrowLeft size={14} />
               Back to workspace

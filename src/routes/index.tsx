@@ -644,6 +644,7 @@ function Index() {
             </div>
             <div className="flex flex-wrap items-start gap-4">
               <Link to="/privacy-policy" className="text-sm hover:text-primary hover:underline">Privacy Policy</Link>
+              <Link to="/terms-of-service" className="text-sm hover:text-primary hover:underline">Terms of Service</Link>
               <span className="hidden sm:inline">Klyvanta ChatBuddy <span className="ml-2 text-primary">✦</span></span>
             </div>
           </footer>

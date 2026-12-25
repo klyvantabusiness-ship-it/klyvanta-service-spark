@@ -96,7 +96,7 @@ function PrivacyPolicy() {
       </main>
       <footer role="contentinfo" className="flex flex-col gap-5 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
         <div className="space-y-4"><span>Klyvanta ChatBuddy · Helpful conversations. Happy customers.</span><BusinessHours /></div>
-        <div className="flex flex-wrap gap-4"><Link to="/" className="hover:text-primary">Home</Link><Link to="/privacy-policy" className="hover:text-primary">Privacy Policy</Link></div>
+        <div className="flex flex-wrap gap-4"><Link to="/" className="hover:text-primary">Home</Link><Link to="/privacy-policy" className="hover:text-primary">Privacy Policy</Link><Link to="/terms-of-service" className="hover:text-primary">Terms of Service</Link></div>
       </footer>
     </div>
   );
