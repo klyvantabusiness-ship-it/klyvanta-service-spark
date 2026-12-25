@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: {} }));
-import { verifyWhopWebhook, whopSignature } from "@/lib/whop.server";
+import { handleWhopEvent, verifyWhopWebhook, whopSignature } from "@/lib/whop.server";
 
 // The worked example from Whop's webhook guide.
 const secret = "ws_0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
@@ -36,5 +36,17 @@ describe("Whop notifications", () => {
 
   it("refuses a notification replayed more than 5 minutes later", async () => {
     await expect(verifyWhopWebhook(headers(), body, secret, at + 6 * 60 * 1000)).rejects.toThrow();
+  });
+
+  it("accepts a notification about a membership Whop does not have, and retries other failures", async () => {
+    vi.stubEnv("LOVABLE_API_KEY", "test");
+    vi.stubEnv("UDC_WHOP_API_KEY", "test");
+    const event = { type: "membership.activated", data: { id: "mem_test123" } };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("not found", { status: 404 })));
+    await expect(handleWhopEvent(event)).resolves.toBeUndefined();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("down", { status: 503 })));
+    await expect(handleWhopEvent(event)).rejects.toThrow();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 });

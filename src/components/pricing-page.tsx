@@ -207,7 +207,7 @@ export function Pricing() {
                 )}
                 <div className="mt-7 border-t border-border pt-6">
                   <p className="mb-4 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                    {sub.paymentsOpen ? "Included" : "Proposed features"}
+                    Included
                   </p>
                   <ul className="space-y-4">
                     {plan.features.map((feature) => (
@@ -240,7 +240,7 @@ export function Pricing() {
             </Link>
           </Button>
         </section>
-        <footer role="contentinfo" className="mt-10 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
+        <footer role="contentinfo" className="mt-10 flex flex-wrap items-start justify-between gap-4 text-xs text-muted-foreground">
           <div className="space-y-4">
             <span>Klyvanta ChatBuddy · Helpful conversations. Happy customers.</span>
             <BusinessHours />
@@ -250,7 +250,7 @@ export function Pricing() {
             <Link to="/terms-of-service" className="text-sm hover:text-primary hover:underline">Terms of Service</Link>
             <Link to="/" className="inline-flex items-center gap-2 hover:text-foreground">
               <ArrowLeft size={14} />
-              Back to workspace
+              Back to home
             </Link>
           </div>
         </footer>

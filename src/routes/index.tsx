@@ -19,7 +19,6 @@ import {
   Code2,
   Settings2,
   ArrowUpRight,
-  ChevronDown,
   Check,
   CheckCircle2,
   ShieldCheck,
@@ -39,7 +38,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { ChatWindow } from "@/components/chat-window";
 import { SignIn } from "@/components/sign-in";
-import { PLANS_WITH_COPY } from "@/lib/plan-copy";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { useSession } from "@/lib/session-context";
 import { getBusiness, getMyBusinesses, saveBusiness, getInquiries } from "@/lib/business.functions";
@@ -342,7 +340,6 @@ function Index() {
                 {user ? "Business owner" : "Explore ChatBuddy"}
               </div>
             </div>
-            <ChevronDown size={13} className="text-muted-foreground" />
           </div>
         </div>
       </aside>
@@ -456,7 +453,7 @@ function Index() {
                 ))}
               </div>
               <div className="studio-grid">
-                <div>
+                <div className="flex flex-col">
                   <div className="mb-4 flex items-center justify-between">
                     <h2 className="text-base font-semibold tracking-[-.3px]">
                       Your ChatBuddy, at a glance
@@ -465,7 +462,7 @@ function Index() {
                       {business.is_demo ? "KLYVANTA EXAMPLE" : "YOUR BUSINESS"}
                     </span>
                   </div>
-                  <section className="panel p-5">
+                  <section className="panel flex-1 p-5">
                     <div className="flex items-center gap-3 border-b border-border pb-4">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary text-primary">
                         <Globe size={19} />
@@ -550,42 +547,6 @@ function Index() {
                   )}
                 </section>
               </div>
-        <section id="plans" aria-labelledby="plans-heading" className="mt-8 scroll-mt-6">
-          <h2 id="plans-heading" className="text-2xl font-bold sm:text-3xl">
-            Three monthly plans.
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-            Starter lets you set up ChatBuddy with your business information. Growth adds the chat
-            widget for your own website and lets you edit your information any time. Professional
-            adds inquiry statuses and filters.
-          </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {PLANS_WITH_COPY.map((plan) => (
-              <article key={plan.priceId} className="panel flex flex-col p-6" data-testid="home-plan">
-                <h3 className="text-base font-semibold">{plan.name}</h3>
-                <p className="mt-2 text-3xl font-bold">
-                  ${plan.price}
-                  <span className="text-sm font-medium text-muted-foreground"> / month</span>
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{plan.description}</p>
-                <ul className="mt-4 space-y-2 text-sm">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2">
-                      <Check size={15} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
-                      <span>{feature.replace("Everything proposed in", "Everything in")}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <Button asChild className="mt-6">
-            <Link to="/pricing">
-              Choose a plan
-              <ArrowRight size={14} />
-            </Link>
-          </Button>
-        </section>
 
             </>
           ) : active.id === "knowledge" ? (

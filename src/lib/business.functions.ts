@@ -110,7 +110,7 @@ export const captureInquiry = createServerFn({ method: "POST" })
             replyTo: data.email,
           },
           { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `inquiry-${id}` },
-        );
+        ).catch((e: unknown) => console.error("Backup inquiry alert failed:", e));
       }
     }
     return { ok: true };

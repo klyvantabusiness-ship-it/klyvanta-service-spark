@@ -30,6 +30,12 @@ export function whopConfigured(): boolean {
   );
 }
 
+export class WhopRequestError extends Error {
+  constructor(readonly status: number) {
+    super(`Whop request failed [${status}]`);
+  }
+}
+
 /** Every Whop read goes through the connector gateway, which holds the real API key. */
 async function whopGet<T>(path: string, query?: Record<string, string>): Promise<T> {
   const apiKey = process.env["LOVABLE_API_KEY"];
@@ -43,7 +49,7 @@ async function whopGet<T>(path: string, query?: Record<string, string>): Promise
   if (!response.ok) {
     const body = await response.text();
     console.error(`Whop request failed [${response.status}]: ${body}`);
-    throw new Error(`Whop request failed [${response.status}]`);
+    throw new WhopRequestError(response.status);
   }
   return (await response.json()) as T;
 }
@@ -130,7 +136,15 @@ export async function handleWhopEvent(event: WhopEvent) {
   if (typeof event.type !== "string" || !event.type.startsWith("membership.")) return;
   if (typeof membershipId !== "string" || !/^mem_[A-Za-z0-9]+$/.test(membershipId)) return;
   if (!whopConfigured()) return;
-  const membership = await whopGet<WhopMembership>(`/memberships/${membershipId}`);
+  let membership: WhopMembership;
+  try {
+    membership = await whopGet<WhopMembership>(`/memberships/${membershipId}`);
+  } catch (e) {
+    // A membership Whop does not have (its test notification sends one) grants nothing: accept it
+    // so Whop does not keep retrying. Any other failure still asks Whop to deliver again.
+    if (e instanceof WhopRequestError && e.status === 404) return;
+    throw e;
+  }
   if (membership.product_id !== WHOP_PRODUCT_ID) return;
   let email: string | undefined;
   if (membership.member_id && /^mber_[A-Za-z0-9]+$/.test(membership.member_id)) {

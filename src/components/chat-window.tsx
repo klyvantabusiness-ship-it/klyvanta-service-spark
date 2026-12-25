@@ -183,7 +183,7 @@ export function ChatWindow({
         </div>
         {!threadId && (
           <button
-            aria-label={widget ? "Start a new chat" : "Reset preview chat"}
+            aria-label={widget ? "Start a new chat" : "Reset demo chat"}
             disabled={busy}
             onClick={() => {
               setMessages([]);

@@ -16,7 +16,7 @@ const PLAN_COPY = [
     name: "Growth",
     description: "More ways to connect. More room to grow.",
     features: [
-      "Everything proposed in Starter",
+      "Everything in Starter",
       "Separate saved customer conversations",
       "Customer inquiry capture",
       "Appointment request capture",
@@ -28,7 +28,7 @@ const PLAN_COPY = [
     name: "Professional",
     description: "A complete view of your customer connections.",
     features: [
-      "Everything proposed in Growth",
+      "Everything in Growth",
       "Private admin inquiry dashboard",
       "New, contacted, and completed statuses",
       "Inquiry status filters",
