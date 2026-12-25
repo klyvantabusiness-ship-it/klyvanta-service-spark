@@ -23,8 +23,8 @@ export const Route = createFileRoute("/privacy-policy")({
 
 const sections = [
   {
-    id: "scope", title: "1. About this policy",
-    content: <><p>This Privacy Policy describes how Klyvanta handles information through klyvanta.work, Klyvanta ChatBuddy, and ChatBuddy widgets installed on business websites.</p><p>When you use a chatbot on another business’s website, that business receives the messages and requests associated with its chatbot. Its own privacy notice also applies to how it uses that information. Klyvanta provides the chatbot platform; the business handles its customer relationship.</p><p>[To be confirmed: Klyvanta’s legal business name, address, and applicable controller/processor arrangements.]</p></>,
+    id: "scope", title: "1. Introduction",
+    content: <><p>Klyvanta respects your privacy. This policy explains how we collect, use, store, and share information when you visit our website or use Klyvanta ChatBuddy, including ChatBuddy widgets installed on business websites.</p><p>When you use a chatbot on another business’s website, that business receives the messages and requests associated with its chatbot. Its own privacy notice also applies to how it uses that information. Klyvanta provides the chatbot platform; the business handles its customer relationship.</p><p>[To be confirmed: Klyvanta’s legal business name, address, and applicable controller/processor arrangements.]</p></>,
   },
   {
     id: "collection", title: "2. Information collected",
@@ -32,7 +32,7 @@ const sections = [
   },
   {
     id: "use", title: "3. How information is used",
-    content: <p>Information is used to answer customer questions using the relevant business’s information, maintain saved conversations, deliver inquiries and appointment requests, support customer follow-up, operate business accounts, verify subscriptions, and diagnose service problems. The recipient business determines how to respond to your request.</p>,
+    content: <p>We use information to operate Klyvanta ChatBuddy, answer customer questions using the relevant business’s information, help businesses collect potential leads, process appointment requests, maintain saved conversations, provide customer support, improve our services, maintain platform security, operate business accounts, and verify subscriptions. The recipient business determines how to respond to your request.</p>,
   },
   {
     id: "storage", title: "4. Storage and protection",
@@ -48,7 +48,7 @@ const sections = [
   },
   {
     id: "sharing", title: "7. Information sharing and other services",
-    content: <><p>Messages and requests are made available to the relevant business. Klyvanta uses hosting, account, storage, AI, payment, and notification services to operate ChatBuddy. Klyvanta’s own inquiry notifications may include submitted contact details, messages, and requested appointment dates, delivered through its connected Gmail account or Lovable’s owner-notification service. Other businesses currently receive inquiries in their workspace rather than through that Gmail notification path.</p><p>Google and Lovable are offered as sign-in services. Sign-in providers process the information needed to authenticate you and provide account information to the site. The site also loads fonts from Google Fonts, which involves your browser contacting Google. See <a href="https://policies.google.com/privacy?hl=en-US">Google’s privacy policy</a> and <a href="https://lovable.dev/privacy">Lovable’s privacy policy</a>.</p><p>Information may need to be disclosed when required by applicable law. [To be confirmed: Klyvanta’s policies on other disclosures, business transfers, sale or sharing of personal information, and international transfer arrangements.]</p></>,
+    content: <><p>We do not sell personal information. Information may be shared with service providers, when legally required, or when necessary to operate and protect our services.</p><p>Messages and requests are made available to the relevant business. Klyvanta uses hosting, account, storage, AI, payment, and notification services to operate ChatBuddy. Klyvanta’s own inquiry notifications may include submitted contact details, messages, and requested appointment dates, delivered through its connected Gmail account or Lovable’s owner-notification service. Other businesses currently receive inquiries in their workspace rather than through that Gmail notification path.</p><p>Google and Lovable are offered as sign-in services. Sign-in providers process the information needed to authenticate you and provide account information to the site. The site also loads fonts from Google Fonts, which involves your browser contacting Google. See <a href="https://policies.google.com/privacy?hl=en-US">Google’s privacy policy</a> and <a href="https://lovable.dev/privacy">Lovable’s privacy policy</a>.</p><p>Information may need to be disclosed when required by applicable law. [To be confirmed: Klyvanta’s policies on other disclosures, business transfers, other sharing of personal information, and international transfer arrangements.]</p></>,
   },
   {
     id: "analytics", title: "8. Visitor analytics and browser storage",
@@ -56,7 +56,7 @@ const sections = [
   },
   {
     id: "retention", title: "9. Retention and deletion requests",
-    content: <><p>Saved conversations, widget messages, inquiries, account information, subscription records, and notification copies may remain in their respective services after you close the page or stop using ChatBuddy. The public sample preview does not save a customer conversation to the platform’s conversation tables, but messages still go through AI processing, and submitted inquiries are saved.</p><p>[To be confirmed: retention periods and deletion procedures for conversations, inquiries, appointment requests, accounts, payment records, email copies, external storage, and backups.] The analytics periods above apply only to Lovable’s visitor analytics, not to customer records.</p><p>To request access or deletion, use the contact details below and identify the business chatbot involved and the information you want reviewed. Do not send sensitive identification documents in chat. Requests may require identity verification and may be subject to applicable legal recordkeeping requirements. Deletion from Klyvanta does not automatically delete records separately held by a recipient business, Stripe, Whop, or other services; contact those organizations as appropriate.</p></>,
+    content: <><p>We retain information for as long as reasonably necessary for business operations, service delivery, and legal obligations.</p><p>Saved conversations, widget messages, inquiries, account information, subscription records, and notification copies may remain in their respective services after you close the page or stop using ChatBuddy. The public sample preview does not save a customer conversation to the platform’s conversation tables, but messages still go through AI processing, and submitted inquiries are saved.</p><p>[To be confirmed: retention periods and deletion procedures for conversations, inquiries, appointment requests, accounts, payment records, email copies, external storage, and backups.] The analytics periods above apply only to Lovable’s visitor analytics, not to customer records.</p><p>To request access or deletion, use the contact details below and identify the business chatbot involved and the information you want reviewed. Do not send sensitive identification documents in chat. Requests may require identity verification and may be subject to applicable legal recordkeeping requirements. Deletion from Klyvanta does not automatically delete records separately held by a recipient business, Stripe, Whop, or other services; contact those organizations as appropriate.</p></>,
   },
   {
     id: "rights", title: "10. Your privacy rights",
@@ -64,11 +64,11 @@ const sections = [
   },
   {
     id: "children", title: "11. Children’s privacy and policy updates",
-    content: <><p>ChatBuddy is a business customer-service platform. Parents or guardians who believe a child has submitted personal information should contact Klyvanta and identify the relevant chatbot so the information can be reviewed. [To be confirmed: Klyvanta’s minimum-age policy and procedure for children’s information.]</p><p>Klyvanta may update this policy as its services or practices change. Revisions will be posted on this page with an updated date. Additional notice will be provided where required by applicable law.</p></>,
+    content: <><p>Our services are not intended to knowingly collect personal information from children under 13. ChatBuddy is a business customer-service platform. Parents or guardians who believe a child has submitted personal information should contact Klyvanta and identify the relevant chatbot so the information can be reviewed. [To be confirmed: Klyvanta’s procedure for reviewing and deleting children’s information.]</p><p>Klyvanta may update this policy as its services or practices change. Revisions will be posted on this page with an updated date. Additional notice will be provided where required by applicable law.</p></>,
   },
   {
     id: "contact", title: "12. Contact Klyvanta",
-    content: <><p>Website: <a href="https://klyvanta.work">klyvanta.work</a></p><p>For general questions, use “Leave an inquiry” in Klyvanta’s ChatBuddy on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: [Public privacy email to be confirmed.]</p><p>Mailing address: [Business mailing address to be confirmed.]</p></>,
+    content: <><p>Business: Klyvanta</p><p>Website: <a href="https://klyvanta.work">klyvanta.work</a></p><p>For general questions, use “Leave an inquiry” in Klyvanta’s ChatBuddy on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:klyvanta.business@gmail.com">klyvanta.business@gmail.com</a></p><p>Mailing address: [Business mailing address to be confirmed.]</p></>,
   },
 ];
 
@@ -86,7 +86,7 @@ function PrivacyPolicy() {
         <div className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-primary"><FileText size={16} />Klyvanta policies</div>
         <h1 className="text-4xl leading-tight sm:text-5xl">Privacy Policy</h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">A clear guide to the information shared with ChatBuddy and the services that help us operate it.</p>
-        <p className="mt-4 text-sm text-muted-foreground">Effective date: [To be confirmed] · Last updated: December 25, 2026</p>
+        <p className="mt-4 text-sm text-muted-foreground">Effective date: December 24, 2026 · Last updated: December 25, 2026</p>
         <div className="panel mt-7 p-5 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Owner review needed.</strong> Bracketed items identify information Klyvanta has not yet confirmed. They are not finalized policies or guarantees.</div>
         <nav aria-label="Privacy Policy sections" className="panel mt-6 p-5 sm:p-6">
           <h2 className="text-lg">In this policy</h2>
