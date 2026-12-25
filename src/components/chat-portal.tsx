@@ -112,7 +112,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
               {business.is_demo && !threadId && (
                 <div className="mt-7">
                   <p className="mb-3 text-xs text-muted-foreground">
-                    Or ask about Klyvanta in an unsaved preview conversation:
+                    Or try the Live ChatBuddy Demo. It answers about Klyvanta as an example, and the conversation isn’t saved:
                   </p>
                   <ChatWindow business={business} />
                 </div>

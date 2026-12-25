@@ -82,8 +82,8 @@ function Install() {
       </div>
       <h1 className="section-heading mt-10">Install ChatBuddy on your website</h1>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
-        Your chatbot is added with one line of code. Once it’s in place, a purple chat button
-        appears in the bottom corner of every page, and customers can ask questions, leave an
+        Your chatbot is added with one line of code. Once it’s in place, a chat button in
+        your chosen color appears in the bottom corner of every page, and customers can ask questions, leave an
         inquiry, or request an appointment.
       </p>
 
@@ -99,8 +99,7 @@ function Install() {
             chatbot only appears on your website while it is.
           </li>
           <li>
-            Open <strong>Website widget</strong>, choose <strong>Get embed code</strong>, and copy
-            your install code. It looks like this, with your business’s own ID:
+            Open <strong>Website widget</strong> and copy your install code. It looks like this, with your business’s own ID:
           </li>
         </ol>
         <pre className="mt-4 overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs">

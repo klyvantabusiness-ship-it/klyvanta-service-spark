@@ -42,6 +42,13 @@ import { SignIn } from "@/components/sign-in";
 import { useSession } from "@/lib/session-context";
 import { getBusiness, getMyBusinesses, saveBusiness, getInquiries } from "@/lib/business.functions";
 import { DEMO_ID, INQUIRY_STATUSES, businessSchema, type Business } from "@/lib/chatbuddy";
+import {
+  KNOWLEDGE_SECTIONS,
+  composeKnowledge,
+  emptyKnowledge,
+  parseKnowledge,
+  type KnowledgeKey,
+} from "@/lib/business-knowledge";
 import { setInquiryStatus } from "@/lib/admin.functions";
 import { embedSnippet } from "@/lib/site";
 import { WidgetConversations } from "@/components/widget-conversations";
@@ -63,7 +70,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Klyvanta ChatBuddy answers customer questions 24/7 from your business information and captures inquiries. Plans from $49/month. Try the free preview.",
+          "Klyvanta ChatBuddy answers customer questions 24/7 from your business information and captures inquiries. Plans from $49/month. Try the live demo.",
       },
       {
         property: "og:title",
@@ -307,7 +314,7 @@ function Index() {
                     <Button asChild><Link to="/pricing">See monthly plans<ArrowRight size={14} /></Link></Button>
                     <Button variant="outline" onClick={() => document.getElementById("chat-preview")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Try ChatBuddy</Button>
                   </div>
-                  <p className="mt-3 text-xs text-muted-foreground">Plans from $49/month · Try the public preview without subscribing</p>
+                  <p className="mt-3 text-xs text-muted-foreground">Plans from $49/month · Try the live demo without subscribing</p>
                 </div>
                 <div className="hero-art" aria-hidden="true">
                   <div className="hero-orbit" />
@@ -425,7 +432,7 @@ function Index() {
                       <p className="mt-1 text-xs leading-5 text-muted-foreground">
                         Try asking about services or business hours in the chat.{" "}
                         {business.is_demo
-                          ? "Ask about Klyvanta ChatBuddy and our monthly plans. This preview conversation is not saved."
+                          ? "This demo answers about Klyvanta as an example. Demo conversations are not saved."
                           : "Your saved business information powers every answer."}
                       </p>
                     </div>
@@ -438,9 +445,16 @@ function Index() {
                     </h2>
                     <span className="flex items-center gap-1.5 text-[10px] text-success">
                       <span className="h-1.5 w-1.5 rounded-full bg-success" />
-                      Live preview
+                      Live demo
                     </span>
                   </div>
+                  {business.is_demo && (
+                    <p className="mb-4 text-xs leading-5 text-muted-foreground" data-testid="demo-note">
+                      This is an example of how ChatBuddy works. Here it answers as Klyvanta. When
+                      you subscribe, you set up your own ChatBuddy that answers from your
+                      business’s information.
+                    </p>
+                  )}
                   {business.is_demo ? (
                     <ChatWindow key={business.id} business={business} />
                   ) : (
@@ -557,13 +571,19 @@ function Index() {
               </p>
               {business.is_demo && (
                 <p className="mt-4 text-xs text-warm">
-                  You’re previewing Klyvanta. Add your own business information to create your business’s widget.
+                  You’re viewing Klyvanta’s demo. Add your own business information to get your business’s install code.
                 </p>
               )}
-              <Button onClick={openEmbed} className="mt-6">
-                <Code2 size={15} />
-                Get embed code
-              </Button>
+              {business.is_demo && !isAdmin ? (
+                <Button asChild className="mt-6">
+                  <Link to="/" search={{ section: "knowledge" }}>
+                    <BookOpen size={15} />
+                    Set up your business
+                  </Link>
+                </Button>
+              ) : (
+                <InstallCode code={embedSnippet(business.id)} />
+              )}
               {ownsBusiness && !business.is_demo && (
                 <WidgetColorSettings key={business.id} businessId={business.id} initialColor={business.widget_accent_color} />
               )}
@@ -580,9 +600,11 @@ function Index() {
                 ChatBuddy keeps business information separate from private customer conversations.
               </p>
               <div className="mt-6 max-w-lg space-y-5">
-                <div className="flex justify-between border-b border-border pb-4 text-sm">
-                  <span>Personality</span>
-                  <span className="text-primary">Friendly & professional</span>
+                <div className="flex justify-between gap-4 border-b border-border pb-4 text-sm">
+                  <span>Response style</span>
+                  <Link to="/" search={{ section: "knowledge" }} className="text-right text-primary">
+                    Set in Business knowledge
+                  </Link>
                 </div>
                 <div className="flex justify-between border-b border-border pb-4 text-sm">
                   <span>Conversation history</span>
@@ -619,7 +641,7 @@ function Index() {
                 {[
                   ["Does ChatBuddy work after business hours?", "Yes. Klyvanta ChatBuddy is available 24/7, even outside regular business hours."],
                   ["Where do its answers come from?", "Your saved business information. When information is missing, ChatBuddy can offer to capture an inquiry instead of inventing an answer."],
-                  ["Can I try it before subscribing?", "Yes. Use the public preview above. Business setup and the website widget require a qualifying plan."],
+                  ["Can I try it before subscribing?", "Yes. Use the live demo above; it answers about Klyvanta as an example. Business setup and the website widget require a qualifying plan."],
                 ].map(([question, answer]) => (
                   <details key={question} className="border-b border-border py-4 last:border-0">
                     <summary className="cursor-pointer text-sm font-semibold text-primary">{question}</summary>
@@ -776,7 +798,14 @@ function BusinessEditor({
   onSignIn: () => void;
 }) {
   const [name, setName] = useState(business.is_demo ? "" : business.name);
-  const [information, setInformation] = useState(business.is_demo ? "" : business.information);
+  const [sections, setSections] = useState(() =>
+    business.is_demo ? emptyKnowledge() : parseKnowledge(business.information),
+  );
+  const information = composeKnowledge(sections);
+  const setSection = (key: KnowledgeKey, value: string) => {
+    setSections((prev) => ({ ...prev, [key]: value }));
+    setSuccess(false);
+  };
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const fn = useServerFn(saveBusiness);
@@ -795,6 +824,14 @@ function BusinessEditor({
       onSignIn();
       return;
     }
+    if (!information) {
+      setError("Please fill in at least one section about your business.");
+      return;
+    }
+    if (information.length > 20000) {
+      setError("Your information is too long. Please shorten it to 20,000 characters.");
+      return;
+    }
     const result = businessSchema.safeParse({
       name,
       information,
@@ -807,16 +844,21 @@ function BusinessEditor({
     setError("");
     try {
       await save.mutateAsync({ data: result.data });
-    } catch {
-      setError("Your information could not be saved. Please try again.");
+    } catch (e) {
+      // Show the plan requirement when that is why the save was refused.
+      setError(
+        e instanceof Error && /plan is required/.test(e.message)
+          ? `${e.message} Your changes were not saved.`
+          : "Your information could not be saved. Please try again.",
+      );
     }
   }
   return (
     <section className="panel max-w-3xl p-7">
       <h2 className="text-lg font-semibold">A good conversation starts with good information.</h2>
       <p className="mt-3 mb-7 text-sm leading-6 text-muted-foreground">
-        Tell ChatBuddy what makes your business yours. Only include information you want customers
-        to see.
+        This is your business’s own ChatBuddy. Fill in the sections below and it answers your
+        customers from them. Only include information you want customers to see.
       </p>
       <form onSubmit={submit}>
         <label className="field">
@@ -832,22 +874,24 @@ function BusinessEditor({
             placeholder="Your business name"
           />
         </label>
-        <label className="field">
-          Services, pricing, hours & frequently asked questions
-          <textarea
-            value={information}
-            onChange={(e) => {
-              setInformation(e.target.value);
-              setSuccess(false);
-            }}
-            required
-            rows={12}
-            maxLength={20000}
-            placeholder={
-              "Services: What do you offer?\nPricing: What should customers expect to pay?\nHours: When are you open?\nFAQs: What do customers ask most often?"
-            }
-          />
-        </label>
+        {KNOWLEDGE_SECTIONS.map((s) => (
+          <label key={s.key} className="field">
+            {s.label}
+            <span className="mb-1 block text-xs font-normal leading-5 text-muted-foreground">
+              {s.hint}
+            </span>
+            <textarea
+              value={sections[s.key]}
+              onChange={(e) => setSection(s.key, e.target.value)}
+              rows={s.rows}
+              maxLength={20000}
+              placeholder={s.placeholder}
+            />
+          </label>
+        ))}
+        <p className="mb-2 text-xs text-muted-foreground" data-testid="knowledge-length">
+          {information.length.toLocaleString("en-US")} of 20,000 characters used
+        </p>
         <p className="mb-5 text-xs leading-5 text-muted-foreground">
           ChatBuddy uses this information for answers. If something isn’t covered, it will offer to
           capture an inquiry instead of guessing.
@@ -877,5 +921,37 @@ function BusinessEditor({
         </Button>
       </form>
     </section>
+  );
+}
+function InstallCode({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="mt-6 max-w-2xl">
+      <h3 className="text-sm font-semibold">Your install code</h3>
+      <p className="mt-1 text-xs leading-5 text-muted-foreground">
+        This code is unique to your business. Paste it just before the closing &lt;/body&gt; tag
+        of your website, then save or publish your site.
+      </p>
+      <textarea
+        aria-label="Your install code"
+        readOnly
+        value={code}
+        onFocus={(e) => e.target.select()}
+        className="mt-3 h-24 w-full rounded-lg border border-border bg-muted p-3 font-mono text-xs"
+      />
+      <Button
+        className="mt-3"
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(code);
+            setCopied(true);
+          } catch {
+            setCopied(false);
+          }
+        }}
+      >
+        {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy install code"}
+      </Button>
+    </div>
   );
 }

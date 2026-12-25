@@ -212,7 +212,7 @@ export function ChatWindow({
             <ConversationContent className="gap-5 p-5">
               <div className="text-center text-[10px] uppercase tracking-widest text-muted-foreground">
                 {business.is_demo && !widget
-                  ? "Klyvanta · Unsaved AI preview"
+                  ? "Klyvanta · Live ChatBuddy Demo"
                   : "Let’s start a conversation"}
               </div>
               <Message from="assistant">
