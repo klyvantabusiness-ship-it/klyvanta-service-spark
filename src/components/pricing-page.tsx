@@ -281,10 +281,13 @@ export function Pricing() {
             <span>Klyvanta ChatBuddy · Helpful conversations. Happy customers.</span>
             <BusinessHours />
           </div>
-          <Link to="/" className="inline-flex items-center gap-2 hover:text-foreground">
-            <ArrowLeft size={14} />
-            Back to workspace
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link to="/privacy-policy" className="text-sm hover:text-primary hover:underline">Privacy Policy</Link>
+            <Link to="/" className="inline-flex items-center gap-2 hover:text-foreground">
+              <ArrowLeft size={14} />
+              Back to workspace
+            </Link>
+          </div>
         </footer>
       </main>
       <Dialog

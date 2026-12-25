@@ -642,9 +642,10 @@ function Index() {
               <span>Made for small businesses. Built for real connections.</span>
               <BusinessHours />
             </div>
-            <span className="hidden sm:inline">
-              Klyvanta ChatBuddy <span className="ml-2 text-primary">✦</span>
-            </span>
+            <div className="flex flex-wrap items-start gap-4">
+              <Link to="/privacy-policy" className="text-sm hover:text-primary hover:underline">Privacy Policy</Link>
+              <span className="hidden sm:inline">Klyvanta ChatBuddy <span className="ml-2 text-primary">✦</span></span>
+            </div>
           </footer>
         </main>
       </div>

@@ -1,4 +1,5 @@
 # Current tasks
+- Privacy Policy: public /privacy-policy and Home/Pricing footer navigation verified on desktop and phone; 27 existing tests passed. Waiting for the owner's earlier draft, public privacy contact, and bracketed policy details before finalizing the notice. Publish to put it on the live site. No account, payment, chatbot, or database changes.
 - Domain: klyvanta.work and www.klyvanta.work now carry the correct A and AAAA records (verified live at three public resolvers, December 24, 2026). Lovable's stored observation is still stale, so the Domains page may show Setting up until the owner clicks Check again.
 - Multi-business chatbots are built and checked in preview only; publish after the domain is fixed, then re-check the widget on the live address (framing by outside sites and live-mode subscriptions are unverified).
 - Not built: email alerts to each business owner for their own inquiries (needs a sending domain); other businesses see inquiries in their workspace only. Whop cancellations still rely on the unset WHOP_WEBHOOK_SECRET or the paid period ending.
