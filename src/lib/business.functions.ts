@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { businessSchema, inquirySchema } from "./chatbuddy";
+import { businessSchema, inquirySchema, notificationEmailSchema } from "./chatbuddy";
 import { REQUIRED_TIER, canUse, planForTier } from "./plans";
 export const getBusiness = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ id: z.uuid() }).parse(d))
@@ -13,7 +13,7 @@ export const saveBusiness = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => businessSchema.parse(d))
   .handler(async ({ data, context }) => {
-    // Plan locks: adding business information needs Starter, editing it needs Growth.
+    // Plan lock: adding or editing business information needs the ChatBuddy plan.
     // The admin keeps full access, and locks stay off until customers can actually subscribe.
     const { requestPaymentsEnv, paymentsOpen, callerTier } = await import("./payments-env.server");
     const env = requestPaymentsEnv();
@@ -52,6 +52,8 @@ export const getMyBusinesses = createServerFn({ method: "GET" })
       .from("businesses")
       .select("*")
       .eq("owner_id", context.userId)
+      // The admin's prospect demos are not the admin's own business.
+      .eq("is_prospect_demo", false)
       .order("created_at", { ascending: false })
       .limit(20);
     if (error) throw new Error("Could not load your businesses.");
@@ -79,39 +81,31 @@ export const captureInquiry = createServerFn({ method: "POST" })
     const { saveInquiry } = await import("./inquiries.server");
     const id = crypto.randomUUID();
     // Another business's chatbot only takes inquiries while its plan is active, and its customers'
-    // details stay with that business: no copy or alert goes to Klyvanta.
+    // details stay with that business: no copy goes to Klyvanta's external table.
     if (!business.is_demo) {
       const { businessChatAllowed } = await import("./widget.server");
       if (!(await businessChatAllowed(business.id))) return { ok: false };
     }
     const saved = await saveInquiry(id, data, business.is_demo);
     if (!saved.ok) return { ok: false };
-    if (!data.trap && business.is_demo) {
-      const alert = {
-        business: business.name,
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        message: data.message,
-        appointmentDate: data.appointmentDate,
-      };
-      // Alerts go to the owner's business inbox; the Lovable owner notification is the backup.
-      const { sendInquiryAlert } = await import("./inquiry-alert.server");
-      const sent = await sendInquiryAlert(alert).catch((e) => {
-        console.error("Inquiry alert failed:", e);
-        return { ok: false };
-      });
-      if (!sent.ok) {
-        const { notifyOwner } = await import("@lovable.dev/email-js");
-        await notifyOwner(
-          {
-            subject: "New ChatBuddy customer inquiry",
-            text: `Business: ${alert.business}\nName: ${alert.name}\nEmail: ${alert.email}\nPhone: ${alert.phone}\nRequested date: ${alert.appointmentDate ?? "Not specified"}\n\n${alert.message}`,
-            replyTo: data.email,
-          },
-          { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `inquiry-${id}` },
-        ).catch((e: unknown) => console.error("Backup inquiry alert failed:", e));
-      }
-    }
+    // The inquiry is saved first; the email to the business is recorded on it and never blocks it.
+    const { alertBusinessOfInquiry } = await import("./lead-alerts.server");
+    await alertBusinessOfInquiry(id, data);
     return { ok: true };
+  });
+/** Where a business's lead alerts are emailed; RLS limits the change to the caller's own business. */
+export const saveNotificationEmail = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ businessId: z.uuid(), email: notificationEmailSchema }).parse(d))
+  .handler(async ({ data, context }) => {
+    const result = await context.supabase
+      .from("businesses")
+      .update({ notification_email: data.email || null })
+      .eq("id", data.businessId)
+      .eq("owner_id", context.userId)
+      .select("id, notification_email")
+      .maybeSingle();
+    if (result.error || !result.data)
+      throw new Error("The notification email could not be saved. Please try again.");
+    return result.data;
   });

@@ -20,7 +20,9 @@ export type Database = {
           id: string
           information: string
           is_demo: boolean
+          is_prospect_demo: boolean
           name: string
+          notification_email: string | null
           owner_id: string | null
           widget_accent_color: string
         }
@@ -30,7 +32,9 @@ export type Database = {
           id?: string
           information: string
           is_demo?: boolean
+          is_prospect_demo?: boolean
           name: string
+          notification_email?: string | null
           owner_id?: string | null
           widget_accent_color?: string
         }
@@ -39,7 +43,9 @@ export type Database = {
           id?: string
           information?: string
           is_demo?: boolean
+          is_prospect_demo?: boolean
           name?: string
+          notification_email?: string | null
           owner_id?: string | null
           widget_accent_color?: string
         }
@@ -120,6 +126,7 @@ export type Database = {
       }
       customer_inquiries: {
         Row: {
+          alert_status: string | null
           appointment_date: string | null
           business_id: string
           created_at: string
@@ -132,6 +139,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          alert_status?: string | null
           appointment_date?: string | null
           business_id: string
           created_at?: string
@@ -143,6 +151,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["inquiry_status"]
         }
         Update: {
+          alert_status?: string | null
           appointment_date?: string | null
           business_id?: string
           created_at?: string
@@ -169,6 +178,37 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      demo_requests: {
+        Row: {
+          alert_status: string | null
+          company: string
+          created_at: string
+          email: string
+          id: string
+          name: string
+          website: string
+        }
+        ComputedFields: never
+        Insert: {
+          alert_status?: string | null
+          company: string
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          website: string
+        }
+        Update: {
+          alert_status?: string | null
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          website?: string
+        }
+        Relationships: []
       }
       subscriptions: {
         Row: {
@@ -370,6 +410,7 @@ export type Database = {
           id: string | null
           information: string | null
           is_demo: boolean | null
+          is_prospect_demo: boolean | null
           name: string | null
           widget_accent_color: string | null
         }
@@ -378,6 +419,7 @@ export type Database = {
           id?: string | null
           information?: string | null
           is_demo?: boolean | null
+          is_prospect_demo?: boolean | null
           name?: string | null
           widget_accent_color?: string | null
         }
@@ -385,6 +427,7 @@ export type Database = {
           id?: string | null
           information?: string | null
           is_demo?: boolean | null
+          is_prospect_demo?: boolean | null
           name?: string | null
           widget_accent_color?: string | null
         }

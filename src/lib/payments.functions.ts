@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requestPaymentsEnv } from "./payments-env.server";
-import { PLAN_PRICE_IDS, hasAccess } from "./plans";
+import { PLAN_PRICE_IDS, hasAccess, trialDaysFor } from "./plans";
 import type Stripe from "stripe";
 import { createStripeClient, getStripeErrorMessage } from "./stripe.server";
 
@@ -65,6 +65,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
     if (current.error)
       return { error: "Your current plan could not be checked. Please try again." };
     if (hasAccess(current.data)) return { error: "You already have an active plan." };
+    const trialDays = trialDaysFor(current.data !== null);
 
     try {
       const stripe = createStripeClient(environment);
@@ -86,7 +87,11 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         // Newer than the SDK's types, hence the assertion.
         managed_payments: { enabled: true },
         metadata: { userId, managed_payments: "true" },
-        subscription_data: { metadata: { userId } },
+        subscription_data: {
+          metadata: { userId },
+          // The free trial is for a customer's first subscription only, not for re-subscribing.
+          ...(trialDays > 0 && { trial_period_days: trialDays }),
+        },
       } as Stripe.Checkout.SessionCreateParams);
       if (!session.client_secret) return { error: "Checkout could not be started." };
       return { clientSecret: session.client_secret };
@@ -146,77 +151,5 @@ export const cancelSubscription = createServerFn({ method: "POST" })
     } catch (error) {
       console.error("Cancel error:", getStripeErrorMessage(error));
       return { error: "The plan could not be cancelled. Please try again." };
-    }
-  });
-
-type ChangeResult = { ok: true } | { error: string };
-
-/** Owner's rule: a plan change never applies mid-month; the new plan starts at the next renewal. */
-export const changePlanAtRenewal = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ priceId: z.enum(PLAN_PRICE_IDS) }).parse(d))
-  .handler(async ({ data, context }): Promise<ChangeResult> => {
-    const { userId, supabase } = context;
-    const environment = requestPaymentsEnv();
-    const current = await supabase
-      .from("subscriptions")
-      .select("stripe_subscription_id, status, price_id, current_period_end, cancel_at_period_end")
-      .eq("user_id", userId)
-      .eq("environment", environment)
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    const sub = current.data;
-    if (current.error || !sub || !hasAccess(sub) || sub.status === "canceled")
-      return { error: "No active plan was found to change." };
-    if (sub.cancel_at_period_end)
-      return {
-        error: "This plan is set to end. Subscribe again after it ends to choose a new plan.",
-      };
-    try {
-      const stripe = createStripeClient(environment);
-      const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
-      const target = prices.data[0];
-      if (!target) return { error: "This plan is not available yet." };
-      const live = await stripe.subscriptions.retrieve(sub.stripe_subscription_id);
-      const item = live.items.data[0];
-      if (!item) return { error: "The plan could not be changed. Please try again." };
-      const scheduleId =
-        typeof live.schedule === "string" ? live.schedule : (live.schedule?.id ?? null);
-      const keepCurrent = item.price.id === target.id;
-      if (keepCurrent) {
-        // Choosing the current plan again withdraws a pending change.
-        if (scheduleId) await stripe.subscriptionSchedules.release(scheduleId);
-      } else {
-        const schedule = scheduleId
-          ? await stripe.subscriptionSchedules.retrieve(scheduleId)
-          : await stripe.subscriptionSchedules.create({ from_subscription: live.id });
-        const phase = schedule.phases[0];
-        if (!phase) return { error: "The plan could not be changed. Please try again." };
-        await stripe.subscriptionSchedules.update(schedule.id, {
-          end_behavior: "release",
-          phases: [
-            {
-              items: [{ price: item.price.id, quantity: 1 }],
-              start_date: phase.start_date,
-              end_date: item.current_period_end,
-            },
-            { items: [{ price: target.id, quantity: 1 }] },
-          ],
-        });
-      }
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      await supabaseAdmin
-        .from("subscriptions")
-        .update({
-          scheduled_price_id: keepCurrent ? null : data.priceId,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("stripe_subscription_id", sub.stripe_subscription_id)
-        .eq("environment", environment);
-      return { ok: true };
-    } catch (error) {
-      console.error("Plan change error:", getStripeErrorMessage(error));
-      return { error: "The plan could not be changed. Please try again." };
     }
   });

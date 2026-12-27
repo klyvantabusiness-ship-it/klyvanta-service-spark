@@ -1,13 +1,24 @@
-export const PLANS = [
-  { name: "Starter", priceId: "starter_monthly", price: 49, tier: 1 },
-  { name: "Growth", priceId: "growth_monthly", price: 99, tier: 2 },
-  { name: "Professional", priceId: "professional_monthly", price: 199, tier: 3 },
-] as const;
+/**
+ * Owner's rule (December 27, 2026): one offer, $99/month with a 14-day free trial, cancel anytime.
+ * The price keeps its original id ("growth_monthly") because that id is what checkout and saved
+ * subscriptions are matched by in both test and live payments.
+ */
+export const PLAN = { name: "ChatBuddy", priceId: "growth_monthly", price: 99, tier: 1 } as const;
+export const TRIAL_DAYS = 14;
+/** The free trial is offered once: a customer who subscribed before starts paying straight away. */
+export function trialDaysFor(subscribedBefore: boolean): number {
+  return subscribedBefore ? 0 : TRIAL_DAYS;
+}
+export const PLANS = [PLAN] as const;
 export type PlanPriceId = (typeof PLANS)[number]["priceId"];
 export const PLAN_PRICE_IDS = PLANS.map((p) => p.priceId) as [PlanPriceId, ...PlanPriceId[]];
 
+// Plans sold before the single offer; anyone still paying for one gets everything too.
+const RETIRED_PRICE_IDS = ["starter_monthly", "professional_monthly"];
+
 export function planForPrice(priceId: string | null | undefined) {
-  return PLANS.find((p) => p.priceId === priceId) ?? null;
+  if (!priceId) return null;
+  return priceId === PLAN.priceId || RETIRED_PRICE_IDS.includes(priceId) ? PLAN : null;
 }
 
 export type SubscriptionState = {
@@ -16,7 +27,7 @@ export type SubscriptionState = {
   current_period_end: string | null;
 };
 
-/** A subscription gives access while paid, trialing, retrying a failed payment, or canceled but still inside the paid period. */
+/** A subscription gives access while paid, in its free trial, retrying a failed payment, or canceled but still inside the paid or trial period. */
 export function hasAccess(sub: SubscriptionState | null | undefined, now = new Date()): boolean {
   if (!sub) return false;
   const end = sub.current_period_end ? new Date(sub.current_period_end) : null;
@@ -26,16 +37,16 @@ export function hasAccess(sub: SubscriptionState | null | undefined, now = new D
   return false;
 }
 
-/** 0 = no plan, 1 = Starter, 2 = Growth, 3 = Professional. */
+/** 0 = no plan, 1 = the ChatBuddy plan. */
 export function activeTier(sub: SubscriptionState | null | undefined, now = new Date()): number {
   return hasAccess(sub, now) ? (planForPrice(sub?.price_id)?.tier ?? 0) : 0;
 }
 
-/** Lowest plan level for each locked feature, taken from the pricing cards. */
+/** Everything is included in the one plan, so every locked feature needs it. */
 export const REQUIRED_TIER = {
-  addBusinessInfo: 1, // Starter: "AI answers from your business information"
-  websiteWidget: 2, // Growth: "Chat widget for your website"
-  editBusinessInfo: 2, // Growth: "Editable business knowledge" (owner decision: Growth and Whop customers can update answers)
+  addBusinessInfo: 1,
+  websiteWidget: 1,
+  editBusinessInfo: 1,
 } as const;
 export type LockedFeature = keyof typeof REQUIRED_TIER;
 
@@ -47,8 +58,8 @@ export function planForTier(tier: number) {
   return PLANS.find((p) => p.tier === tier) ?? null;
 }
 
-/** Owner's rule: an active Whop membership ($99/month "Klyvanta ChatBuddy") unlocks the Growth plan's features. */
-export const WHOP_TIER = 2;
+/** Owner's rule: an active Whop membership ($99/month "Klyvanta ChatBuddy") unlocks the same plan. */
+export const WHOP_TIER = 1;
 
 export type WhopMembershipState = { status: string; current_period_end: string | null };
 
@@ -72,8 +83,7 @@ export function combinedTier(subscriptionTier: number, whopActive: boolean): num
 
 /**
  * Whether a business's chatbot answers customers. Klyvanta's own sample always does; every other
- * business needs an owner whose plan includes the website widget (the admin is exempt), once
- * checkout is available.
+ * business needs an owner on the plan (the admin is exempt), once checkout is available.
  */
 export function chatbotActive(input: {
   isDemo: boolean;

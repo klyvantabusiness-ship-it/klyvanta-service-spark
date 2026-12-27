@@ -19,6 +19,7 @@ import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ChatBusinessIdRouteImport } from './routes/chat.$businessId'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
+import { Route as DemoBusinessIdRouteImport } from './routes/demo.$businessId'
 import { Route as EmbedBusinessIdRouteImport } from './routes/embed.$businessId'
 import { Route as ChatBusinessIdThreadIdRouteImport } from './routes/chat.$businessId_.$threadId'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -75,6 +76,11 @@ const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   path: '/checkout/return',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoBusinessIdRoute = DemoBusinessIdRouteImport.update({
+  id: '/demo/$businessId',
+  path: '/demo/$businessId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EmbedBusinessIdRoute = EmbedBusinessIdRouteImport.update({
   id: '/embed/$businessId',
   path: '/embed/$businessId',
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/demo/$businessId': typeof DemoBusinessIdRoute
   '/embed/$businessId': typeof EmbedBusinessIdRoute
   '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/demo/$businessId': typeof DemoBusinessIdRoute
   '/embed/$businessId': typeof EmbedBusinessIdRoute
   '/chat/$businessId/$threadId': typeof ChatBusinessIdThreadIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -148,6 +156,7 @@ export interface FileRoutesById {
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/demo/$businessId': typeof DemoBusinessIdRoute
   '/embed/$businessId': typeof EmbedBusinessIdRoute
   '/chat/$businessId_/$threadId': typeof ChatBusinessIdThreadIdRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -167,6 +176,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
+    | '/demo/$businessId'
     | '/embed/$businessId'
     | '/chat/$businessId/$threadId'
     | '/api/public/payments/webhook'
@@ -184,6 +194,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
+    | '/demo/$businessId'
     | '/embed/$businessId'
     | '/chat/$businessId/$threadId'
     | '/api/public/payments/webhook'
@@ -201,6 +212,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
+    | '/demo/$businessId'
     | '/embed/$businessId'
     | '/chat/$businessId_/$threadId'
     | '/api/public/payments/webhook'
@@ -219,6 +231,7 @@ export interface RootRouteChildren {
   ApiChatRoute: typeof ApiChatRoute
   ChatBusinessIdRoute: typeof ChatBusinessIdRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
+  DemoBusinessIdRoute: typeof DemoBusinessIdRoute
   EmbedBusinessIdRoute: typeof EmbedBusinessIdRoute
   ChatBusinessIdThreadIdRoute: typeof ChatBusinessIdThreadIdRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutReturnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo/$businessId': {
+      id: '/demo/$businessId'
+      path: '/demo/$businessId'
+      fullPath: '/demo/$businessId'
+      preLoaderRoute: typeof DemoBusinessIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/embed/$businessId': {
       id: '/embed/$businessId'
       path: '/embed/$businessId'
@@ -347,6 +367,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiChatRoute: ApiChatRoute,
   ChatBusinessIdRoute: ChatBusinessIdRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
+  DemoBusinessIdRoute: DemoBusinessIdRoute,
   EmbedBusinessIdRoute: EmbedBusinessIdRoute,
   ChatBusinessIdThreadIdRoute: ChatBusinessIdThreadIdRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

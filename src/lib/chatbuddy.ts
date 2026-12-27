@@ -23,6 +23,24 @@ export const inquirySchema = z.object({
     .optional(),
   trap: z.string().max(200).default(""),
 });
+/** The home page "Get my free demo" form. */
+export const demoRequestSchema = z.object({
+  name: z.string().trim().min(1, "Please enter your name.").max(100),
+  company: z.string().trim().min(1, "Please enter your company name.").max(150),
+  website: z
+    .string()
+    .trim()
+    .min(4, "Please enter your website address.")
+    .max(300)
+    .regex(/^[^\s]+\.[^\s]+$/, "Please enter your website address, like yourcompany.com."),
+  email: z.email("Please enter a valid email.").max(255),
+  trap: z.string().max(200).default(""),
+});
+/** Blank clears the saved address, so alerts go back to the owner's sign-in email. */
+export const notificationEmailSchema = z.union([
+  z.literal(""),
+  z.email("Please enter a valid email.").max(255),
+]);
 export const inquiryStatusSchema = z.enum(["new", "contacted", "completed"]);
 export type InquiryStatus = z.infer<typeof inquiryStatusSchema>;
 export const INQUIRY_STATUSES: { id: InquiryStatus; label: string }[] = [
@@ -38,6 +56,7 @@ export const publicBusinessSchema = z.object({
   information: z.string(),
   is_demo: z.boolean(),
   widget_accent_color: widgetColorSchema.default(DEFAULT_WIDGET_COLOR),
+  is_prospect_demo: z.boolean().default(false),
 });
 export type Business = z.infer<typeof publicBusinessSchema>;
 export const pageMeta = (title: string) => ({

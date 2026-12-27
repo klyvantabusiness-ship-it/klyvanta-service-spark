@@ -71,6 +71,13 @@
       "when": 1798156133822,
       "tag": "0009_business_widget_accent_color",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798404607574,
+      "tag": "0010_lead_alerts_prospect_demos_demo_requests",
+      "breakpoints": true
     }
   ]
 }
