@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, FileText } from "lucide-react";
 import { BusinessHours } from "@/components/business-hours";
@@ -43,6 +44,7 @@ function TermsOfService() {
     <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
         <Link to="/" className="brand" aria-label="AVXRO ChatBuddy home">
+          <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
           <span className="text-sm font-semibold">AVXRO <span className="text-primary">ChatBuddy</span></span>
         </Link>
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft size={16} />Back to home</Link>

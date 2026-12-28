@@ -1,4 +1,4 @@
-import logo from "@/assets/klyvanta-logo-blue.png.asset.json";
+import logo from "@/assets/avxro-faceted-a.png.asset.json";
 
-/** The Klyvanta K mark, used wherever the brand logo appears. */
+/** The supplied AVXRO faceted A mark, used wherever the brand logo appears. */
 export const LOGO_URL = logo.url;

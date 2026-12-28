@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { BusinessHours } from "@/components/business-hours";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -201,7 +202,7 @@ function Index() {
             </button>
             {modal === "signin" ? (
               <>
-                <span className="mb-5 text-2xl font-extrabold tracking-tight text-primary">AVXRO</span>
+                <img src={LOGO_URL} alt="AVXRO logo" width={56} height={56} className="mb-5 size-14 object-contain" />
                 <h2 className="text-xl font-semibold">Make room for better conversations.</h2>
                 <p className="mb-6 mt-3 text-sm leading-6 text-muted-foreground">
                   Sign in to add your business information, save conversations, and manage customer
@@ -273,6 +274,7 @@ function Index() {
     <div className="workspace">
       <aside className="sidebar">
         <Link to="/" className="brand">
+          <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
           <div>
             <div className="brand-name">
               AVXRO<span className="text-primary">.</span>
@@ -330,7 +332,7 @@ function Index() {
           </button>
           <div className="mt-6 flex items-center gap-3 border-t border-border pt-5">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
-              {user ? "YB" : "A"}
+              {user ? "YB" : <img src={LOGO_URL} alt="" width={24} height={24} className="size-6 object-contain" />}
             </div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-xs font-semibold">
@@ -408,7 +410,7 @@ function Index() {
                 <div className="hero-art" aria-hidden="true">
                   <div className="hero-orbit" />
                   <div className="face">
-                    <span className="text-xl font-extrabold tracking-tight text-primary">AVXRO</span>
+                    <img src={LOGO_URL} alt="" width={88} height={88} className="size-22 object-contain" />
                   </div>
                   <span className="badge">
                     <Check size={23} />

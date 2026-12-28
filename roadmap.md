@@ -44,3 +44,5 @@
 - Whop access rules (December 20, 2026): a test customer without a membership saw the widget locked; a saved active membership under their email unlocked it and showed on Pricing; marking it cancelled locked it again; unsigned and forged notifications were refused; Whop's published signature example verifies; 19 tests passed. Test data removed.
 
 - AVXRO domain links (December 28, 2026): public install/prospect/alert links, policy contact links, page canonical/social addresses, robots and sitemap changed to avxro.com. Saved sample knowledge policy links updated. Browser checked all five public pages, install code, robots and sitemap; live avxro.com opened the website but redirected to klyvanta.work. 33 tests passed; website edits not published.
+
+- Faceted A logo: supplied blue transparent mark replaces the old brand imagery on headers, sign-in branding and homepage artwork, with matching favicon. Five public pages checked at desktop and phone widths; images loaded, no horizontal overflow or browser errors; 33 tests passed. Not published.

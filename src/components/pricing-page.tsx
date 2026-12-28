@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { BusinessHours } from "@/components/business-hours";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
@@ -75,6 +76,7 @@ export function Pricing() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
           <Link to="/" className="flex items-center gap-3" aria-label="AVXRO home">
+          <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
               <div className="text-lg font-semibold tracking-tight">
               AVXRO<span className="text-primary">.</span>
               <span className="block text-[10px] tracking-[0.2em] text-muted-foreground">

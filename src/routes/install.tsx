@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -71,6 +72,7 @@ function Install() {
     <div className="mx-auto max-w-3xl p-5 sm:p-8">
       <div className="flex items-center justify-between">
         <Link to="/" className="brand">
+          <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
           <div className="text-sm font-semibold">
             AVXRO <span className="text-primary">ChatBuddy</span>
           </div>

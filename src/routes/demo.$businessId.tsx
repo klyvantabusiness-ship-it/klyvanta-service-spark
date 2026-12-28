@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getWidgetBusiness } from "@/lib/widget.functions";
@@ -46,6 +47,7 @@ function ProspectDemo() {
       <header className="border-b border-border">
         <div className="mx-auto grid max-w-3xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-4">
           <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="AVXRO home">
+          <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
               <span className="truncate text-sm font-semibold">AVXRO ChatBuddy</span>
           </Link>
           <span

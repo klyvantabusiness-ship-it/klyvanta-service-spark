@@ -1,3 +1,4 @@
+import { LOGO_URL } from "@/lib/logo";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -39,6 +40,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
     <div className="mx-auto flex min-h-dvh max-w-[950px] flex-col gap-4 p-4 sm:p-6">
       <div className="flex items-center justify-between">
         <div className="brand">
+          <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
           <div className="text-sm font-semibold">
             AVXRO <span className="text-primary">ChatBuddy</span>
           </div>
@@ -100,7 +102,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
             <div className="panel p-8 text-sm text-muted-foreground">Getting ChatBuddy ready…</div>
           ) : !user ? (
             <section className="panel p-7">
-              <span className="text-2xl font-extrabold tracking-tight text-primary">AVXRO</span>
+              <img src={LOGO_URL} alt="AVXRO logo" width={56} height={56} className="size-14 object-contain" />
               <h2 className="mt-5 text-lg font-semibold">A helpful conversation, saved for you.</h2>
               <p className="mt-3 mb-7 text-sm leading-6 text-muted-foreground">
                 Sign in to start separate chats and pick up right where you left off. Your chat
