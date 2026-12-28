@@ -145,7 +145,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
           <div className="grid gap-8 lg:grid-cols-2">
             <div>
               <h2 id="offer-heading" className="text-2xl sm:text-3xl">
-                One plan. Everything included.
+                Choose the right plan for your business.
               </h2>
               <p className="mt-4 text-base leading-7 text-muted-foreground">{OFFER.priceLine}</p>
               <div className="mt-7 flex flex-wrap items-center gap-4">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLANS, activeTier, canUse, combinedTier, hasAccess, whopGrantsAccess } from "@/lib/plans";
+import { PLANS, trialDaysFor, planForPrice, activeTier, canUse, combinedTier, hasAccess, whopGrantsAccess } from "@/lib/plans";
 import { isPreviewHost } from "@/lib/payments-env.server";
 
 const now = new Date("2026-12-17T12:00:00Z");
@@ -18,6 +18,17 @@ describe("Subscription plans", () => {
       ["Growth", 99],
       ["Professional", 199],
     ]);
+  });
+
+  it("maps each checkout price to the correct monthly plan", () => {
+    expect(["starter_monthly", "growth_monthly", "professional_monthly"].map(id => planForPrice(id)?.price)).toEqual([49, 99, 199]);
+    expect(planForPrice("unknown")).toBeNull();
+  });
+  it("keeps the 14-day first-subscription trial on Growth only", () => {
+    expect(trialDaysFor(false, "growth_monthly")).toBe(14);
+    expect(trialDaysFor(true, "growth_monthly")).toBe(0);
+    expect(trialDaysFor(false, "starter_monthly")).toBe(0);
+    expect(trialDaysFor(false, "professional_monthly")).toBe(0);
   });
 
   it("keeps a cancelled plan until the paid month ends, then removes it", () => {
