@@ -6,6 +6,7 @@ import { z } from "zod";
 import { ArrowLeft, CalendarDays, Inbox, LogOut, Mail, Phone, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SignIn } from "@/components/sign-in";
+import { AdminProspects } from "@/components/admin-prospects";
 import { useSession } from "@/lib/session-context";
 import { getAdminInquiries, setInquiryStatus } from "@/lib/admin.functions";
 import {
@@ -189,6 +190,7 @@ function Admin() {
           </section>
         ) : (
           <>
+            <AdminProspects userId={user.id} />
             <nav aria-label="Filter by status" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {filters.map((f) => {
                 const on = f.id === status;
