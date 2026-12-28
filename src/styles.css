@@ -341,13 +341,6 @@ button:not(:disabled) {
   height: 170px;
   transform: rotate(-9deg);
 }
-.hero-orbit {
-  position: absolute;
-  inset: 0;
-  border: 1px dashed color-mix(in oklch, var(--primary) 45%, transparent);
-  border-radius: 50%;
-  background: oklch(0 0 0);
-}
 .hero-art .face {
   position: absolute;
   inset: 35px;
@@ -440,7 +433,7 @@ button:not(:disabled) {
   height: 38px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: var(--secondary);
+  background: oklch(0 0 0);
   padding: 6px;
   display: flex;
   align-items: center;

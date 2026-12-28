@@ -408,7 +408,6 @@ function Index() {
                   <p className="mt-3 text-xs text-muted-foreground">Plans from $49/month · Try the live demo without subscribing</p>
                 </div>
                 <div className="hero-art" aria-hidden="true">
-                  <div className="hero-orbit" />
                   <div className="face">
                     <img src={LOGO_URL} alt="" width={88} height={88} className="size-22 object-contain" />
                   </div>
