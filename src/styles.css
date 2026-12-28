@@ -214,6 +214,27 @@ a {
 button:not(:disabled) {
   cursor: pointer;
 }
+@layer base {
+  button {
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease,
+      box-shadow 180ms ease, transform 180ms ease;
+  }
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+  button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
+    button:not(:disabled):active {
+      transform: none;
+    }
+  }
+}
 .workspace {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
