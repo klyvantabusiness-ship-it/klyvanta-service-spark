@@ -1,4 +1,4 @@
-/** Alerts are sent through the connected Klyvanta Gmail account; this is also Klyvanta's own inbox. */
+/** Alerts are sent through the connected AVXRO Gmail account; this is also AVXRO's own inbox. */
 export const INQUIRY_ALERT_TO = "klyvanta.business@gmail.com";
 const GMAIL_SEND_URL =
   "https://connector-gateway.lovable.dev/google_mail/gmail/v1/users/me/messages/send";
@@ -30,7 +30,7 @@ const ADDRESS = /^[^\s<>,;:"]+@[^\s<>,;:"]+$/;
 export const isEmailAddress = (v: string) => v.length <= 255 && ADDRESS.test(v);
 
 /**
- * Who gets a business's lead alert. Klyvanta's own chatbot and prospect demos always alert Klyvanta;
+ * Who gets a business's lead alert. AVXRO's own chatbot and prospect demos always alert AVXRO;
  * every other business alerts the address its owner saved in Settings, or the owner's sign-in email.
  * Nothing here comes from the visitor's browser.
  */
@@ -72,7 +72,7 @@ export function inquiryAlertText(alert: InquiryAlert) {
   return `Business: ${alert.business}\nName: ${alert.name}\nEmail: ${alert.email}\nPhone: ${alert.phone}\nPreferred date: ${alert.appointmentDate ?? "Not specified"}\n\n${alert.message}${alert.link ? `\n\nOpen this inquiry: ${alert.link}` : ""}`;
 }
 
-/** The alert as an email message. Without a recipient it goes to Klyvanta's own inbox. */
+/** The alert as an email message. Without a recipient it goes to AVXRO's own inbox. */
 export function buildInquiryAlertMessage(
   alert: InquiryAlert,
   boundary: string,
@@ -96,7 +96,7 @@ async function sendRaw(message: string) {
   const apiKey = process.env["LOVABLE_API_KEY"];
   const connectionKey = process.env["GOOGLE_MAIL_API_KEY"];
   if (!apiKey || !connectionKey) {
-    console.error("Alert not sent: the Klyvanta inbox is not connected.");
+    console.error("Alert not sent: the AVXRO inbox is not connected.");
     return { ok: false };
   }
   const raw = b64(message).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -120,7 +120,7 @@ export async function sendInquiryAlert(alert: InquiryAlert, to: string = INQUIRY
   return sendRaw(buildInquiryAlertMessage(alert, crypto.randomUUID(), to));
 }
 
-/** A plain notice to Klyvanta's own inbox (for example a free demo request). */
+/** A plain notice to AVXRO's own inbox (for example a free demo request). */
 export async function sendKlyvantaNotice(subject: string, text: string, replyTo?: string) {
   return sendRaw(
     buildMessage(

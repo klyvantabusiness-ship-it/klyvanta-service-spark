@@ -13,11 +13,11 @@ export const Route = createFileRoute("/checkout/return")({
   },
   head: () => ({
     meta: [
-      { title: "Subscription | Klyvanta ChatBuddy" },
-      { name: "description", content: "Your Klyvanta ChatBuddy subscription status." },
+      { title: "Subscription | AVXRO ChatBuddy" },
+      { name: "description", content: "Your AVXRO ChatBuddy subscription status." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Subscription | Klyvanta ChatBuddy" },
-      { property: "og:description", content: "Your Klyvanta ChatBuddy subscription status." },
+      { property: "og:title", content: "Subscription | AVXRO ChatBuddy" },
+      { property: "og:description", content: "Your AVXRO ChatBuddy subscription status." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

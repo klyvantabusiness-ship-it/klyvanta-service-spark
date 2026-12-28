@@ -5,13 +5,13 @@ export const Route = createFileRoute("/pricing")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Pricing | Klyvanta ChatBuddy" },
+      { title: "Pricing | AVXRO ChatBuddy" },
       {
         name: "description",
         content:
-          "Klyvanta ChatBuddy's monthly Starter, Growth, and Professional plans for small-business customer service.",
+          "AVXRO ChatBuddy's monthly Starter, Growth, and Professional plans for small-business customer service.",
       },
-      { property: "og:title", content: "Simple monthly pricing | Klyvanta ChatBuddy" },
+      { property: "og:title", content: "Simple monthly pricing | AVXRO ChatBuddy" },
       {
         property: "og:description",
         content:

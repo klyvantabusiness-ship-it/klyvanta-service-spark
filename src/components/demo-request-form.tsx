@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { requestDemo } from "@/lib/demo-requests.functions";
 import { demoRequestSchema } from "@/lib/chatbuddy";
 
-/** The "Get my free demo" form: name, company, website and email, sent to Klyvanta. */
+/** The "Get my free demo" form: name, company, website and email, sent to AVXRO. */
 export function DemoRequestForm({ onDone }: { onDone: () => void }) {
   const [error, setError] = useState("");
   const [sentTo, setSentTo] = useState("");
@@ -45,7 +45,7 @@ export function DemoRequestForm({ onDone }: { onDone: () => void }) {
         <CheckCircle2 className="mx-auto mb-4 text-success" size={36} aria-hidden="true" />
         <h3 className="font-semibold">Your demo request was sent</h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Klyvanta has your details and will reply to {sentTo}.
+          AVXRO has your details and will reply to {sentTo}.
         </p>
         <Button className="mt-5" onClick={onDone}>
           Done

@@ -87,11 +87,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Klyvanta ChatBuddy" },
+      { title: "AVXRO ChatBuddy" },
       { name: "description", content: "Friendly AI customer service, built around your business." },
-      { name: "author", content: "Klyvanta" },
+      { name: "author", content: "AVXRO" },
       { name: "google-site-verification", content: "zPq-L1R-76tsRSDGgVulfUbsqvJurPAbo027LWc7KJA" },
-      { property: "og:title", content: "Klyvanta ChatBuddy" },
+      { property: "og:title", content: "AVXRO ChatBuddy" },
       {
         property: "og:description",
         content: "Friendly AI customer service, built around your business.",
@@ -108,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&family=Manrope:wght@500;600;700;800&display=swap",
       },
-      { rel: "icon", href: "/favicon-blue.png", type: "image/png" },
+      { rel: "icon", href: "/favicon-avxro.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,

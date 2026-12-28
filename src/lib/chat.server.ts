@@ -21,7 +21,7 @@ export async function handleChat(request: Request) {
   const data = parsed.data;
   const business = await readBusiness(data.businessId);
   if (!business) return Response.json({ error: "Business not found." }, { status: 404 });
-  // Only Klyvanta's own sample and businesses with an active qualifying plan get answers.
+  // Only AVXRO's own sample and businesses with an active qualifying plan get answers.
   if (!business.is_demo) {
     const { businessChatAllowed } = await import("./widget.server");
     if (!(await businessChatAllowed(business.id)))

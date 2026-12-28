@@ -1,4 +1,3 @@
-import { LOGO_URL } from "@/lib/logo";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -40,9 +39,8 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
     <div className="mx-auto flex min-h-dvh max-w-[950px] flex-col gap-4 p-4 sm:p-6">
       <div className="flex items-center justify-between">
         <div className="brand">
-          <img src={LOGO_URL} alt="" className="h-8 w-8" />
           <div className="text-sm font-semibold">
-            Klyvanta <span className="text-primary">ChatBuddy</span>
+            AVXRO <span className="text-primary">ChatBuddy</span>
           </div>
         </div>
         <Link to="/" className="text-[11px] text-muted-foreground">
@@ -102,7 +100,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
             <div className="panel p-8 text-sm text-muted-foreground">Getting ChatBuddy ready…</div>
           ) : !user ? (
             <section className="panel p-7">
-              <img src={LOGO_URL} alt="" className="h-12 w-12" />
+              <span className="text-2xl font-extrabold tracking-tight text-primary">AVXRO</span>
               <h2 className="mt-5 text-lg font-semibold">A helpful conversation, saved for you.</h2>
               <p className="mt-3 mb-7 text-sm leading-6 text-muted-foreground">
                 Sign in to start separate chats and pick up right where you left off. Your chat
@@ -112,7 +110,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
               {business.is_demo && !threadId && (
                 <div className="mt-7">
                   <p className="mb-3 text-xs text-muted-foreground">
-                    Or try the Live ChatBuddy Demo. It answers about Klyvanta as an example, and the conversation isn’t saved:
+                    Or try the Live ChatBuddy Demo. It answers about AVXRO as an example, and the conversation isn’t saved:
                   </p>
                   <ChatWindow business={business} />
                 </div>

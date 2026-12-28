@@ -49,7 +49,7 @@ export const OFFER = {
     "Website widget, editable knowledge and saved conversations with Growth",
     "Lead email alerts and appointment requests with Growth",
     "Inquiry dashboard and statuses with Professional",
-    "Setup arranged with Klyvanta",
+    "Setup arranged with AVXRO",
   ],
   trialDays: TRIAL_DAYS,
 };

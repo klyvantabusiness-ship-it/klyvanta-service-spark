@@ -76,7 +76,7 @@ export function combinedTier(subscriptionTier: number, whopActive: boolean): num
 }
 
 /**
- * Whether a business's chatbot answers customers. Klyvanta's own sample always does; every other
+ * Whether a business's chatbot answers customers. AVXRO's own sample always does; every other
  * business needs an owner whose plan includes the website widget (the admin is exempt), once
  * checkout is available.
  */

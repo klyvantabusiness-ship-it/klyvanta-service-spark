@@ -11,7 +11,7 @@ import { SITE_ORIGIN } from "./site";
 
 type AlertStatus = "sent" | "failed" | "skipped";
 
-/** Lovable's notification to the project owner: the backup for Klyvanta's own alerts only. */
+/** Lovable's notification to the project owner: the backup for AVXRO's own alerts only. */
 async function backupOwnerNotice(subject: string, text: string, replyTo: string, key: string) {
   const { notifyOwner } = await import("@lovable.dev/email-js");
   const result = await notifyOwner(
@@ -93,7 +93,7 @@ async function sendFor(
   return backup ? "sent" : "failed";
 }
 
-/** Emails a "Get my free demo" request to Klyvanta and records the outcome on the saved request. */
+/** Emails a "Get my free demo" request to AVXRO and records the outcome on the saved request. */
 export async function alertKlyvantaOfDemoRequest(
   id: string,
   data: z.infer<typeof demoRequestSchema>,

@@ -61,12 +61,12 @@ export const publicBusinessSchema = z.object({
 export type Business = z.infer<typeof publicBusinessSchema>;
 export const pageMeta = (title: string) => ({
   meta: [
-    { title: `${title} · Klyvanta ChatBuddy` },
+    { title: `${title} · AVXRO ChatBuddy` },
     {
       name: "description",
       content: "A friendly AI customer-service assistant that knows your business.",
     },
-    { property: "og:title", content: `${title} · Klyvanta ChatBuddy` },
+    { property: "og:title", content: `${title} · AVXRO ChatBuddy` },
     { property: "og:description", content: "Better conversations. Happier customers." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

@@ -1,4 +1,3 @@
-import { LOGO_URL } from "@/lib/logo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -92,9 +91,8 @@ function Admin() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
-            <img src={LOGO_URL} alt="" className="h-9 w-9 shrink-0" />
-            <div className="min-w-0">
-              <h1 className="truncate text-base font-semibold">Klyvanta admin</h1>
+              <div className="min-w-0">
+              <h1 className="truncate text-base font-semibold">AVXRO admin</h1>
               <p className="truncate text-xs text-muted-foreground">Customer inquiries</p>
             </div>
           </div>
@@ -150,7 +148,7 @@ function Admin() {
             </div>
             <div className="flex flex-col justify-center bg-card p-7 sm:p-10">
               <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-                Klyvanta administration
+                AVXRO administration
               </p>
               <h2 id="admin-sign-in-title" className="mt-3 text-2xl font-semibold tracking-tight">
                 Admin sign-in

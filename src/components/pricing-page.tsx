@@ -1,4 +1,3 @@
-import { LOGO_URL } from "@/lib/logo";
 import { BusinessHours } from "@/components/business-hours";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useState } from "react";
@@ -75,10 +74,9 @@ export function Pricing() {
       <PaymentTestModeBanner />
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5 sm:px-8">
-          <Link to="/" className="flex items-center gap-3" aria-label="Klyvanta home">
-            <img src={LOGO_URL} alt="" className="size-10 shrink-0" />
-            <div className="text-lg font-semibold tracking-tight">
-              Klyvanta<span className="text-primary">.</span>
+          <Link to="/" className="flex items-center gap-3" aria-label="AVXRO home">
+              <div className="text-lg font-semibold tracking-tight">
+              AVXRO<span className="text-primary">.</span>
               <span className="block text-[10px] tracking-[0.2em] text-muted-foreground">
                 CHATBUDDY
               </span>
@@ -244,7 +242,7 @@ export function Pricing() {
         </section>
         <footer role="contentinfo" className="mt-10 flex flex-wrap items-start justify-between gap-4 text-xs text-muted-foreground">
           <div className="space-y-4">
-            <span>Klyvanta ChatBuddy · Helpful conversations. Happy customers.</span>
+            <span>AVXRO ChatBuddy · Helpful conversations. Happy customers.</span>
             <BusinessHours />
           </div>
           <div className="flex flex-wrap gap-4">

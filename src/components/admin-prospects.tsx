@@ -82,7 +82,7 @@ export function AdminProspects({ userId }: { userId: string }) {
           Prospect demos
         </h2>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
-          Each demo gets a private link labeled “Demo built by Klyvanta”. It is hidden from search
+          Each demo gets a private link labeled “Demo built by AVXRO”. It is hidden from search
           engines, and test inquiries from it are emailed only to you.
         </p>
         <form onSubmit={submit} className="mt-4">

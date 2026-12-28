@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, FileText } from "lucide-react";
-import { LOGO_URL } from "@/lib/logo";
 import { BusinessHours } from "@/components/business-hours";
 
-const title = "Privacy Policy | Klyvanta ChatBuddy";
-const description = "How Klyvanta handles ChatBuddy messages, contact details, inquiries, appointment requests, accounts, and payments.";
+const title = "Privacy Policy | AVXRO ChatBuddy";
+const description = "How AVXRO handles ChatBuddy messages, contact details, inquiries, appointment requests, accounts, and payments.";
 
 export const Route = createFileRoute("/privacy-policy")({
   staticData: { sitemap: true },
@@ -24,7 +23,7 @@ export const Route = createFileRoute("/privacy-policy")({
 const sections = [
   {
     id: "scope", title: "1. Introduction",
-    content: <><p>Klyvanta respects your privacy. This policy explains how we collect, use, store, and share information when you visit our website or use Klyvanta ChatBuddy, including ChatBuddy widgets installed on business websites.</p><p>When you use a chatbot on another business’s website, that business receives the messages and requests associated with its chatbot. Its own privacy notice also applies to how it uses that information. Klyvanta provides the chatbot platform; the business handles its customer relationship.</p></>,
+    content: <><p>AVXRO respects your privacy. This policy explains how we collect, use, store, and share information when you visit our website or use AVXRO ChatBuddy, including ChatBuddy widgets installed on business websites.</p><p>When you use a chatbot on another business’s website, that business receives the messages and requests associated with its chatbot. Its own privacy notice also applies to how it uses that information. AVXRO provides the chatbot platform; the business handles its customer relationship.</p></>,
   },
   {
     id: "collection", title: "2. Information collected",
@@ -32,11 +31,11 @@ const sections = [
   },
   {
     id: "use", title: "3. How information is used",
-    content: <p>We use information to operate Klyvanta ChatBuddy, answer customer questions using the relevant business’s information, help businesses collect potential leads, process appointment requests, maintain saved conversations, provide customer support, improve our services, maintain platform security, operate business accounts, and verify subscriptions. The recipient business determines how to respond to your request.</p>,
+    content: <p>We use information to operate AVXRO ChatBuddy, answer customer questions using the relevant business’s information, help businesses collect potential leads, process appointment requests, maintain saved conversations, provide customer support, improve our services, maintain platform security, operate business accounts, and verify subscriptions. The recipient business determines how to respond to your request.</p>,
   },
   {
     id: "storage", title: "4. Storage and protection",
-    content: <><p>Business accounts, saved conversations, website-widget messages, inquiries, appointment requests, and subscription records are stored through Lovable Cloud, which uses Supabase technology. Klyvanta’s own inquiries may also be copied to a separate connected Supabase service. That extra copy does not apply to other businesses’ inquiries.</p><p>Account-based access controls and database row-level access rules are used to restrict access to records. Businesses are intended to access their own records, and Klyvanta administrators can access inquiries for platform administration. These controls are not a guarantee that information can never be accessed without authorization.</p><p>This policy makes no certification or absolute security guarantee.</p></>,
+    content: <><p>Business accounts, saved conversations, website-widget messages, inquiries, appointment requests, and subscription records are stored through Lovable Cloud, which uses Supabase technology. AVXRO’s own inquiries may also be copied to a separate connected Supabase service. That extra copy does not apply to other businesses’ inquiries.</p><p>Account-based access controls and database row-level access rules are used to restrict access to records. Businesses are intended to access their own records, and AVXRO administrators can access inquiries for platform administration. These controls are not a guarantee that information can never be accessed without authorization.</p><p>This policy makes no certification or absolute security guarantee.</p></>,
   },
   {
     id: "ai", title: "5. Third-party AI processing",
@@ -44,11 +43,11 @@ const sections = [
   },
   {
     id: "payments", title: "6. Stripe and Whop payments",
-    content: <><p><strong>Stripe:</strong> Klyvanta’s website subscription checkout uses Stripe through Lovable Payments. Payment details entered into the Stripe checkout are handled by Stripe. Klyvanta receives subscription and customer identifiers, plan and status information, and billing-period details to manage access; its application subscription records do not store full payment-card numbers.</p><p><strong>Whop:</strong> customers may separately purchase Klyvanta ChatBuddy through Whop’s checkout and membership service. Whop handles payment information for that checkout. Klyvanta checks membership information, including the purchase email and membership status, to link qualifying access to a website account. Whop and the website’s Stripe checkout are separate sales channels; a Whop purchase is not processed by Klyvanta’s website Stripe integration.</p><p>Each service’s own policies govern its processing, payment credentials, and records. See <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>, <a href="https://whop.com/privacy/">Whop’s privacy policy</a>, and <a href="https://whop.com/buyer-terms/">Whop’s buyer terms</a>.</p></>,
+    content: <><p><strong>Stripe:</strong> AVXRO’s website subscription checkout uses Stripe through Lovable Payments. Payment details entered into the Stripe checkout are handled by Stripe. AVXRO receives subscription and customer identifiers, plan and status information, and billing-period details to manage access; its application subscription records do not store full payment-card numbers.</p><p><strong>Whop:</strong> customers may separately purchase AVXRO ChatBuddy through Whop’s checkout and membership service. Whop handles payment information for that checkout. AVXRO checks membership information, including the purchase email and membership status, to link qualifying access to a website account. Whop and the website’s Stripe checkout are separate sales channels; a Whop purchase is not processed by AVXRO’s website Stripe integration.</p><p>Each service’s own policies govern its processing, payment credentials, and records. See <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>, <a href="https://whop.com/privacy/">Whop’s privacy policy</a>, and <a href="https://whop.com/buyer-terms/">Whop’s buyer terms</a>.</p></>,
   },
   {
     id: "sharing", title: "7. Information sharing and other services",
-    content: <><p>We do not sell personal information. Information may be shared with service providers, when legally required, or when necessary to operate and protect our services.</p><p>Messages and requests are made available to the relevant business. Klyvanta uses hosting, account, storage, AI, payment, and notification services to operate ChatBuddy. Klyvanta’s own inquiry notifications may include submitted contact details, messages, and requested appointment dates, delivered through its connected Gmail account or Lovable’s owner-notification service. Other businesses currently receive inquiries in their workspace rather than through that Gmail notification path.</p><p>Google and Lovable are offered as sign-in services. Sign-in providers process the information needed to authenticate you and provide account information to the site. The site also loads fonts from Google Fonts, which involves your browser contacting Google. See <a href="https://policies.google.com/privacy?hl=en-US">Google’s privacy policy</a> and <a href="https://lovable.dev/privacy">Lovable’s privacy policy</a>.</p><p>Information may need to be disclosed when required by applicable law.</p></>,
+    content: <><p>We do not sell personal information. Information may be shared with service providers, when legally required, or when necessary to operate and protect our services.</p><p>Messages and requests are made available to the relevant business. AVXRO uses hosting, account, storage, AI, payment, and notification services to operate ChatBuddy. AVXRO’s own inquiry notifications may include submitted contact details, messages, and requested appointment dates, delivered through its connected Gmail account or Lovable’s owner-notification service. Other businesses currently receive inquiries in their workspace rather than through that Gmail notification path.</p><p>Google and Lovable are offered as sign-in services. Sign-in providers process the information needed to authenticate you and provide account information to the site. The site also loads fonts from Google Fonts, which involves your browser contacting Google. See <a href="https://policies.google.com/privacy?hl=en-US">Google’s privacy policy</a> and <a href="https://lovable.dev/privacy">Lovable’s privacy policy</a>.</p><p>Information may need to be disclosed when required by applicable law.</p></>,
   },
   {
     id: "analytics", title: "8. Visitor analytics and browser storage",
@@ -56,7 +55,7 @@ const sections = [
   },
   {
     id: "retention", title: "9. Retention and deletion requests",
-    content: <><p>We retain information for as long as reasonably necessary for business operations, service delivery, and legal obligations.</p><p>Saved conversations, widget messages, inquiries, account information, subscription records, and notification copies may remain in their respective services after you close the page or stop using ChatBuddy. The public live demo does not save a customer conversation to the platform’s conversation tables, but messages still go through AI processing, and submitted inquiries are saved.</p><p>Klyvanta has not set fixed retention periods for these records. The analytics periods above apply only to Lovable’s visitor analytics, not to customer records.</p><p>To request access or deletion, use the contact details below and identify the business chatbot involved and the information you want reviewed. Do not send sensitive identification documents in chat. Requests may require identity verification and may be subject to applicable legal recordkeeping requirements. Deletion from Klyvanta does not automatically delete records separately held by a recipient business, Stripe, Whop, or other services; contact those organizations as appropriate.</p></>,
+    content: <><p>We retain information for as long as reasonably necessary for business operations, service delivery, and legal obligations.</p><p>Saved conversations, widget messages, inquiries, account information, subscription records, and notification copies may remain in their respective services after you close the page or stop using ChatBuddy. The public live demo does not save a customer conversation to the platform’s conversation tables, but messages still go through AI processing, and submitted inquiries are saved.</p><p>AVXRO has not set fixed retention periods for these records. The analytics periods above apply only to Lovable’s visitor analytics, not to customer records.</p><p>To request access or deletion, use the contact details below and identify the business chatbot involved and the information you want reviewed. Do not send sensitive identification documents in chat. Requests may require identity verification and may be subject to applicable legal recordkeeping requirements. Deletion from AVXRO does not automatically delete records separately held by a recipient business, Stripe, Whop, or other services; contact those organizations as appropriate.</p></>,
   },
   {
     id: "rights", title: "10. Your privacy rights",
@@ -64,11 +63,11 @@ const sections = [
   },
   {
     id: "children", title: "11. Children’s privacy and policy updates",
-    content: <><p>Our services are not intended to knowingly collect personal information from children under 13. ChatBuddy is a business customer-service platform. Parents or guardians who believe a child has submitted personal information should contact Klyvanta and identify the relevant chatbot so the information can be reviewed.</p><p>Klyvanta may update this policy as its services or practices change. Revisions will be posted on this page with an updated date. Additional notice will be provided where required by applicable law.</p></>,
+    content: <><p>Our services are not intended to knowingly collect personal information from children under 13. ChatBuddy is a business customer-service platform. Parents or guardians who believe a child has submitted personal information should contact AVXRO and identify the relevant chatbot so the information can be reviewed.</p><p>AVXRO may update this policy as its services or practices change. Revisions will be posted on this page with an updated date. Additional notice will be provided where required by applicable law.</p></>,
   },
   {
-    id: "contact", title: "12. Contact Klyvanta",
-    content: <><p>Business: Klyvanta</p><p>Website: <a href="https://klyvanta.work">klyvanta.work</a></p><p>For general questions, use “Leave an inquiry” in Klyvanta’s ChatBuddy on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:klyvanta.business@gmail.com">klyvanta.business@gmail.com</a></p></>,
+    id: "contact", title: "12. Contact AVXRO",
+    content: <><p>Business: AVXRO</p><p>Website: <a href="https://klyvanta.work">klyvanta.work</a></p><p>For general questions, use “Leave an inquiry” in AVXRO’s ChatBuddy on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:klyvanta.business@gmail.com">klyvanta.business@gmail.com</a></p></>,
   },
 ];
 
@@ -76,14 +75,13 @@ function PrivacyPolicy() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
-        <Link to="/" className="brand" aria-label="Klyvanta ChatBuddy home">
-          <img src={LOGO_URL} alt="" className="h-9 w-9" />
-          <span className="text-sm font-semibold">Klyvanta <span className="text-primary">ChatBuddy</span></span>
+        <Link to="/" className="brand" aria-label="AVXRO ChatBuddy home">
+          <span className="text-sm font-semibold">AVXRO <span className="text-primary">ChatBuddy</span></span>
         </Link>
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft size={16} />Back to home</Link>
       </header>
       <main className="py-9 sm:py-12">
-        <div className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-primary"><FileText size={16} />Klyvanta policies</div>
+        <div className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-primary"><FileText size={16} />AVXRO policies</div>
         <h1 className="text-4xl leading-tight sm:text-5xl">Privacy Policy</h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">A clear guide to the information shared with ChatBuddy and the services that help us operate it.</p>
         <p className="mt-4 text-sm text-muted-foreground">Effective date: December 24, 2026 · Last updated: December 25, 2026</p>
@@ -94,7 +92,7 @@ function PrivacyPolicy() {
         <div className="mt-8 space-y-5">{sections.map((section) => <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="panel scroll-mt-6 p-5 sm:p-8"><h2 id={`${section.id}-heading`} className="text-xl sm:text-2xl">{section.title}</h2><div className="mt-4 space-y-4 break-words text-sm leading-7 text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_li]:mb-2 [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5">{section.content}</div></section>)}</div>
       </main>
       <footer role="contentinfo" className="flex flex-col gap-5 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-        <div className="space-y-4"><span>Klyvanta ChatBuddy · Helpful conversations. Happy customers.</span><BusinessHours /></div>
+        <div className="space-y-4"><span>AVXRO ChatBuddy · Helpful conversations. Happy customers.</span><BusinessHours /></div>
         <div className="flex flex-wrap gap-4"><Link to="/" className="hover:text-primary">Home</Link><Link to="/privacy-policy" className="hover:text-primary">Privacy Policy</Link><Link to="/terms-of-service" className="hover:text-primary">Terms of Service</Link></div>
       </footer>
     </div>

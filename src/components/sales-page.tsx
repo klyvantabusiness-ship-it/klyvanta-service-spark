@@ -12,7 +12,6 @@ import {
 import { BusinessHours } from "@/components/business-hours";
 import { DemoRequestForm } from "@/components/demo-request-form";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { LOGO_URL } from "@/lib/logo";
 import { OFFER } from "@/lib/plan-copy";
 
 const STEPS = [
@@ -59,10 +58,9 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-4 sm:px-8">
-          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Klyvanta home">
-            <img src={LOGO_URL} alt="" className="size-9 shrink-0" />
-            <span className="truncate text-base font-semibold tracking-tight">
-              Klyvanta<span className="text-primary">.</span>{" "}
+          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="AVXRO home">
+              <span className="truncate text-base font-semibold tracking-tight">
+              AVXRO<span className="text-primary">.</span>{" "}
               <span className="text-muted-foreground">ChatBuddy</span>
             </span>
           </Link>
@@ -180,7 +178,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
         </section>
         <section aria-labelledby="contact-heading" className="border-t border-border py-12 sm:py-16">
           <h2 id="contact-heading" className="text-2xl sm:text-3xl">
-            Contact Klyvanta
+            Contact AVXRO
           </h2>
           <p className="mt-4 text-sm text-muted-foreground">
             Email{" "}
@@ -195,7 +193,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
       </main>
       <footer role="contentinfo" className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-sm text-muted-foreground sm:flex-row sm:justify-between sm:px-8">
-          <span>Klyvanta ChatBuddy</span>
+          <span>AVXRO ChatBuddy</span>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
               <Link to="/pricing" className="hover:text-primary hover:underline">Pricing</Link>

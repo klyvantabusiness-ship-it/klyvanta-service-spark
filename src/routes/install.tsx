@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LOGO_URL } from "@/lib/logo";
 import { embedSnippet } from "@/lib/site";
 
-const title = "Install ChatBuddy on your website | Klyvanta ChatBuddy";
+const title = "Install ChatBuddy on your website | AVXRO ChatBuddy";
 const description =
-  "Step-by-step instructions for adding your Klyvanta ChatBuddy chatbot to a WordPress, Wix, Squarespace, or Shopify website.";
+  "Step-by-step instructions for adding your AVXRO ChatBuddy chatbot to a WordPress, Wix, Squarespace, or Shopify website.";
 export const Route = createFileRoute("/install")({
   staticData: { sitemap: true },
   head: () => ({
@@ -70,9 +69,8 @@ function Install() {
     <div className="mx-auto max-w-3xl p-5 sm:p-8">
       <div className="flex items-center justify-between">
         <Link to="/" className="brand">
-          <img src={LOGO_URL} alt="" className="h-9 w-9" />
           <div className="text-sm font-semibold">
-            Klyvanta <span className="text-primary">ChatBuddy</span>
+            AVXRO <span className="text-primary">ChatBuddy</span>
           </div>
         </Link>
         <Link to="/" search={{ section: "embed" }} className="text-xs text-muted-foreground">
@@ -91,7 +89,7 @@ function Install() {
         <h2 className="text-lg font-bold">Before you start</h2>
         <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6">
           <li>
-            Sign in to your Klyvanta workspace and add your services, prices, hours and common
+            Sign in to your AVXRO workspace and add your services, prices, hours and common
             questions under <strong>Business knowledge</strong>.
           </li>
           <li>

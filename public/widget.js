@@ -1,4 +1,4 @@
-/* Klyvanta ChatBuddy website widget. Install: <script src=".../widget.js" data-chatbuddy-id="YOUR-ID" async></script> */
+/* AVXRO ChatBuddy website widget. Install: <script src=".../widget.js" data-chatbuddy-id="YOUR-ID" async></script> */
 (function () {
   var script = document.currentScript;
   if (!script || window.__klyvantaChatBuddy) return;

@@ -18,10 +18,10 @@ export const Route = createFileRoute("/widget-test")({
   staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(demoOptions),
   head: () => ({ meta: [
-    { title: "Temporary widget test | Klyvanta ChatBuddy" },
+    { title: "Temporary widget test | AVXRO ChatBuddy" },
     { name: "description", content: "Test the actual ChatBuddy website widget and inquiry submissions." },
     { name: "robots", content: "noindex, nofollow" },
-    { property: "og:title", content: "Temporary widget test | Klyvanta ChatBuddy" },
+    { property: "og:title", content: "Temporary widget test | AVXRO ChatBuddy" },
     { property: "og:description", content: "Test the actual ChatBuddy website widget and inquiry submissions." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
@@ -64,8 +64,8 @@ function WidgetTest() {
       <h2 className="text-lg font-semibold">Choose what to test</h2>
       {!!own.data?.length && <div role="group" aria-label="Your businesses" className="mt-4 flex flex-wrap gap-2">{own.data.map((b) => <Button key={b.id} variant={business?.id === b.id ? "default" : "outline"} onClick={() => { setChosen(b.id); setTest(null); }}>{b.name}</Button>)}</div>}
       <p className="mt-3 text-sm">Testing: <strong>{business?.name ?? "No business available"}</strong></p>
-      {business?.is_demo && <p className="mt-2 text-sm text-muted-foreground">This is Klyvanta’s existing demo, not a newly created business. Sign in and save your own Business knowledge to test your business’s answers.</p>}
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">Ask about services, prices and hours. Then choose “Leave an inquiry” and use a name such as “Widget Test Visitor.” Requests are really saved and may send the usual email alert. Klyvanta demo inquiries go to Klyvanta; your own business’s inquiries go to its workspace.</p>
+      {business?.is_demo && <p className="mt-2 text-sm text-muted-foreground">This is AVXRO’s existing demo, not a newly created business. Sign in and save your own Business knowledge to test your business’s answers.</p>}
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">Ask about services, prices and hours. Then choose “Leave an inquiry” and use a name such as “Widget Test Visitor.” Requests are really saved and may send the usual email alert. AVXRO demo inquiries go to AVXRO; your own business’s inquiries go to its workspace.</p>
       {own.isError && user && <p role="alert" className="mt-3 text-sm text-destructive">Your businesses could not be loaded. Refresh before testing your own business.</p>}
       {!loading && !status.isError && !status.data?.active && <p role="alert" className="mt-3 text-sm text-destructive">This business’s widget is not active. It needs Growth, Professional, an active Whop membership, or an admin owner. A preview test subscription does not activate a live website widget.</p>}
       {status.isError && <p role="alert" className="mt-3 text-sm text-destructive">Widget availability could not be checked. Please refresh.</p>}

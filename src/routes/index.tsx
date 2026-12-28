@@ -1,4 +1,3 @@
-import { LOGO_URL } from "@/lib/logo";
 import { BusinessHours } from "@/components/business-hours";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
@@ -66,15 +65,15 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(demoOptions),
   head: () => ({
     meta: [
-      { title: "Klyvanta ChatBuddy — AI Customer Service for Small Businesses" },
+      { title: "AVXRO ChatBuddy — AI Customer Service for Small Businesses" },
       {
         name: "description",
         content:
-          "Klyvanta ChatBuddy answers customer questions 24/7 from your business information and captures inquiries. Plans from $49/month. Try the live demo.",
+          "AVXRO ChatBuddy answers customer questions 24/7 from your business information and captures inquiries. Plans from $49/month. Try the live demo.",
       },
       {
         property: "og:title",
-        content: "Klyvanta ChatBuddy — AI Customer Service for Small Businesses",
+        content: "AVXRO ChatBuddy — AI Customer Service for Small Businesses",
       },
       {
         property: "og:description",
@@ -157,7 +156,7 @@ function Index() {
       void navigate({ to: "/", search: { section: "embed" } });
       return;
     }
-    // The install code belongs to the caller's own business; the sample is only Klyvanta's.
+    // The install code belongs to the caller's own business; the sample is only AVXRO's.
     if (business!.is_demo && !isAdmin) {
       void navigate({ to: "/", search: { section: "knowledge" } });
       return;
@@ -200,7 +199,7 @@ function Index() {
             </button>
             {modal === "signin" ? (
               <>
-                <img src={LOGO_URL} alt="" className="mb-5 h-12 w-12" />
+                <span className="mb-5 text-2xl font-extrabold tracking-tight text-primary">AVXRO</span>
                 <h2 className="text-xl font-semibold">Make room for better conversations.</h2>
                 <p className="mb-6 mt-3 text-sm leading-6 text-muted-foreground">
                   Sign in to add your business information, save conversations, and manage customer
@@ -272,10 +271,9 @@ function Index() {
     <div className="workspace">
       <aside className="sidebar">
         <Link to="/" className="brand">
-          <img src={LOGO_URL} alt="" className="h-10 w-10" />
           <div>
             <div className="brand-name">
-              Klyvanta<span className="text-primary">.</span>
+              AVXRO<span className="text-primary">.</span>
             </div>
             <div className="brand-sub">CHATBUDDY</div>
           </div>
@@ -330,11 +328,11 @@ function Index() {
           </button>
           <div className="mt-6 flex items-center gap-3 border-t border-border pt-5">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">
-              {user ? "YB" : "K"}
+              {user ? "YB" : "A"}
             </div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-xs font-semibold">
-                {user ? "Your business" : "Klyvanta demo"}
+                {user ? "Your business" : "AVXRO demo"}
               </div>
               <div className="mt-1 text-[10px] text-muted-foreground">
                 {user ? "Business owner" : "Explore ChatBuddy"}
@@ -408,7 +406,7 @@ function Index() {
                 <div className="hero-art" aria-hidden="true">
                   <div className="hero-orbit" />
                   <div className="face">
-                    <img src={LOGO_URL} alt="" className="h-[68px] w-[68px]" />
+                    <span className="text-xl font-extrabold tracking-tight text-primary">AVXRO</span>
                   </div>
                   <span className="badge">
                     <Check size={23} />
@@ -459,7 +457,7 @@ function Index() {
                       Your ChatBuddy, at a glance
                     </h2>
                     <span className="rounded-full bg-secondary px-2 py-1 text-[9px] font-medium text-primary">
-                      {business.is_demo ? "KLYVANTA EXAMPLE" : "YOUR BUSINESS"}
+                      {business.is_demo ? "AVXRO EXAMPLE" : "YOUR BUSINESS"}
                     </span>
                   </div>
                   <section className="panel flex-1 p-5">
@@ -471,7 +469,7 @@ function Index() {
                         <h3 className="text-sm font-semibold">{business.name}</h3>
                         <p className="mt-1 text-[11px] text-muted-foreground">
                           {business.is_demo
-                            ? "Klyvanta services & subscription support"
+                            ? "AVXRO services & subscription support"
                             : "Connected business knowledge"}
                         </p>
                       </div>
@@ -523,7 +521,7 @@ function Index() {
                   </div>
                   {business.is_demo && (
                     <p className="mb-4 text-xs leading-5 text-muted-foreground" data-testid="demo-note">
-                      This is an example of how ChatBuddy works. Here it answers as Klyvanta. When
+                      This is an example of how ChatBuddy works. Here it answers as AVXRO. When
                       you subscribe, you set up your own ChatBuddy that answers from your
                       business’s information. Demo conversations are not saved.
                     </p>
@@ -651,7 +649,7 @@ function Index() {
               </p>
               {business.is_demo && (
                 <p className="mt-4 text-xs text-warm">
-                  You’re viewing Klyvanta’s demo. Add your own business information to get your business’s install code.
+                  You’re viewing AVXRO’s demo. Add your own business information to get your business’s install code.
                 </p>
               )}
               {business.is_demo && !isAdmin ? (
@@ -723,9 +721,9 @@ function Index() {
               <div className="panel mt-5 p-6">
                 <h2 className="text-lg font-bold">A few things worth knowing</h2>
                 {[
-                  ["Does ChatBuddy work after business hours?", "Yes. Klyvanta ChatBuddy is available 24/7, even outside regular business hours."],
+                  ["Does ChatBuddy work after business hours?", "Yes. AVXRO ChatBuddy is available 24/7, even outside regular business hours."],
                   ["Where do its answers come from?", "Your saved business information. When information is missing, ChatBuddy can offer to capture an inquiry instead of inventing an answer."],
-                  ["Can I try it before subscribing?", "Yes. Use the live demo above; it answers about Klyvanta as an example. Business setup and the website widget require a qualifying plan."],
+                  ["Can I try it before subscribing?", "Yes. Use the live demo above; it answers about AVXRO as an example. Business setup and the website widget require a qualifying plan."],
                 ].map(([question, answer]) => (
                   <details key={question} className="border-b border-border py-4 last:border-0">
                     <summary className="cursor-pointer text-sm font-semibold text-primary">{question}</summary>
@@ -736,7 +734,7 @@ function Index() {
             </section>
           )}
           <section aria-labelledby="contact-heading" className="panel mt-8 p-7">
-            <h2 id="contact-heading" className="text-lg font-semibold">Contact Klyvanta</h2>
+            <h2 id="contact-heading" className="text-lg font-semibold">Contact AVXRO</h2>
             <p className="mt-3 text-sm text-muted-foreground">
               Email{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="break-all font-medium text-primary underline">
@@ -957,7 +955,7 @@ function WidgetInstallInstructions() {
               <div className="mt-7 max-w-2xl rounded-xl border border-primary/25 bg-primary/5 p-5">
                 <h3 className="text-base font-semibold">How to add ChatBuddy to your website</h3>
                 <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-muted-foreground marker:font-semibold marker:text-primary">
-                  <li><strong className="text-foreground">Prepare your chatbot.</strong> Save your business name, services, prices, hours and FAQs in Business knowledge. Use your own business’s install code, not Klyvanta’s demo code.</li>
+                  <li><strong className="text-foreground">Prepare your chatbot.</strong> Save your business name, services, prices, hours and FAQs in Business knowledge. Use your own business’s install code, not AVXRO’s demo code.</li>
                   <li><strong className="text-foreground">Copy your code.</strong> Once your widget is unlocked and your business is set up, press Copy install code. Keep the entire code unchanged so it connects visitors to your chatbot.</li>
                   <li><strong className="text-foreground">Add it to your website.</strong> In your website editor, look for Custom Code, Code Injection, or a header-and-footer code tool. Paste the code in the footer or end-of-body area and apply it to all pages where you want ChatBuddy. If you edit HTML directly, paste it just before <code>&lt;/body&gt;</code>. Don’t paste it into an ordinary text box.</li>
                   <li><strong className="text-foreground">Save and publish.</strong> Open your published website in a new tab and refresh it. With an eligible active plan or Whop membership, the chat button should appear in the bottom corner.</li>

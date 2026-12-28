@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { demoRequestSchema } from "./chatbuddy";
 
-/** The home page "Get my free demo" form: saved first, then emailed to Klyvanta. */
+/** The home page "Get my free demo" form: saved first, then emailed to AVXRO. */
 export const requestDemo = createServerFn({ method: "POST" })
   .inputValidator((d) => demoRequestSchema.parse(d))
   .handler(async ({ data }) => {

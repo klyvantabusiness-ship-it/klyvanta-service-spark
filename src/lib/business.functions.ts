@@ -81,7 +81,7 @@ export const captureInquiry = createServerFn({ method: "POST" })
     const { saveInquiry } = await import("./inquiries.server");
     const id = crypto.randomUUID();
     // Another business's chatbot only takes inquiries while its plan is active, and its customers'
-    // details stay with that business: no copy goes to Klyvanta's external table.
+    // details stay with that business: no copy goes to AVXRO's external table.
     if (!business.is_demo) {
       const { businessChatAllowed } = await import("./widget.server");
       if (!(await businessChatAllowed(business.id))) return { ok: false };

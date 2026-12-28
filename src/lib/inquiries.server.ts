@@ -38,7 +38,7 @@ export async function saveExternalInquiry(data: z.infer<typeof inquirySchema>) {
 export async function saveInquiry(
   id: string,
   data: z.infer<typeof inquirySchema>,
-  // The external Klyvanta table has no business column, so only Klyvanta's own inquiries are copied there.
+  // The external Klyvanta table has no business column, so only AVXRO's own inquiries are copied there.
   copyToKlyvantaTable = true,
 ) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

@@ -17,10 +17,10 @@ export const Route = createFileRoute("/embed/$businessId")({
     context.queryClient.ensureQueryData(widgetOptions(params.businessId)),
   head: () => ({
     meta: [
-      { title: "Chat · Klyvanta ChatBuddy" },
+      { title: "Chat · AVXRO ChatBuddy" },
       { name: "description", content: "Chat with this business's AI assistant." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Chat · Klyvanta ChatBuddy" },
+      { property: "og:title", content: "Chat · AVXRO ChatBuddy" },
       { property: "og:description", content: "Chat with this business's AI assistant." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

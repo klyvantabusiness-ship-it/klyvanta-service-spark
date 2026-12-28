@@ -1,4 +1,3 @@
-import { LOGO_URL } from "@/lib/logo";
 import { useState, useRef, useEffect } from "react";
 import type { UIMessage } from "ai";
 import {
@@ -172,7 +171,7 @@ export function ChatWindow({
     <div className="chat-frame">
       <header className="flex items-center gap-3 border-b border-border px-5 py-4">
         <div className="chat-mark">
-          <img src={LOGO_URL} alt="" />
+          <span className="text-primary font-extrabold" aria-hidden="true">A</span>
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold">{business.name}</h3>
@@ -212,7 +211,7 @@ export function ChatWindow({
             <ConversationContent className="gap-5 p-5">
               <div className="text-center text-[10px] uppercase tracking-widest text-muted-foreground">
                 {business.is_demo && !widget
-                  ? "Klyvanta · Live ChatBuddy Demo"
+                  ? "AVXRO · Live ChatBuddy Demo"
                   : "Let’s start a conversation"}
               </div>
               <Message from="assistant">
@@ -323,7 +322,7 @@ export function ChatWindow({
             </PromptInput>
             <p className="mt-3 flex items-center justify-center gap-1 text-[9px] text-muted-foreground">
               <ShieldCheck size={10} />
-              Powered by <span className="font-semibold">Klyvanta ChatBuddy</span> · AI can make
+              Powered by <span className="font-semibold">AVXRO ChatBuddy</span> · AI can make
               mistakes
             </p>
           </div>
