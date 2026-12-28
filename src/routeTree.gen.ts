@@ -16,6 +16,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
+import { Route as WidgetTestRouteImport } from './routes/widget-test'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ChatBusinessIdRouteImport } from './routes/chat.$businessId'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
@@ -59,6 +60,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const TermsOfServiceRoute = TermsOfServiceRouteImport.update({
   id: '/terms-of-service',
   path: '/terms-of-service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WidgetTestRoute = WidgetTestRouteImport.update({
+  id: '/widget-test',
+  path: '/widget-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/widget-test': typeof WidgetTestRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/widget-test': typeof WidgetTestRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms-of-service': typeof TermsOfServiceRoute
+  '/widget-test': typeof WidgetTestRoute
   '/api/chat': typeof ApiChatRoute
   '/chat/$businessId': typeof ChatBusinessIdRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
+    | '/widget-test'
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
+    | '/widget-test'
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/privacy-policy'
     | '/sitemap.xml'
     | '/terms-of-service'
+    | '/widget-test'
     | '/api/chat'
     | '/chat/$businessId'
     | '/checkout/return'
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsOfServiceRoute: typeof TermsOfServiceRoute
+  WidgetTestRoute: typeof WidgetTestRoute
   ApiChatRoute: typeof ApiChatRoute
   ChatBusinessIdRoute: typeof ChatBusinessIdRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
@@ -288,6 +301,13 @@ declare module '@tanstack/react-router' {
       path: '/terms-of-service'
       fullPath: '/terms-of-service'
       preLoaderRoute: typeof TermsOfServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/widget-test': {
+      id: '/widget-test'
+      path: '/widget-test'
+      fullPath: '/widget-test'
+      preLoaderRoute: typeof WidgetTestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -364,6 +384,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsOfServiceRoute: TermsOfServiceRoute,
+  WidgetTestRoute: WidgetTestRoute,
   ApiChatRoute: ApiChatRoute,
   ChatBusinessIdRoute: ChatBusinessIdRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
