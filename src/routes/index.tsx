@@ -369,7 +369,7 @@ function Index() {
             <div>
               <h1 className="section-heading">
                 {active.id === "playground"
-                  ? "Customer questions. Meet your 24/7 assistant."
+                  ? "Your customers have questions? ChatBuddy answers them 24/7"
                   : active.label}
               </h1>
               <p className="mt-2 text-[13px] text-muted-foreground">
