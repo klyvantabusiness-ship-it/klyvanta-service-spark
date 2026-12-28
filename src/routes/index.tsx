@@ -194,7 +194,7 @@ function Index() {
             <button
               aria-label="Close dialog"
               onClick={() => setModal(null)}
-              className="absolute right-4 top-4 text-muted-foreground"
+              className="absolute right-4 top-4 rounded-md border border-primary/40 bg-primary/10 p-1 text-primary hover:bg-primary/20"
             >
               <X size={18} />
             </button>
@@ -322,7 +322,7 @@ function Index() {
           </div>
           <button
             onClick={() => setModal("help")}
-            className="mt-6 flex items-center gap-2 px-2 text-xs text-muted-foreground"
+            className="mt-6 flex items-center gap-2 rounded-md bg-primary/10 px-2 py-1 text-xs font-medium text-primary hover:bg-primary/20"
           >
             <HeartHandshake size={16} />
             Help & getting started

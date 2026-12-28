@@ -9,13 +9,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 active:translate-y-0",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:-translate-y-0.5 hover:bg-destructive/90 hover:shadow-lg hover:shadow-destructive/20 active:translate-y-0",
+        default: "bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 active:translate-y-0",
+        destructive: "bg-destructive text-destructive-foreground shadow-md shadow-destructive/20 hover:-translate-y-0.5 hover:bg-destructive/90 hover:shadow-lg hover:shadow-destructive/30 active:translate-y-0",
         outline:
-          "border border-primary/30 bg-background text-primary shadow-sm hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/10 hover:text-primary hover:shadow-md hover:shadow-primary/10 active:translate-y-0",
-        secondary: "bg-secondary text-primary shadow-sm hover:-translate-y-0.5 hover:bg-primary/15 hover:shadow-md hover:shadow-primary/10 active:translate-y-0",
-        ghost: "text-primary hover:-translate-y-0.5 hover:bg-primary/10 hover:text-primary active:translate-y-0",
-        link: "text-primary underline-offset-4 hover:underline active:scale-100",
+          "border border-primary/60 bg-primary/10 text-primary shadow-sm shadow-primary/10 hover:-translate-y-0.5 hover:border-primary hover:bg-primary/20 hover:text-primary hover:shadow-md hover:shadow-primary/20 active:translate-y-0",
+        secondary: "border border-primary/40 bg-primary/20 text-primary shadow-sm shadow-primary/10 hover:-translate-y-0.5 hover:border-primary/70 hover:bg-primary/25 hover:shadow-md hover:shadow-primary/20 active:translate-y-0",
+        ghost: "bg-primary/10 text-primary shadow-sm shadow-primary/10 hover:-translate-y-0.5 hover:bg-primary/20 hover:text-primary hover:shadow-md hover:shadow-primary/15 active:translate-y-0",
+        link: "font-semibold text-primary decoration-primary/60 underline-offset-4 hover:underline active:scale-100",
       },
       size: {
         default: "h-9 px-4 py-2",

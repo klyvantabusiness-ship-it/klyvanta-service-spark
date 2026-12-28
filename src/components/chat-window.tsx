@@ -192,7 +192,7 @@ export function ChatWindow({
               setError("");
               setStatus("ready");
             }}
-            className="text-muted-foreground hover:text-primary"
+            className="rounded-md border border-primary/40 bg-primary/10 p-1.5 text-primary shadow-sm shadow-primary/10 hover:bg-primary/20"
           >
             <RotateCcw size={16} />
           </button>
@@ -228,21 +228,21 @@ export function ChatWindow({
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => send("What services do you offer?")}
-                    className="rounded-lg border border-border px-3 py-2 text-[11px] text-muted-foreground hover:border-primary hover:text-primary"
+                    className="rounded-lg border border-primary/50 bg-primary/10 px-3 py-2 text-[11px] font-medium text-primary shadow-sm shadow-primary/10 hover:border-primary hover:bg-primary/20"
                   >
                     <Tag size={12} className="mr-1.5 inline" />
                     Services & pricing
                   </button>
                   <button
                     onClick={() => send("What are your business hours?")}
-                    className="rounded-lg border border-border px-3 py-2 text-[11px] text-muted-foreground hover:border-primary hover:text-primary"
+                    className="rounded-lg border border-primary/50 bg-primary/10 px-3 py-2 text-[11px] font-medium text-primary shadow-sm shadow-primary/10 hover:border-primary hover:bg-primary/20"
                   >
                     <Clock3 size={12} className="mr-1.5 inline" />
                     Business hours
                   </button>
                   <button
                     onClick={() => setForm("appointment")}
-                    className="rounded-lg border border-border px-3 py-2 text-[11px] text-muted-foreground hover:border-primary hover:text-primary"
+                    className="rounded-lg border border-primary/50 bg-primary/10 px-3 py-2 text-[11px] font-medium text-primary shadow-sm shadow-primary/10 hover:border-primary hover:bg-primary/20"
                   >
                     <CalendarDays size={12} className="mr-1.5 inline" />
                     Book an appointment
@@ -284,14 +284,14 @@ export function ChatWindow({
             <div className="mb-3 flex gap-3">
               <button
                 onClick={() => setForm("inquiry")}
-                className="text-[10px] font-medium text-primary"
+                className="rounded-md bg-primary/10 px-2 py-1 text-[10px] font-semibold text-primary hover:bg-primary/20"
               >
                 Leave an inquiry
               </button>
               <span className="text-[10px] text-border">|</span>
               <button
                 onClick={() => setForm("appointment")}
-                className="text-[10px] font-medium text-primary"
+                className="rounded-md bg-primary/10 px-2 py-1 text-[10px] font-semibold text-primary hover:bg-primary/20"
               >
                 Request appointment
               </button>

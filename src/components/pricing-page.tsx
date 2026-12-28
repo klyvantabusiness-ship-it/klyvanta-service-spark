@@ -201,7 +201,7 @@ export function Pricing() {
                 {isCurrent && !ending && (
                   <button
                     type="button"
-                    className="mt-3 text-xs text-muted-foreground underline hover:text-foreground"
+                    className="mt-3 rounded-md bg-primary/10 px-2 py-1 text-xs font-medium text-primary underline decoration-primary/60 hover:bg-primary/20"
                     onClick={() => setAction({ kind: "cancel", plan })}
                   >
                     Cancel plan
