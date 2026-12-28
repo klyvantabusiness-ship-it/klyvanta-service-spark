@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://klyvanta.work/sitemap.xml
+Sitemap: https://avxro.com/sitemap.xml

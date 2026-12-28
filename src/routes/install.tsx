@@ -9,11 +9,13 @@ const description =
 export const Route = createFileRoute("/install")({
   staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: "https://avxro.com/install" }],
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:url", content: "https://avxro.com/install" },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],

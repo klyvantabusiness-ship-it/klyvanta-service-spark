@@ -64,6 +64,7 @@ export const Route = createFileRoute("/")({
   validateSearch: z.object({ section: z.string().optional() }),
   loader: ({ context }) => context.queryClient.ensureQueryData(demoOptions),
   head: () => ({
+    links: [{ rel: "canonical", href: "https://avxro.com/" }],
     meta: [
       { title: "AVXRO ChatBuddy — AI Customer Service for Small Businesses" },
       {
@@ -80,6 +81,7 @@ export const Route = createFileRoute("/")({
         content:
           "A 24/7 AI assistant that answers customer questions from your business information and captures inquiries. Plans from $49/month.",
       },
+      { property: "og:url", content: "https://avxro.com/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

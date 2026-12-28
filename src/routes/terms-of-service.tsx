@@ -8,11 +8,13 @@ const description = "Terms for using AVXRO ChatBuddy, including subscriptions, a
 export const Route = createFileRoute("/terms-of-service")({
   staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: "https://avxro.com/terms-of-service" }],
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:url", content: "https://avxro.com/terms-of-service" },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -33,7 +35,7 @@ const sections = [
   { id: "liability", title: "10. Limitation of Liability", content: <><p>To the maximum extent permitted by applicable law, AVXRO will not be responsible for indirect, incidental, special, or consequential damages arising from the use of its services.</p><p>Nothing in these Terms excludes liability that cannot legally be excluded.</p></> },
   { id: "termination", title: "11. Suspension and Termination", content: <p>AVXRO may suspend or terminate access when necessary due to violations of these Terms, unlawful activity, or misuse of the platform, subject to applicable law.</p> },
   { id: "updates", title: "12. Changes to These Terms", content: <><p>We may update these Terms as our services evolve.</p><p>Updated Terms will be published on this page with a revised effective date.</p></> },
-  { id: "contact", title: "13. Contact Information", content: <><p>Business: AVXRO</p><p>Website: <a href="https://klyvanta.work">https://klyvanta.work</a></p><p>Email: <a href="mailto:klyvanta.business@gmail.com">klyvanta.business@gmail.com</a></p></> },
+  { id: "contact", title: "13. Contact Information", content: <><p>Business: AVXRO</p><p>Website: <a href="https://avxro.com">https://avxro.com</a></p><p>Email: <a href="mailto:klyvanta.business@gmail.com">klyvanta.business@gmail.com</a></p></> },
 ];
 
 function TermsOfService() {

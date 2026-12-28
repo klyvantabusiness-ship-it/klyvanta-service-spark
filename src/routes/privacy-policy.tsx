@@ -8,11 +8,13 @@ const description = "How AVXRO handles ChatBuddy messages, contact details, inqu
 export const Route = createFileRoute("/privacy-policy")({
   staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: "https://avxro.com/privacy-policy" }],
     meta: [
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
+      { property: "og:url", content: "https://avxro.com/privacy-policy" },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -67,7 +69,7 @@ const sections = [
   },
   {
     id: "contact", title: "12. Contact AVXRO",
-    content: <><p>Business: AVXRO</p><p>Website: <a href="https://klyvanta.work">klyvanta.work</a></p><p>For general questions, use “Leave an inquiry” in AVXRO’s ChatBuddy on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:klyvanta.business@gmail.com">klyvanta.business@gmail.com</a></p></>,
+    content: <><p>Business: AVXRO</p><p>Website: <a href="https://avxro.com">avxro.com</a></p><p>For general questions, use “Leave an inquiry” in AVXRO’s ChatBuddy on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:klyvanta.business@gmail.com">klyvanta.business@gmail.com</a></p></>,
   },
 ];
 

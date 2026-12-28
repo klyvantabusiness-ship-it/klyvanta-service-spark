@@ -1,4 +1,5 @@
 # Current tasks
+- AVXRO domain move: owner must select avxro.com → Set as primary in Project Settings → Domains (currently redirects to klyvanta.work). Publish saved website changes and verify/submit the new avxro.com sitemap in Google Search Console. Keep old domain and existing payment/Whop webhook destinations until separately tested.
 - Whop notifications: the official test failed because it names a membership Whop does not have; the site now accepts such a notification instead of answering with an error (unit-tested December 25, 2026). Re-run Whop's official test after publishing to confirm; a real buyer's membership update is still unverified.
 - Terms of Service: owner-supplied terms at /terms-of-service and Home/Pricing footer links verified signed out on desktop and phone; 27 tests passed. Confirmed business email included; no invented refund guarantee or claim of verified legal enforceability. Ready for publication; existing service functionality unchanged.
 - Domain: klyvanta.work and www.klyvanta.work now carry the correct A and AAAA records (verified live at three public resolvers, December 24, 2026). Lovable's stored observation is still stale, so the Domains page may show Setting up until the owner clicks Check again.
@@ -41,3 +42,5 @@
 - Separate customer conversation URLs, Cloud persistence across reloads, and private-history access.
 - Compilation and five tests passed; lint passed with only existing component-export warnings.
 - Whop access rules (December 20, 2026): a test customer without a membership saw the widget locked; a saved active membership under their email unlocked it and showed on Pricing; marking it cancelled locked it again; unsigned and forged notifications were refused; Whop's published signature example verifies; 19 tests passed. Test data removed.
+
+- AVXRO domain links (December 28, 2026): public install/prospect/alert links, policy contact links, page canonical/social addresses, robots and sitemap changed to avxro.com. Saved sample knowledge policy links updated. Browser checked all five public pages, install code, robots and sitemap; live avxro.com opened the website but redirected to klyvanta.work. 33 tests passed; website edits not published.
