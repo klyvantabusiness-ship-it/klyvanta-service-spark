@@ -191,6 +191,9 @@ function Admin() {
           </section>
         ) : (
           <>
+            <Button asChild variant="outline" className="mb-5">
+              <Link to="/widget-test">Test ChatBuddy widget</Link>
+            </Button>
             <AdminProspects userId={user.id} />
             <nav aria-label="Filter by status" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {filters.map((f) => {

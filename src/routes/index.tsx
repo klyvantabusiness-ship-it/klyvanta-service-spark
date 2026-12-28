@@ -662,6 +662,9 @@ function Index() {
                 <WidgetColorSettings key={business.id} businessId={business.id} initialColor={business.widget_accent_color} />
               )}
               <p className="mt-5 text-sm">
+                <Link to="/widget-test" className="mr-4 font-medium text-primary underline">
+                  Test widget without a website
+                </Link>
                 <Link to="/install" className="font-medium text-primary underline">
                   Installation guide for WordPress, Wix, Squarespace and Shopify
                 </Link>
