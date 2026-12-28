@@ -629,7 +629,13 @@ function Index() {
           ) : active.id === "conversations" && user ? (
             <WidgetConversations businessId={business.id} userId={user.id} />
           ) : active.id === "embed" && widgetPlan ? (
-            <PlanLock plan={widgetPlan} feature="The website chat widget" />
+            <section className="panel p-8">
+              <PlanLock plan={widgetPlan} feature="The website chat widget" />
+              <WidgetInstallInstructions />
+              <Link to="/install" className="mt-5 inline-block text-sm font-medium text-primary underline">
+                Installation guide for WordPress, Wix, Squarespace and Shopify
+              </Link>
+            </section>
           ) : active.id === "embed" ? (
             <section className="panel p-8">
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
@@ -658,6 +664,7 @@ function Index() {
               ) : (
                 <InstallCode code={embedSnippet(business.id)} />
               )}
+              <WidgetInstallInstructions />
               {ownsBusiness && !business.is_demo && (
                 <WidgetColorSettings key={business.id} businessId={business.id} initialColor={business.widget_accent_color} />
               )}
@@ -942,5 +949,22 @@ function InstallCode({ code }: { code: string }) {
         {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy install code"}
       </Button>
     </div>
+  );
+}
+
+function WidgetInstallInstructions() {
+  return (
+              <div className="mt-7 max-w-2xl rounded-xl border border-primary/25 bg-primary/5 p-5">
+                <h3 className="text-base font-semibold">How to add ChatBuddy to your website</h3>
+                <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-muted-foreground marker:font-semibold marker:text-primary">
+                  <li><strong className="text-foreground">Prepare your chatbot.</strong> Save your business name, services, prices, hours and FAQs in Business knowledge. Use your own business’s install code, not Klyvanta’s demo code.</li>
+                  <li><strong className="text-foreground">Copy your code.</strong> Once your widget is unlocked and your business is set up, press Copy install code. Keep the entire code unchanged so it connects visitors to your chatbot.</li>
+                  <li><strong className="text-foreground">Add it to your website.</strong> In your website editor, look for Custom Code, Code Injection, or a header-and-footer code tool. Paste the code in the footer or end-of-body area and apply it to all pages where you want ChatBuddy. If you edit HTML directly, paste it just before <code>&lt;/body&gt;</code>. Don’t paste it into an ordinary text box.</li>
+                  <li><strong className="text-foreground">Save and publish.</strong> Open your published website in a new tab and refresh it. With an eligible active plan or Whop membership, the chat button should appear in the bottom corner.</li>
+                  <li><strong className="text-foreground">Try it as a customer.</strong> Open the chat button, ask about your services, and send an inquiry labeled “Test”. Check Customer inquiries in your workspace for the submission.</li>
+                </ol>
+                <p className="mt-4 text-xs leading-5 text-muted-foreground">Some website plans restrict custom code. Use the installation guide for WordPress, Wix, Squarespace or Shopify instructions, or share your install code with the person who manages your website.</p>
+                <p className="mt-3 text-xs leading-5 text-muted-foreground">No chat button? Check that your plan is active, your complete code is saved, and you’re viewing the published website—not just the editor. Don’t have a website yet? Use the Test widget without a website link once your widget is unlocked.</p>
+              </div>
   );
 }
