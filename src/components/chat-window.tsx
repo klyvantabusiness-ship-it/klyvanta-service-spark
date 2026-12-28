@@ -14,6 +14,7 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { Button } from "@/components/ui/button";
+import { LOGO_URL } from "@/lib/logo";
 import {
   CalendarDays,
   Clock3,
@@ -171,7 +172,7 @@ export function ChatWindow({
     <div className="chat-frame">
       <header className="flex items-center gap-3 border-b border-border px-5 py-4">
         <div className="chat-mark">
-          <span className="text-primary font-extrabold" aria-hidden="true">A</span>
+          <img src={LOGO_URL} alt="" width={28} height={28} className="size-7 object-contain" />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold">{business.name}</h3>
