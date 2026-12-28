@@ -75,9 +75,10 @@ function Admin() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-background px-6">
         <section className="panel max-w-sm p-8 text-center">
-          <h1 className="text-xl font-semibold">Page unavailable</h1>
+          <h1 className="text-xl font-semibold">Admin access only</h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            This page is not available for your account.
+            This account ({user.email}) doesn’t have admin access, so the dashboard and prospect
+            demos stay hidden. Sign in with your admin account to open them.
           </p>
           <Button asChild className="mt-6">
             <Link to="/">Return to ChatBuddy</Link>
