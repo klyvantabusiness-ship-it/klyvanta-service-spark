@@ -1,2 +1,2 @@
 /** AVXRO's public contact email, confirmed by the owner. */
-export const CONTACT_EMAIL = "klyvanta.business@gmail.com";
+export const CONTACT_EMAIL = "avxrochatbuddy@gmail.com";

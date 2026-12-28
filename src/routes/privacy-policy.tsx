@@ -70,7 +70,7 @@ const sections = [
   },
   {
     id: "contact", title: "12. Contact AVXRO",
-    content: <><p>Business: AVXRO</p><p>Website: <a href="https://avxro.com">avxro.com</a></p><p>For general questions, use “Leave an inquiry” in AVXRO’s ChatBuddy on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:klyvanta.business@gmail.com">klyvanta.business@gmail.com</a></p></>,
+    content: <><p>Business: AVXRO</p><p>Website: <a href="https://avxro.com">avxro.com</a></p><p>For general questions, use “Leave an inquiry” in AVXRO’s ChatBuddy on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:avxrochatbuddy@gmail.com">avxrochatbuddy@gmail.com</a></p></>,
   },
 ];
 
