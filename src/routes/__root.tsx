@@ -91,6 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Friendly AI customer service, built around your business." },
       { name: "author", content: "AVXRO" },
       { name: "google-site-verification", content: "zPq-L1R-76tsRSDGgVulfUbsqvJurPAbo027LWc7KJA" },
+      { name: "google-site-verification", content: "beQ4cqjUvZK7hlOQIsGbH5X2vjVt1x3DSgIr33HseX8" },
       { property: "og:title", content: "AVXRO ChatBuddy" },
       {
         property: "og:description",
