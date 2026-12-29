@@ -15,7 +15,7 @@ export const Route = createFileRoute("/chat/$businessId")({
   head: () => pageMeta("Customer chat"),
   component: CustomerChat,
   errorComponent: () => (
-    <div className="p-8">ChatBuddy could not load. Please refresh and try again.</div>
+    <div className="p-8">Avxro One could not load. Please refresh and try again.</div>
   ),
   notFoundComponent: () => <div className="p-8">Business not found.</div>,
 });

@@ -57,7 +57,7 @@ export function WidgetConversations({ businessId, userId }: { businessId: string
                     messages.data.map((m) => (
                       <div key={m.id} className="text-sm leading-6">
                         <span className="mr-2 text-xs font-semibold text-primary">
-                          {m.role === "user" ? "Customer" : "ChatBuddy"}
+                          {m.role === "user" ? "Customer" : "Avxro One"}
                         </span>
                         <span className="whitespace-pre-wrap">{m.content}</span>
                       </div>

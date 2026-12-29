@@ -80,7 +80,7 @@ export function Pricing() {
               <div className="text-lg font-semibold tracking-tight">
               AVXRO<span className="text-primary">.</span>
               <span className="block text-[10px] tracking-[0.2em] text-muted-foreground">
-                CHATBUDDY
+                AVXRO ONE
               </span>
             </div>
           </Link>
@@ -233,18 +233,18 @@ export function Pricing() {
             Meet your next customer-service sidekick.
           </h2>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            See ChatBuddy in action before you choose a plan.
+            See Avxro One in action before you choose a plan.
           </p>
           <Button asChild variant="outline" className="mt-5">
             <Link to="/">
-              Explore ChatBuddy
+              Explore Avxro One
               <ArrowUpRight size={16} />
             </Link>
           </Button>
         </section>
         <footer role="contentinfo" className="mt-10 flex flex-wrap items-start justify-between gap-4 text-xs text-muted-foreground">
           <div className="space-y-4">
-            <span>AVXRO ChatBuddy · Helpful conversations. Happy customers.</span>
+            <span>Avxro One · Helpful conversations. Happy customers.</span>
             <BusinessHours />
           </div>
           <div className="flex flex-wrap gap-4">

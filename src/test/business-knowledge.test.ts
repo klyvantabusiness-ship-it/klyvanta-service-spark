@@ -21,7 +21,7 @@ describe("guided business knowledge", () => {
     expect(parseKnowledge(old)).toEqual({ ...emptyKnowledge(), other: old });
     expect(chatInstructions("Shop", old)).toContain(`BUSINESS INFORMATION:\n${old}`);
   });
-  it("gives ChatBuddy the owner's response preferences separately from the facts", () => {
+  it("gives Avxro One the owner's response preferences separately from the facts", () => {
     const text = chatInstructions(
       "Shop",
       composeKnowledge({ ...emptyKnowledge(), services: "Haircut $30", guidance: "Sign off with Cheers!" }),

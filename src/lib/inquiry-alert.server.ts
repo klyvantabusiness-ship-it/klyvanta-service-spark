@@ -82,8 +82,8 @@ export function buildInquiryAlertMessage(
     {
       to,
       subject: alert.appointmentDate
-        ? "New ChatBuddy appointment request"
-        : "New ChatBuddy customer inquiry",
+        ? "New Avxro One appointment request"
+        : "New Avxro One customer inquiry",
       replyTo: alert.email,
       fromName: alert.name,
       text: inquiryAlertText(alert),

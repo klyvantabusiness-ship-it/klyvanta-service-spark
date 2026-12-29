@@ -1,13 +1,13 @@
-/* AVXRO ChatBuddy website widget. Install: <script src=".../widget.js" data-chatbuddy-id="YOUR-ID" async></script> */
+/* Avxro One website widget. Install: <script src=".../widget.js" data-avxro-one-id="YOUR-ID" async></script> */
 (function () {
   var script = document.currentScript;
-  if (!script || window.__klyvantaChatBuddy) return;
-  var id = script.getAttribute("data-chatbuddy-id") || "";
+  if (!script || window.__avxroOneWidget) return;
+  var id = script.getAttribute("data-avxro-one-id") || script.getAttribute("data-chatbuddy-id") || "";
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
-    console.warn("ChatBuddy: the install code is missing a valid data-chatbuddy-id.");
+    console.warn("Avxro One: the install code is missing a valid data-avxro-one-id.");
     return;
   }
-  window.__klyvantaChatBuddy = true;
+  window.__avxroOneWidget = true;
   var origin = new URL(script.src, location.href).origin;
 
   // The chatbot only appears when the server confirms this business's subscription is active.
@@ -25,7 +25,7 @@
     var open = false;
     var frame = null;
     var panel = document.createElement("div");
-    panel.setAttribute("data-chatbuddy", "panel");
+    panel.setAttribute("data-avxro-one", "panel");
     panel.style.cssText =
       "position:fixed;z-index:2147483646;right:20px;bottom:92px;width:380px;height:620px;" +
       "max-width:calc(100vw - 24px);max-height:calc(100vh - 112px);display:none;border-radius:16px;" +
@@ -33,7 +33,7 @@
 
     var button = document.createElement("button");
     button.type = "button";
-    button.setAttribute("data-chatbuddy", "launcher");
+    button.setAttribute("data-avxro-one", "launcher");
     button.setAttribute("aria-label", "Chat with " + name);
     button.setAttribute("aria-expanded", "false");
     button.style.cssText =

@@ -17,11 +17,11 @@ export const Route = createFileRoute("/demo/$businessId")({
     context.queryClient.ensureQueryData(demoOptions(params.businessId)),
   head: () => ({
     meta: [
-      { title: "ChatBuddy demo · AVXRO" },
-      { name: "description", content: "A private ChatBuddy demo built by AVXRO." },
+      { title: "Avxro One demo · AVXRO" },
+      { name: "description", content: "A private Avxro One demo built by AVXRO." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "ChatBuddy demo · AVXRO" },
-      { property: "og:description", content: "A private ChatBuddy demo built by AVXRO." },
+      { property: "og:title", content: "Avxro One demo · AVXRO" },
+      { property: "og:description", content: "A private Avxro One demo built by AVXRO." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -48,7 +48,7 @@ function ProspectDemo() {
         <div className="mx-auto grid max-w-3xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 py-4">
           <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="AVXRO home">
           <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
-              <span className="truncate text-sm font-semibold">AVXRO ChatBuddy</span>
+              <span className="truncate text-sm font-semibold">Avxro One</span>
           </Link>
           <span
             data-testid="demo-label"
@@ -59,9 +59,9 @@ function ProspectDemo() {
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-5 py-8 sm:py-12">
-        <h1 className="text-3xl leading-tight sm:text-4xl">{business.name}: your ChatBuddy demo</h1>
+        <h1 className="text-3xl leading-tight sm:text-4xl">{business.name}: your Avxro One demo</h1>
         <p className="mt-4 text-sm leading-6 text-muted-foreground">
-          This is a private demo of ChatBuddy answering as {business.name}, using the information
+          This is a private demo of Avxro One answering as {business.name}, using the information
           AVXRO added for you. Ask it what your customers ask. Requests sent from this demo are
           tests: they go to AVXRO, not to your team.
         </p>

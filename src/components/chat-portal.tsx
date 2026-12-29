@@ -42,7 +42,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
         <div className="brand">
           <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
           <div className="text-sm font-semibold">
-            AVXRO <span className="text-primary">ChatBuddy</span>
+            Avxro <span className="text-primary">One</span>
           </div>
         </div>
         <Link to="/" className="text-[11px] text-muted-foreground">
@@ -99,7 +99,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
         </aside>
         <div>
           {!ready ? (
-            <div className="panel p-8 text-sm text-muted-foreground">Getting ChatBuddy ready…</div>
+            <div className="panel p-8 text-sm text-muted-foreground">Getting Avxro One ready…</div>
           ) : !user ? (
             <section className="panel p-7">
               <img src={LOGO_URL} alt="AVXRO logo" width={56} height={56} className="size-14 object-contain" />
@@ -112,7 +112,7 @@ export function ChatPortal({ business, threadId }: { business: Business; threadI
               {business.is_demo && !threadId && (
                 <div className="mt-7">
                   <p className="mb-3 text-xs text-muted-foreground">
-                    Or try the Live ChatBuddy Demo. It answers about AVXRO as an example, and the conversation isn’t saved:
+                    Or try the Live Avxro One Demo. It answers about AVXRO as an example, and the conversation isn’t saved:
                   </p>
                   <ChatWindow business={business} />
                 </div>

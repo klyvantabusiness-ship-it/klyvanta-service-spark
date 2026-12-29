@@ -212,16 +212,16 @@ export function ChatWindow({
             <ConversationContent className="gap-5 p-5">
               <div className="text-center text-[10px] uppercase tracking-widest text-muted-foreground">
                 {business.is_demo && !widget
-                  ? "AVXRO · Live ChatBuddy Demo"
+                  ? "AVXRO · Live Avxro One Demo"
                   : "Let’s start a conversation"}
               </div>
               <Message from="assistant">
                 <div className="mb-2 flex items-center gap-2 text-[11px] font-medium text-muted-foreground">
                   <MessageCircle size={13} />
-                  ChatBuddy
+                  Avxro One
                 </div>
                 <MessageContent className="text-[13px] leading-6">
-                  <MessageResponse>{`Hi there! 👋 Welcome to **${business.name}**. I’m ChatBuddy, here to help with services, pricing, and appointments.\n\nWhat can I help you with today?`}</MessageResponse>
+                  <MessageResponse>{`Hi there! 👋 Welcome to **${business.name}**. I’m Avxro One, here to help with services, pricing, and appointments.\n\nWhat can I help you with today?`}</MessageResponse>
                 </MessageContent>
               </Message>
               {messages.length === 0 && (
@@ -267,7 +267,7 @@ export function ChatWindow({
                 </Message>
               ))}
               {status === "submitted" && (
-                <Shimmer className="text-xs">ChatBuddy is thinking…</Shimmer>
+                <Shimmer className="text-xs">Avxro One is thinking…</Shimmer>
               )}
               {error && (
                 <p
@@ -323,7 +323,7 @@ export function ChatWindow({
             </PromptInput>
             <p className="mt-3 flex items-center justify-center gap-1 text-[9px] text-muted-foreground">
               <ShieldCheck size={10} />
-              Powered by <span className="font-semibold">AVXRO ChatBuddy</span> · AI can make
+              Powered by <span className="font-semibold">Avxro One</span> · AI can make
               mistakes
             </p>
           </div>

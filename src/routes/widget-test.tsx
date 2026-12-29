@@ -18,11 +18,11 @@ export const Route = createFileRoute("/widget-test")({
   staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(demoOptions),
   head: () => ({ meta: [
-    { title: "Temporary widget test | AVXRO ChatBuddy" },
-    { name: "description", content: "Test the actual ChatBuddy website widget and inquiry submissions." },
+    { title: "Temporary widget test | Avxro One" },
+    { name: "description", content: "Test the actual Avxro One website widget and inquiry submissions." },
     { name: "robots", content: "noindex, nofollow" },
-    { property: "og:title", content: "Temporary widget test | AVXRO ChatBuddy" },
-    { property: "og:description", content: "Test the actual ChatBuddy website widget and inquiry submissions." },
+    { property: "og:title", content: "Temporary widget test | Avxro One" },
+    { property: "og:description", content: "Test the actual Avxro One website widget and inquiry submissions." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -54,12 +54,12 @@ function WidgetTest() {
     if (!business || !status.data?.active) return;
     // The real install script uses this page's host so preview subscriptions stay in test mode.
     const code = embedSnippet(business.id, window.location.origin);
-    setTest({ id: business.id, sequence: (test?.sequence ?? 0) + 1, html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatBuddy test website</title></head><body style="margin:0;background:#0b0b0f;color:#fff;font:16px system-ui;min-height:100vh"><main style="padding:24px"><h1 style="font-size:24px">Your temporary test website</h1><p style="color:#c7c7ce;line-height:1.6">Open the chat button in the bottom-right corner. This is the actual ChatBuddy install script, not a simulated chat.</p></main>${code}</body></html>` });
+    setTest({ id: business.id, sequence: (test?.sequence ?? 0) + 1, html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avxro One test website</title></head><body style="margin:0;background:#0b0b0f;color:#fff;font:16px system-ui;min-height:100vh"><main style="padding:24px"><h1 style="font-size:24px">Your temporary test website</h1><p style="color:#c7c7ce;line-height:1.6">Open the chat button in the bottom-right corner. This is the actual Avxro One install script, not a simulated chat.</p></main>${code}</body></html>` });
   }
   return <main className="mx-auto max-w-5xl px-5 py-8">
     <Link to="/" className="text-sm text-primary underline">Back to workspace</Link>
     <h1 className="mt-6 text-3xl font-bold">Temporary widget test</h1>
-    <p className="mt-3 text-sm leading-6 text-muted-foreground">No website or domain needed. This page loads the same ChatBuddy script customers install. It is excluded from search engines, but the page address is not secret.</p>
+    <p className="mt-3 text-sm leading-6 text-muted-foreground">No website or domain needed. This page loads the same Avxro One script customers install. It is excluded from search engines, but the page address is not secret.</p>
     <section className="panel mt-6 p-5">
       <h2 className="text-lg font-semibold">Choose what to test</h2>
       {!!own.data?.length && <div role="group" aria-label="Your businesses" className="mt-4 flex flex-wrap gap-2">{own.data.map((b) => <Button key={b.id} variant={business?.id === b.id ? "default" : "outline"} onClick={() => { setChosen(b.id); setTest(null); }}>{b.name}</Button>)}</div>}

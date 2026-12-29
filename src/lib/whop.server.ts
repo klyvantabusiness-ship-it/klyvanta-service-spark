@@ -4,7 +4,7 @@ import { whopGrantsAccess, type WhopMembershipState } from "./plans";
 /** The connected Whop account in the connector gateway. */
 export const WHOP_CONNECTOR_ID = "udc_whop";
 const WHOP_CONNECTION_KEY_ENV = "UDC_WHOP_API_KEY";
-/** The Whop product ("Klyvanta ChatBuddy", $99/month) whose members get the ChatBuddy plan. */
+/** The Whop product ("Klyvanta ChatBuddy", $99/month) whose members get the Avxro One plan. */
 export const WHOP_PRODUCT_ID = "prod_gmyXhNwZPRq0Z";
 
 const STALE_AFTER_MS = 6 * 60 * 60 * 1000;
