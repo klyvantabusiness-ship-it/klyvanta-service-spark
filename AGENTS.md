@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Avxro One architecture
+## AVXRO One architecture
 - Keep Gateway inference in `src/lib/chat.server.ts`; the `/api/chat` route streams typed Gateway events as newline-delimited UI updates, keeping credentials server-only.
 - Public business reads use the read-only `public_business_info` allowlist view and strip unknown fields; full `businesses` reads and edits are owner-scoped under RLS, so ownership identifiers never enter public responses. Inquiries are readable by the admin and the owning business only, and saved conversations are private under RLS.
 - Use authenticated user ownership for saved threads and dedicated thread URLs; the public playground is a labeled, unsaved sample preview.

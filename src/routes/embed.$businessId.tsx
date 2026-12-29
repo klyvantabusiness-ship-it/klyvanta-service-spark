@@ -10,17 +10,17 @@ const widgetOptions = (id: string) =>
     queryKey: ["widget-business", id],
     queryFn: () => getWidgetBusiness({ data: { id } }),
   });
-// The chat window a business's website shows inside the Avxro One widget.
+// The chat window a business's website shows inside the AVXRO One widget.
 export const Route = createFileRoute("/embed/$businessId")({
   staticData: { sitemap: false },
   loader: ({ context, params }) =>
     context.queryClient.ensureQueryData(widgetOptions(params.businessId)),
   head: () => ({
     meta: [
-      { title: "Chat · Avxro One" },
+      { title: "Chat · AVXRO One" },
       { name: "description", content: "Chat with this business's AI assistant." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Chat · Avxro One" },
+      { property: "og:title", content: "Chat · AVXRO One" },
       { property: "og:description", content: "Chat with this business's AI assistant." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

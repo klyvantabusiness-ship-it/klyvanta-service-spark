@@ -7,7 +7,7 @@ export function BusinessHours() {
         <dt>Saturday</dt><dd>10:00 AM – 2:00 PM</dd>
         <dt>Sunday</dt><dd>Closed</dd>
       </dl>
-      <p className="leading-5">Avxro One is available 24/7, even outside regular business hours.</p>
+      <p className="leading-5">AVXRO One is available 24/7, even outside regular business hours.</p>
     </div>
   );
 }

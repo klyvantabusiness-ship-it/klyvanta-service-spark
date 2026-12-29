@@ -18,7 +18,7 @@ import { OFFER } from "@/lib/plan-copy";
 const STEPS = [
   {
     title: "We set it up for you",
-    text: "Send us your services, prices and hours. We add them to your Avxro One, so it answers the way your business does.",
+    text: "Send us your services, prices and hours. We add them to your AVXRO One, so it answers the way your business does.",
   },
   {
     title: "It answers your website visitors",
@@ -33,15 +33,15 @@ const STEPS = [
 const FAQ = [
   [
     "What happens when someone asks for a quote at 10 PM?",
-    "Avxro One is on your website 24/7. It answers from your business information and offers to take the visitor's contact details, then emails them to you. A quote request is not a confirmed booking: you follow up.",
+    "AVXRO One is on your website 24/7. It answers from your business information and offers to take the visitor's contact details, then emails them to you. A quote request is not a confirmed booking: you follow up.",
   ],
   [
     "Where do the answers come from?",
-    "From the business information saved for your company: services, prices, hours and common questions. If something isn't covered, Avxro One offers to take a request instead of guessing.",
+    "From the business information saved for your company: services, prices, hours and common questions. If something isn't covered, AVXRO One offers to take a request instead of guessing.",
   ],
   [
     "Do I have to set it up myself?",
-    "No. Setup is included. Avxro One goes on your existing website with one line of code.",
+    "No. Setup is included. AVXRO One goes on your existing website with one line of code.",
   ],
   ["What does it cost?", OFFER.priceLine],
 ] as const;
@@ -87,7 +87,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
               Stop losing quote requests after hours.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
-              Avxro One answers your website visitors and emails you their contact details.
+              AVXRO One answers your website visitors and emails you their contact details.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               {demoButton()}
@@ -97,7 +97,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
             </div>
             <p className="mt-4 text-sm text-muted-foreground">{OFFER.priceLine}</p>
           </div>
-          <div aria-label="Example of Avxro One on a cleaning company's website" role="img" className="panel p-5 sm:p-6">
+          <div aria-label="Example of AVXRO One on a cleaning company's website" role="img" className="panel p-5 sm:p-6">
             <p className="text-[11px] font-semibold tracking-widest text-muted-foreground uppercase">
               Example · 9:42 PM
             </p>
@@ -108,7 +108,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
               <div className="max-w-[90%] rounded-2xl rounded-bl-sm bg-secondary px-4 py-2.5">
                 <span className="mb-1 flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
                   <MessageCircle size={12} aria-hidden="true" />
-                  Avxro One
+                  AVXRO One
                 </span>
                 Yes, we do move-out cleans. Leave your name, email and phone and the team will
                 send your quote.
@@ -119,7 +119,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
                 <Mail size={14} aria-hidden="true" />
                 Emailed to you
               </p>
-              <p className="mt-2 text-sm font-medium">New Avxro One customer inquiry</p>
+              <p className="mt-2 text-sm font-medium">New AVXRO One customer inquiry</p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 Name, email, phone, message and preferred date, with a link to the inquiry in
                 your dashboard.
@@ -195,7 +195,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
       </main>
       <footer role="contentinfo" className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-6 text-sm text-muted-foreground sm:flex-row sm:justify-between sm:px-8">
-          <span>Avxro One</span>
+          <span>AVXRO One</span>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
               <Link to="/pricing" className="hover:text-primary hover:underline">Pricing</Link>
@@ -214,7 +214,7 @@ export function SalesPage({ onSignIn }: { onSignIn: () => void }) {
           <DialogHeader>
             <DialogTitle>Get my free demo</DialogTitle>
             <DialogDescription>
-              Tell us about your cleaning company and we’ll build a Avxro One demo for it.
+              Tell us about your cleaning company and we’ll build a AVXRO One demo for it.
             </DialogDescription>
           </DialogHeader>
           {open && <DemoRequestForm onDone={() => setOpen(false)} />}

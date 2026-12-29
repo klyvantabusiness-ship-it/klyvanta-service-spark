@@ -3,8 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, FileText } from "lucide-react";
 import { BusinessHours } from "@/components/business-hours";
 
-const title = "Privacy Policy | Avxro One";
-const description = "How AVXRO handles Avxro One messages, contact details, inquiries, appointment requests, accounts, and payments.";
+const title = "Privacy Policy | AVXRO One";
+const description = "How AVXRO handles AVXRO One messages, contact details, inquiries, appointment requests, accounts, and payments.";
 
 export const Route = createFileRoute("/privacy-policy")({
   staticData: { sitemap: true },
@@ -26,15 +26,15 @@ export const Route = createFileRoute("/privacy-policy")({
 const sections = [
   {
     id: "scope", title: "1. Introduction",
-    content: <><p>AVXRO respects your privacy. This policy explains how we collect, use, store, and share information when you visit our website or use Avxro One, including Avxro One widgets installed on business websites.</p><p>When you use a chatbot on another business’s website, that business receives the messages and requests associated with its chatbot. Its own privacy notice also applies to how it uses that information. AVXRO provides the chatbot platform; the business handles its customer relationship.</p></>,
+    content: <><p>AVXRO respects your privacy. This policy explains how we collect, use, store, and share information when you visit our website or use AVXRO One, including AVXRO One widgets installed on business websites.</p><p>When you use a chatbot on another business’s website, that business receives the messages and requests associated with its chatbot. Its own privacy notice also applies to how it uses that information. AVXRO provides the chatbot platform; the business handles its customer relationship.</p></>,
   },
   {
     id: "collection", title: "2. Information collected",
-    content: <><ul><li><strong>Messages:</strong> questions you type, conversation history, and Avxro One’s responses.</li><li><strong>Contact details:</strong> names, email addresses, and phone numbers submitted through inquiry or appointment forms.</li><li><strong>Inquiries and appointment requests:</strong> your message, preferred appointment date when provided, submission date, associated business, and request status. An appointment request is not a confirmed booking.</li><li><strong>Business accounts:</strong> sign-in information, business name, services, FAQs, business information, and chatbot settings supplied by account holders.</li><li><strong>Subscription information:</strong> customer and subscription identifiers, selected plan, membership status, and relevant billing-period information received from payment services.</li><li><strong>Visit and technical information:</strong> the usage statistics described below.</li></ul><p>Please do not send passwords, payment-card numbers, government identifiers, or sensitive medical, financial, or other confidential information in chat or inquiry forms.</p></>,
+    content: <><ul><li><strong>Messages:</strong> questions you type, conversation history, and AVXRO One’s responses.</li><li><strong>Contact details:</strong> names, email addresses, and phone numbers submitted through inquiry or appointment forms.</li><li><strong>Inquiries and appointment requests:</strong> your message, preferred appointment date when provided, submission date, associated business, and request status. An appointment request is not a confirmed booking.</li><li><strong>Business accounts:</strong> sign-in information, business name, services, FAQs, business information, and chatbot settings supplied by account holders.</li><li><strong>Subscription information:</strong> customer and subscription identifiers, selected plan, membership status, and relevant billing-period information received from payment services.</li><li><strong>Visit and technical information:</strong> the usage statistics described below.</li></ul><p>Please do not send passwords, payment-card numbers, government identifiers, or sensitive medical, financial, or other confidential information in chat or inquiry forms.</p></>,
   },
   {
     id: "use", title: "3. How information is used",
-    content: <p>We use information to operate Avxro One, answer customer questions using the relevant business’s information, help businesses collect potential leads, process appointment requests, maintain saved conversations, provide customer support, improve our services, maintain platform security, operate business accounts, and verify subscriptions. The recipient business determines how to respond to your request.</p>,
+    content: <p>We use information to operate AVXRO One, answer customer questions using the relevant business’s information, help businesses collect potential leads, process appointment requests, maintain saved conversations, provide customer support, improve our services, maintain platform security, operate business accounts, and verify subscriptions. The recipient business determines how to respond to your request.</p>,
   },
   {
     id: "storage", title: "4. Storage and protection",
@@ -42,15 +42,15 @@ const sections = [
   },
   {
     id: "ai", title: "5. Third-party AI processing",
-    content: <><p>Avxro One sends chat messages, relevant conversation history, and the business reference information needed to answer questions through Lovable’s AI Gateway. The current integration requests an OpenAI model. Any personal information you include in those messages may therefore be processed by Lovable and the AI provider to generate a response.</p><p>AI responses may be inaccurate. Do not rely on Avxro One to make important legal, medical, financial, or insurance decisions.</p><p>This policy does not promise zero retention or that submitted information is never used for model improvement; those services’ own terms govern how they handle information. See <a href="https://lovable.dev/privacy">Lovable’s privacy policy</a> and <a href="https://developers.openai.com/api/docs/guides/your-data?popup=false">OpenAI’s API data controls</a>.</p></>,
+    content: <><p>AVXRO One sends chat messages, relevant conversation history, and the business reference information needed to answer questions through Lovable’s AI Gateway. The current integration requests an OpenAI model. Any personal information you include in those messages may therefore be processed by Lovable and the AI provider to generate a response.</p><p>AI responses may be inaccurate. Do not rely on AVXRO One to make important legal, medical, financial, or insurance decisions.</p><p>This policy does not promise zero retention or that submitted information is never used for model improvement; those services’ own terms govern how they handle information. See <a href="https://lovable.dev/privacy">Lovable’s privacy policy</a> and <a href="https://developers.openai.com/api/docs/guides/your-data?popup=false">OpenAI’s API data controls</a>.</p></>,
   },
   {
     id: "payments", title: "6. Stripe and Whop payments",
-    content: <><p><strong>Stripe:</strong> AVXRO’s website subscription checkout uses Stripe through Lovable Payments. Payment details entered into the Stripe checkout are handled by Stripe. AVXRO receives subscription and customer identifiers, plan and status information, and billing-period details to manage access; its application subscription records do not store full payment-card numbers.</p><p><strong>Whop:</strong> customers may separately purchase Avxro One through Whop’s checkout and membership service. Whop handles payment information for that checkout. AVXRO checks membership information, including the purchase email and membership status, to link qualifying access to a website account. Whop and the website’s Stripe checkout are separate sales channels; a Whop purchase is not processed by AVXRO’s website Stripe integration.</p><p>Each service’s own policies govern its processing, payment credentials, and records. See <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>, <a href="https://whop.com/privacy/">Whop’s privacy policy</a>, and <a href="https://whop.com/buyer-terms/">Whop’s buyer terms</a>.</p></>,
+    content: <><p><strong>Stripe:</strong> AVXRO’s website subscription checkout uses Stripe through Lovable Payments. Payment details entered into the Stripe checkout are handled by Stripe. AVXRO receives subscription and customer identifiers, plan and status information, and billing-period details to manage access; its application subscription records do not store full payment-card numbers.</p><p><strong>Whop:</strong> customers may separately purchase AVXRO One through Whop’s checkout and membership service. Whop handles payment information for that checkout. AVXRO checks membership information, including the purchase email and membership status, to link qualifying access to a website account. Whop and the website’s Stripe checkout are separate sales channels; a Whop purchase is not processed by AVXRO’s website Stripe integration.</p><p>Each service’s own policies govern its processing, payment credentials, and records. See <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>, <a href="https://whop.com/privacy/">Whop’s privacy policy</a>, and <a href="https://whop.com/buyer-terms/">Whop’s buyer terms</a>.</p></>,
   },
   {
     id: "sharing", title: "7. Information sharing and other services",
-    content: <><p>We do not sell personal information. Information may be shared with service providers, when legally required, or when necessary to operate and protect our services.</p><p>Messages and requests are made available to the relevant business. AVXRO uses hosting, account, storage, AI, payment, and notification services to operate Avxro One. AVXRO’s own inquiry notifications may include submitted contact details, messages, and requested appointment dates, delivered through its connected Gmail account or Lovable’s owner-notification service. Other businesses currently receive inquiries in their workspace rather than through that Gmail notification path.</p><p>Google and Lovable are offered as sign-in services. Sign-in providers process the information needed to authenticate you and provide account information to the site. The site also loads fonts from Google Fonts, which involves your browser contacting Google. See <a href="https://policies.google.com/privacy?hl=en-US">Google’s privacy policy</a> and <a href="https://lovable.dev/privacy">Lovable’s privacy policy</a>.</p><p>Information may need to be disclosed when required by applicable law.</p></>,
+    content: <><p>We do not sell personal information. Information may be shared with service providers, when legally required, or when necessary to operate and protect our services.</p><p>Messages and requests are made available to the relevant business. AVXRO uses hosting, account, storage, AI, payment, and notification services to operate AVXRO One. AVXRO’s own inquiry notifications may include submitted contact details, messages, and requested appointment dates, delivered through its connected Gmail account or Lovable’s owner-notification service. Other businesses currently receive inquiries in their workspace rather than through that Gmail notification path.</p><p>Google and Lovable are offered as sign-in services. Sign-in providers process the information needed to authenticate you and provide account information to the site. The site also loads fonts from Google Fonts, which involves your browser contacting Google. See <a href="https://policies.google.com/privacy?hl=en-US">Google’s privacy policy</a> and <a href="https://lovable.dev/privacy">Lovable’s privacy policy</a>.</p><p>Information may need to be disclosed when required by applicable law.</p></>,
   },
   {
     id: "analytics", title: "8. Visitor analytics and browser storage",
@@ -58,7 +58,7 @@ const sections = [
   },
   {
     id: "retention", title: "9. Retention and deletion requests",
-    content: <><p>We retain information for as long as reasonably necessary for business operations, service delivery, and legal obligations.</p><p>Saved conversations, widget messages, inquiries, account information, subscription records, and notification copies may remain in their respective services after you close the page or stop using Avxro One. The public live demo does not save a customer conversation to the platform’s conversation tables, but messages still go through AI processing, and submitted inquiries are saved.</p><p>AVXRO has not set fixed retention periods for these records. The analytics periods above apply only to Lovable’s visitor analytics, not to customer records.</p><p>To request access or deletion, use the contact details below and identify the business chatbot involved and the information you want reviewed. Do not send sensitive identification documents in chat. Requests may require identity verification and may be subject to applicable legal recordkeeping requirements. Deletion from AVXRO does not automatically delete records separately held by a recipient business, Stripe, Whop, or other services; contact those organizations as appropriate.</p></>,
+    content: <><p>We retain information for as long as reasonably necessary for business operations, service delivery, and legal obligations.</p><p>Saved conversations, widget messages, inquiries, account information, subscription records, and notification copies may remain in their respective services after you close the page or stop using AVXRO One. The public live demo does not save a customer conversation to the platform’s conversation tables, but messages still go through AI processing, and submitted inquiries are saved.</p><p>AVXRO has not set fixed retention periods for these records. The analytics periods above apply only to Lovable’s visitor analytics, not to customer records.</p><p>To request access or deletion, use the contact details below and identify the business chatbot involved and the information you want reviewed. Do not send sensitive identification documents in chat. Requests may require identity verification and may be subject to applicable legal recordkeeping requirements. Deletion from AVXRO does not automatically delete records separately held by a recipient business, Stripe, Whop, or other services; contact those organizations as appropriate.</p></>,
   },
   {
     id: "rights", title: "10. Your privacy rights",
@@ -66,11 +66,11 @@ const sections = [
   },
   {
     id: "children", title: "11. Children’s privacy and policy updates",
-    content: <><p>Our services are not intended to knowingly collect personal information from children under 13. Avxro One is a business customer-service platform. Parents or guardians who believe a child has submitted personal information should contact AVXRO and identify the relevant chatbot so the information can be reviewed.</p><p>AVXRO may update this policy as its services or practices change. Revisions will be posted on this page with an updated date. Additional notice will be provided where required by applicable law.</p></>,
+    content: <><p>Our services are not intended to knowingly collect personal information from children under 13. AVXRO One is a business customer-service platform. Parents or guardians who believe a child has submitted personal information should contact AVXRO and identify the relevant chatbot so the information can be reviewed.</p><p>AVXRO may update this policy as its services or practices change. Revisions will be posted on this page with an updated date. Additional notice will be provided where required by applicable law.</p></>,
   },
   {
     id: "contact", title: "12. Contact AVXRO",
-    content: <><p>Business: AVXRO</p><p>Website: <a href="https://avxro.com">avxro.com</a></p><p>For general questions, use “Leave an inquiry” in Avxro One on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:avxrochatbuddy@gmail.com">avxrochatbuddy@gmail.com</a></p></>,
+    content: <><p>Business: AVXRO</p><p>Website: <a href="https://avxro.com">avxro.com</a></p><p>For general questions, use “Leave an inquiry” in AVXRO One on the <Link to="/">home page</Link>.</p><p>Privacy and deletion contact: <a href="mailto:avxrochatbuddy@gmail.com">avxrochatbuddy@gmail.com</a></p></>,
   },
 ];
 
@@ -78,16 +78,16 @@ function PrivacyPolicy() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
-        <Link to="/" className="brand" aria-label="Avxro One home">
+        <Link to="/" className="brand" aria-label="AVXRO One home">
           <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
-          <span className="text-sm font-semibold">Avxro <span className="text-primary">One</span></span>
+          <span className="text-sm font-semibold">AVXRO <span className="text-primary">One</span></span>
         </Link>
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft size={16} />Back to home</Link>
       </header>
       <main className="py-9 sm:py-12">
         <div className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-primary"><FileText size={16} />AVXRO policies</div>
         <h1 className="text-4xl leading-tight sm:text-5xl">Privacy Policy</h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">A clear guide to the information shared with Avxro One and the services that help us operate it.</p>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">A clear guide to the information shared with AVXRO One and the services that help us operate it.</p>
         <p className="mt-4 text-sm text-muted-foreground">Effective date: December 24, 2026 · Last updated: December 25, 2026</p>
         <nav aria-label="Privacy Policy sections" className="panel mt-7 p-5 sm:p-6">
           <h2 className="text-lg">In this policy</h2>
@@ -96,7 +96,7 @@ function PrivacyPolicy() {
         <div className="mt-8 space-y-5">{sections.map((section) => <section key={section.id} id={section.id} aria-labelledby={`${section.id}-heading`} className="panel scroll-mt-6 p-5 sm:p-8"><h2 id={`${section.id}-heading`} className="text-xl sm:text-2xl">{section.title}</h2><div className="mt-4 space-y-4 break-words text-sm leading-7 text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_li]:mb-2 [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5">{section.content}</div></section>)}</div>
       </main>
       <footer role="contentinfo" className="flex flex-col gap-5 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-        <div className="space-y-4"><span>Avxro One · Helpful conversations. Happy customers.</span><BusinessHours /></div>
+        <div className="space-y-4"><span>AVXRO One · Helpful conversations. Happy customers.</span><BusinessHours /></div>
         <div className="flex flex-wrap gap-4"><Link to="/" className="hover:text-primary">Home</Link><Link to="/privacy-policy" className="hover:text-primary">Privacy Policy</Link><Link to="/terms-of-service" className="hover:text-primary">Terms of Service</Link></div>
       </footer>
     </div>

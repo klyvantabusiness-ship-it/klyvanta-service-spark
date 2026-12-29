@@ -67,15 +67,15 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://avxro.com/" }],
     meta: [
-      { title: "Avxro One — AI Customer Service for Small Businesses" },
+      { title: "AVXRO One — AI Customer Service for Small Businesses" },
       {
         name: "description",
         content:
-          "Avxro One answers customer questions 24/7 from your business information and captures inquiries. Plans from $49/month. Try the live demo.",
+          "AVXRO One answers customer questions 24/7 from your business information and captures inquiries. Plans from $49/month. Try the live demo.",
       },
       {
         property: "og:title",
-        content: "Avxro One — AI Customer Service for Small Businesses",
+        content: "AVXRO One — AI Customer Service for Small Businesses",
       },
       {
         property: "og:description",
@@ -187,7 +187,7 @@ function Index() {
               modal === "signin"
                 ? "Sign in"
                 : modal === "embed"
-                  ? "Add Avxro One to your website"
+                  ? "Add AVXRO One to your website"
                   : "Getting started"
             }
             className="relative w-full max-w-lg rounded-2xl border border-border bg-card p-7 shadow-xl"
@@ -212,7 +212,7 @@ function Index() {
               </>
             ) : modal === "embed" ? (
               <>
-                <h2 className="text-lg font-semibold">Add Avxro One to your website</h2>
+                <h2 className="text-lg font-semibold">Add AVXRO One to your website</h2>
                 <p className="mt-3 text-xs leading-5 text-muted-foreground">
                   This code is unique to your business. Paste it just before the closing
                   &lt;/body&gt; tag of your website.{" "}
@@ -247,7 +247,7 @@ function Index() {
                 <div className="my-6 space-y-5">
                   {[
                     "Sign in and add your business information.",
-                    "Test Avxro One with your customers’ common questions.",
+                    "Test AVXRO One with your customers’ common questions.",
                     "Choose a plan and add the chat to your website.",
                   ].map((s, i) => (
                     <div key={s} className="flex items-start gap-3 text-sm">
@@ -279,7 +279,7 @@ function Index() {
             <div className="brand-name">
               AVXRO<span className="text-primary">.</span>
             </div>
-            <div className="brand-sub">AVXRO ONE</div>
+            <div className="brand-sub">AVXRO One</div>
           </div>
         </Link>
         <div className="workspace-label mt-10 mb-4 text-[10px] font-semibold uppercase tracking-[1.7px] text-muted-foreground">
@@ -318,7 +318,7 @@ function Index() {
               onClick={() => setModal("help")}
               className="mt-3 flex items-center gap-1 text-[11px] font-semibold text-primary"
             >
-              Explore Avxro One
+              Explore AVXRO One
               <ArrowUpRight size={12} />
             </button>
           </div>
@@ -339,7 +339,7 @@ function Index() {
                 {user ? "Your business" : "AVXRO demo"}
               </div>
               <div className="mt-1 text-[10px] text-muted-foreground">
-                {user ? "Business owner" : "Explore Avxro One"}
+                {user ? "Business owner" : "Explore AVXRO One"}
               </div>
             </div>
           </div>
@@ -371,7 +371,7 @@ function Index() {
             <div>
               <h1 className="section-heading">
                 {active.id === "playground"
-                  ? "Your customers have questions? Avxro One answers them 24/7."
+                  ? "Your customers have questions? AVXRO One answers them 24/7."
                   : active.label}
               </h1>
               <p className="mt-2 text-[13px] text-muted-foreground">
@@ -403,7 +403,7 @@ function Index() {
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <Button asChild><Link to="/pricing">See monthly plans<ArrowRight size={14} /></Link></Button>
-                    <Button variant="outline" onClick={() => document.getElementById("chat-preview")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Try Avxro One</Button>
+                    <Button variant="outline" onClick={() => document.getElementById("chat-preview")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Try AVXRO One</Button>
                   </div>
                   <p className="mt-3 text-xs text-muted-foreground">Plans from $49/month · Try the live demo without subscribing</p>
                 </div>
@@ -457,7 +457,7 @@ function Index() {
                 <div className="flex flex-col">
                   <div className="mb-4 flex items-center justify-between">
                     <h2 className="text-base font-semibold tracking-[-.3px]">
-                      Your Avxro One, at a glance
+                      Your AVXRO One, at a glance
                     </h2>
                     <span className="rounded-full bg-secondary px-2 py-1 text-[9px] font-medium text-primary">
                       {business.is_demo ? "AVXRO EXAMPLE" : "YOUR BUSINESS"}
@@ -524,8 +524,8 @@ function Index() {
                   </div>
                   {business.is_demo && (
                     <p className="mb-4 text-xs leading-5 text-muted-foreground" data-testid="demo-note">
-                      This is an example of how Avxro One works. Here it answers as AVXRO. When
-                      you subscribe, you set up your own Avxro One that answers from your
+                      This is an example of how AVXRO One works. Here it answers as AVXRO. When
+                      you subscribe, you set up your own AVXRO One that answers from your
                       business’s information. Demo conversations are not saved.
                     </p>
                   )}
@@ -534,7 +534,7 @@ function Index() {
                   ) : (
                     <div className="panel p-8 text-center">
                       <MessageCircle className="mx-auto text-primary" size={32} />
-                      <h3 className="mt-4 font-semibold">Your Avxro One is ready</h3>
+                      <h3 className="mt-4 font-semibold">Your AVXRO One is ready</h3>
                       <p className="mt-2 text-xs text-muted-foreground">
                         Open your customer chat to start and save a conversation.
                       </p>
@@ -682,7 +682,7 @@ function Index() {
             <section className="panel p-8">
               <h2 className="text-lg font-semibold">Workspace settings</h2>
               <p className="mt-3 text-sm text-muted-foreground">
-                Avxro One keeps business information separate from private customer conversations.
+                AVXRO One keeps business information separate from private customer conversations.
               </p>
               <div className="mt-6 max-w-lg space-y-5">
                 <div className="flex justify-between gap-4 border-b border-border pb-4 text-sm">
@@ -710,8 +710,8 @@ function Index() {
               <h2 id="getting-started-heading" className="text-xl font-bold">Your business. Your answers. Three simple steps.</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-3">
                 {[
-                  ["01", "Add your information", "Tell Avxro One about your services, prices, hours, and common customer questions."],
-                  ["02", "Try a conversation", "Ask the questions your customers ask and see how Avxro One responds."],
+                  ["01", "Add your information", "Tell AVXRO One about your services, prices, hours, and common customer questions."],
+                  ["02", "Try a conversation", "Ask the questions your customers ask and see how AVXRO One responds."],
                   ["03", "Bring it to your website", "Choose a qualifying plan and add your business’s chat widget to your site."],
                 ].map(([number, title, text]) => (
                   <div key={number} className="panel p-5">
@@ -724,8 +724,8 @@ function Index() {
               <div className="panel mt-5 p-6">
                 <h2 className="text-lg font-bold">A few things worth knowing</h2>
                 {[
-                  ["Does Avxro One work after business hours?", "Yes. Avxro One is available 24/7, even outside regular business hours."],
-                  ["Where do its answers come from?", "Your saved business information. When information is missing, Avxro One can offer to capture an inquiry instead of inventing an answer."],
+                  ["Does AVXRO One work after business hours?", "Yes. AVXRO One is available 24/7, even outside regular business hours."],
+                  ["Where do its answers come from?", "Your saved business information. When information is missing, AVXRO One can offer to capture an inquiry instead of inventing an answer."],
                   ["Can I try it before subscribing?", "Yes. Use the live demo above; it answers about AVXRO as an example. Business setup and the website widget require a qualifying plan."],
                 ].map(([question, answer]) => (
                   <details key={question} className="border-b border-border py-4 last:border-0">
@@ -743,7 +743,7 @@ function Index() {
               <a href={`mailto:${CONTACT_EMAIL}`} className="break-all font-medium text-primary underline">
                 {CONTACT_EMAIL}
               </a>
-              , or use Leave an inquiry in Avxro One to send us a message.
+              , or use Leave an inquiry in AVXRO One to send us a message.
             </p>
             <div className="mt-5 text-sm text-muted-foreground"><BusinessHours /></div>
           </section>
@@ -854,7 +854,7 @@ function BusinessEditor({
     <section className="panel max-w-3xl p-7">
       <h2 className="text-lg font-semibold">A good conversation starts with good information.</h2>
       <p className="mt-3 mb-7 text-sm leading-6 text-muted-foreground">
-        This is your business’s own Avxro One. Fill in the sections below and it answers your
+        This is your business’s own AVXRO One. Fill in the sections below and it answers your
         customers from them. Only include information you want customers to see.
       </p>
       <form onSubmit={submit}>
@@ -890,7 +890,7 @@ function BusinessEditor({
           {information.length.toLocaleString("en-US")} of 20,000 characters used
         </p>
         <p className="mb-5 text-xs leading-5 text-muted-foreground">
-          Avxro One uses this information for answers. If something isn’t covered, it will offer to
+          AVXRO One uses this information for answers. If something isn’t covered, it will offer to
           capture an inquiry instead of guessing.
         </p>
         {error && (
@@ -956,11 +956,11 @@ function InstallCode({ code }: { code: string }) {
 function WidgetInstallInstructions() {
   return (
               <div className="mt-7 max-w-2xl rounded-xl border border-primary/25 bg-primary/5 p-5">
-                <h3 className="text-base font-semibold">How to add Avxro One to your website</h3>
+                <h3 className="text-base font-semibold">How to add AVXRO One to your website</h3>
                 <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-muted-foreground marker:font-semibold marker:text-primary">
                   <li><strong className="text-foreground">Prepare your chatbot.</strong> Save your business name, services, prices, hours and FAQs in Business knowledge. Use your own business’s install code, not AVXRO’s demo code.</li>
                   <li><strong className="text-foreground">Copy your code.</strong> Once your widget is unlocked and your business is set up, press Copy install code. Keep the entire code unchanged so it connects visitors to your chatbot.</li>
-                  <li><strong className="text-foreground">Add it to your website.</strong> In your website editor, look for Custom Code, Code Injection, or a header-and-footer code tool. Paste the code in the footer or end-of-body area and apply it to all pages where you want Avxro One. If you edit HTML directly, paste it just before <code>&lt;/body&gt;</code>. Don’t paste it into an ordinary text box.</li>
+                  <li><strong className="text-foreground">Add it to your website.</strong> In your website editor, look for Custom Code, Code Injection, or a header-and-footer code tool. Paste the code in the footer or end-of-body area and apply it to all pages where you want AVXRO One. If you edit HTML directly, paste it just before <code>&lt;/body&gt;</code>. Don’t paste it into an ordinary text box.</li>
                   <li><strong className="text-foreground">Save and publish.</strong> Open your published website in a new tab and refresh it. With an eligible active plan or Whop membership, the chat button should appear in the bottom corner.</li>
                   <li><strong className="text-foreground">Try it as a customer.</strong> Open the chat button, ask about your services, and send an inquiry labeled “Test”. Check Customer inquiries in your workspace for the submission.</li>
                 </ol>

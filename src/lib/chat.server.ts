@@ -186,7 +186,7 @@ export async function handleChat(request: Request) {
           else console.error("Chat failed", error);
           send({
             error:
-              "Avxro One could not finish this answer. Your message is preserved. Please try again later.",
+              "AVXRO One could not finish this answer. Your message is preserved. Please try again later.",
           });
         } finally {
           controller.close();

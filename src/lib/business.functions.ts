@@ -13,7 +13,7 @@ export const saveBusiness = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => businessSchema.parse(d))
   .handler(async ({ data, context }) => {
-    // Plan lock: adding or editing business information needs the Avxro One plan.
+    // Plan lock: adding or editing business information needs the AVXRO One plan.
     // The admin keeps full access, and locks stay off until customers can actually subscribe.
     const { requestPaymentsEnv, paymentsOpen, callerTier } = await import("./payments-env.server");
     const env = requestPaymentsEnv();

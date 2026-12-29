@@ -80,7 +80,7 @@ function Admin() {
             demos stay hidden. Sign in with your admin account to open them.
           </p>
           <Button asChild className="mt-6">
-            <Link to="/">Return to Avxro One</Link>
+            <Link to="/">Return to AVXRO One</Link>
           </Button>
         </section>
       </main>
@@ -166,7 +166,7 @@ function Admin() {
                 className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
               >
                 <ArrowLeft size={15} aria-hidden="true" />
-                Return to Avxro One
+                Return to AVXRO One
               </Link>
             </div>
           </section>
@@ -190,7 +190,7 @@ function Admin() {
         ) : (
           <>
             <Button asChild variant="outline" className="mb-5">
-              <Link to="/widget-test">Test Avxro One widget</Link>
+              <Link to="/widget-test">Test AVXRO One widget</Link>
             </Button>
             <AdminProspects userId={user.id} />
             <nav aria-label="Filter by status" className="grid grid-cols-2 gap-3 sm:grid-cols-4">

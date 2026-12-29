@@ -4,9 +4,9 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { embedSnippet } from "@/lib/site";
 
-const title = "Install Avxro One on your website | Avxro One";
+const title = "Install AVXRO One on your website | AVXRO One";
 const description =
-  "Step-by-step instructions for adding your Avxro One chatbot to a WordPress, Wix, Squarespace, or Shopify website.";
+  "Step-by-step instructions for adding your AVXRO One chatbot to a WordPress, Wix, Squarespace, or Shopify website.";
 export const Route = createFileRoute("/install")({
   staticData: { sitemap: true },
   head: () => ({
@@ -42,7 +42,7 @@ const platforms: { name: string; needs: string; steps: string[] }[] = [
     steps: [
       "In your site’s dashboard, go to Settings → Custom Code.",
       "Click + Add Custom Code and paste your install code.",
-      "Give it a name such as “Avxro One”, and choose All pages.",
+      "Give it a name such as “AVXRO One”, and choose All pages.",
       "Under Place Code in, choose Body – end, then click Apply.",
     ],
   },
@@ -74,7 +74,7 @@ function Install() {
         <Link to="/" className="brand">
           <img src={LOGO_URL} alt="" width={40} height={40} className="size-10 shrink-0 object-contain" />
           <div className="text-sm font-semibold">
-            Avxro <span className="text-primary">One</span>
+            AVXRO <span className="text-primary">One</span>
           </div>
         </Link>
         <Link to="/" search={{ section: "embed" }} className="text-xs text-muted-foreground">
@@ -82,7 +82,7 @@ function Install() {
           Website widget
         </Link>
       </div>
-      <h1 className="section-heading mt-10">Install Avxro One on your website</h1>
+      <h1 className="section-heading mt-10">Install AVXRO One on your website</h1>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
         Your chatbot is added with one line of code. Once it’s in place, a chat button in
         your chosen color appears in the bottom corner of every page, and customers can ask questions, leave an

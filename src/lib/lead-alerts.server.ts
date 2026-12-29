@@ -85,7 +85,7 @@ async function sendFor(
   if (sent.ok) return "sent";
   if (!klyvantaOwned) return "failed";
   const backup = await backupOwnerNotice(
-    "New Avxro One customer inquiry",
+    "New AVXRO One customer inquiry",
     inquiryAlertText(alert),
     data.email,
     `inquiry-${inquiryId}`,

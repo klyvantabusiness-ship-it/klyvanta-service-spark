@@ -87,12 +87,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Avxro One" },
+      { title: "AVXRO One" },
       { name: "description", content: "Friendly AI customer service, built around your business." },
       { name: "author", content: "AVXRO" },
       { name: "google-site-verification", content: "zPq-L1R-76tsRSDGgVulfUbsqvJurPAbo027LWc7KJA" },
       { name: "google-site-verification", content: "beQ4cqjUvZK7hlOQIsGbH5X2vjVt1x3DSgIr33HseX8" },
-      { property: "og:title", content: "Avxro One" },
+      { property: "og:title", content: "AVXRO One" },
       {
         property: "og:description",
         content: "Friendly AI customer service, built around your business.",

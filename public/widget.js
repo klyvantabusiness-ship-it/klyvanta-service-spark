@@ -1,10 +1,10 @@
-/* Avxro One website widget. Install: <script src=".../widget.js" data-avxro-one-id="YOUR-ID" async></script> */
+/* AVXRO One website widget. Install: <script src=".../widget.js" data-avxro-one-id="YOUR-ID" async></script> */
 (function () {
   var script = document.currentScript;
   if (!script || window.__avxroOneWidget) return;
   var id = script.getAttribute("data-avxro-one-id") || script.getAttribute("data-chatbuddy-id") || "";
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
-    console.warn("Avxro One: the install code is missing a valid data-avxro-one-id.");
+    console.warn("AVXRO One: the install code is missing a valid data-avxro-one-id.");
     return;
   }
   window.__avxroOneWidget = true;

@@ -6,13 +6,13 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://avxro.com/pricing" }],
     meta: [
-      { title: "Pricing | Avxro One" },
+      { title: "Pricing | AVXRO One" },
       {
         name: "description",
         content:
-          "Avxro One's monthly Starter, Growth, and Professional plans for small-business customer service.",
+          "AVXRO One's monthly Starter, Growth, and Professional plans for small-business customer service.",
       },
-      { property: "og:title", content: "Simple monthly pricing | Avxro One" },
+      { property: "og:title", content: "Simple monthly pricing | AVXRO One" },
       {
         property: "og:description",
         content:

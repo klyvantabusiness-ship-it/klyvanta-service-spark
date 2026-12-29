@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { businessSchema, inquirySchema, DEMO_ID } from "@/lib/chatbuddy";
-describe("Avxro One customer information", () => {
+describe("AVXRO One customer information", () => {
   it("captures name, phone, email and inquiry", () => {
     expect(
       inquirySchema.safeParse({
