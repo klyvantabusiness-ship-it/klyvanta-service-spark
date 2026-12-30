@@ -1,5 +1,5 @@
 /** Alerts are sent through the connected AVXRO Gmail account; this is also AVXRO's own inbox. */
-export const INQUIRY_ALERT_TO = "avxrochatbuddy@gmail.com";
+export const INQUIRY_ALERT_TO = "avxroone@gmail.com";
 const GMAIL_SEND_URL =
   "https://connector-gateway.lovable.dev/google_mail/gmail/v1/users/me/messages/send";
 

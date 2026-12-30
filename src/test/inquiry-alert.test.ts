@@ -12,8 +12,8 @@ const base = {
 describe("inquiry alert email", () => {
   it("goes to the owner's business inbox with the customer as the reply address", () => {
     const headers = buildInquiryAlertMessage(base, "b").split("\r\n\r\n")[0];
-    expect(INQUIRY_ALERT_TO).toBe("avxrochatbuddy@gmail.com");
-    expect(headers).toContain("To: avxrochatbuddy@gmail.com");
+    expect(INQUIRY_ALERT_TO).toBe("avxroone@gmail.com");
+    expect(headers).toContain("To: avxroone@gmail.com");
     expect(headers).toContain("Reply-To: dana@example.com");
   });
 
@@ -23,7 +23,7 @@ describe("inquiry alert email", () => {
       "b",
     ).split("\r\n\r\n")[0] ?? "";
     expect(headers.split("\r\n").filter((l) => /^(To|Cc|Bcc):/i.test(l))).toEqual([
-      "To: avxrochatbuddy@gmail.com",
+      "To: avxroone@gmail.com",
     ]);
   });
 });
