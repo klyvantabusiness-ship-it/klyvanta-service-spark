@@ -1,4 +1,4 @@
-import logo from "@/assets/avxro-faceted-a.png.asset.json";
+import logo from "@/assets/avxro-one-split-a.png.asset.json";
 
-/** The supplied AVXRO faceted A mark, used wherever the brand logo appears. */
+/** The approved sharp split A mark, shared by all AVXRO One branding. */
 export const LOGO_URL = logo.url;
